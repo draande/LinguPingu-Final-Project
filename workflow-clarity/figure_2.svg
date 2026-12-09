@@ -1,0 +1,158 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 900" width="1500" height="900" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#475569"/></marker></defs>
+<rect width="1500" height="900" fill="#ffffff"/>
+<text x="30" y="36" font-size="24" font-weight="700" text-anchor="start" fill="#1c2430">Figure 2. The two scorers: one encoder design, two answer keys</text>
+<text x="30" y="58" font-size="13" font-weight="400" text-anchor="start" fill="#5d6b7c">Toy numbers for one question (not results). Each sentence gets one score z. The answer key is never an input: it only grades the guess during training.</text>
+<rect x="20" y="96" width="1460" height="236" rx="14" fill="none" stroke="#2f6fed" stroke-width="2"/>
+<rect x="36" y="84" width="447.59999999999997" height="24" rx="12" fill="#2f6fed"/>
+<text x="47" y="100" font-size="13" font-weight="700" text-anchor="start" fill="#fff">A · How a score is produced (identical for both scorers)</text>
+<rect x="40" y="124" width="400" height="36" rx="8" fill="#fff7d6" stroke="#b7791f" stroke-width="1.5"/>
+<text x="240.0" y="146.025" font-size="11.5" font-weight="400" text-anchor="middle" fill="#1c2430">Question: "Where did the author of Moon Garden study?"</text>
+<rect x="40" y="172" width="400" height="30" rx="6" fill="#dff5ea" stroke="#0f9d77" stroke-width="1.3"/>
+<text x="54" y="192" font-size="12" font-weight="700" text-anchor="start" fill="#1c2430">s0</text>
+<text x="84" y="192" font-size="12" font-weight="400" text-anchor="start" fill="#1c2430">Ada wrote Moon Garden.</text>
+<text x="428" y="192" font-size="11" font-weight="600" text-anchor="end" fill="#0f9d77">★ gold</text>
+<rect x="40" y="210" width="400" height="30" rx="6" fill="#dff5ea" stroke="#0f9d77" stroke-width="1.3"/>
+<text x="54" y="230" font-size="12" font-weight="700" text-anchor="start" fill="#1c2430">s1</text>
+<text x="84" y="230" font-size="12" font-weight="400" text-anchor="start" fill="#1c2430">Ada studied at Hale.</text>
+<text x="428" y="230" font-size="11" font-weight="600" text-anchor="end" fill="#0f9d77">★ gold</text>
+<rect x="40" y="248" width="400" height="30" rx="6" fill="#f1f3f6" stroke="#94a3b8" stroke-width="1.3"/>
+<text x="54" y="268" font-size="12" font-weight="700" text-anchor="start" fill="#1c2430">s2</text>
+<text x="84" y="268" font-size="12" font-weight="400" text-anchor="start" fill="#1c2430">Rivers flow north.</text>
+<line x1="440" y1="187" x2="492" y2="206" stroke="#475569" stroke-width="1.7" marker-end="url(#ah)"/>
+<line x1="440" y1="225" x2="492" y2="226" stroke="#475569" stroke-width="1.7" marker-end="url(#ah)"/>
+<line x1="440" y1="263" x2="492" y2="246" stroke="#475569" stroke-width="1.7" marker-end="url(#ah)"/>
+<text x="40" y="306" font-size="10.5" font-weight="400" text-anchor="start" fill="#5d6b7c">each sentence is paired with the question and scored separately</text>
+<rect x="496" y="140" width="0" height="0"/>
+<rect x="502" y="140" width="0" height="0"/>
+<rect x="508" y="140" width="0" height="0"/>
+<rect x="508" y="140" width="262" height="134" rx="8" fill="#e8f0ff" stroke="#2f6fed" stroke-width="1.5"/>
+<rect x="502" y="146" width="262" height="134" rx="8" fill="#e8f0ff" stroke="#2f6fed" stroke-width="1.5"/>
+<rect x="496" y="152" width="262" height="134" rx="8" fill="#e8f0ff" stroke="#2f6fed" stroke-width="1.5"/>
+<text x="627" y="170" font-size="13" font-weight="700" text-anchor="middle" fill="#1c2430">BERT-style encoder</text>
+<text x="627" y="192" font-size="11" font-weight="400" text-anchor="middle" fill="#1c2430">reads  [CLS] question [SEP] sentence [SEP]</text>
+<text x="627" y="210" font-size="11" font-weight="400" text-anchor="middle" fill="#5d6b7c">every token attends to every token</text>
+<text x="627" y="232" font-size="11" font-weight="400" text-anchor="middle" fill="#1c2430">[CLS] summary of the pair</text>
+<text x="627" y="250" font-size="11" font-weight="700" text-anchor="middle" fill="#2f6fed">→ linear layer → one number z</text>
+<line x1="772" y1="218.0" x2="812" y2="187" stroke="#475569" stroke-width="1.7" marker-end="url(#ah)"/>
+<line x1="772" y1="226.0" x2="812" y2="225" stroke="#475569" stroke-width="1.7" marker-end="url(#ah)"/>
+<line x1="772" y1="234.0" x2="812" y2="263" stroke="#475569" stroke-width="1.7" marker-end="url(#ah)"/>
+<text x="930" y="124" font-size="12" font-weight="700" text-anchor="middle" fill="#1c2430">z  (untrained guess)</text>
+<line x1="930" y1="138" x2="930" y2="282" stroke="#94a3b8" stroke-width="1.2"/>
+<rect x="930" y="179" width="70.0" height="18" fill="#0f9d77" opacity="0.8"/>
+<text x="1022" y="192" font-size="12" font-weight="700" text-anchor="start" fill="#1c2430">+1.0</text>
+<rect x="895.0" y="217" width="35.0" height="18" fill="#c2410c" opacity="0.8"/>
+<text x="1022" y="230" font-size="12" font-weight="700" text-anchor="start" fill="#1c2430">-0.5</text>
+<text x="1022" y="268" font-size="12" font-weight="700" text-anchor="start" fill="#1c2430">+0.0</text>
+<text x="930" y="300" font-size="10.5" font-weight="400" text-anchor="middle" fill="#5d6b7c">only the order of z matters, not its size</text>
+<rect x="1090" y="128" width="372" height="190" rx="8" fill="#f1f3f6" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="1276.0" y="167.525" font-size="11.5" font-weight="400" text-anchor="middle" fill="#1c2430">Same encoder and output layer for both scorers,</text>
+<text x="1276.0" y="184.525" font-size="11.5" font-weight="400" text-anchor="middle" fill="#1c2430">trained twice with separate weights.</text>
+<text x="1276.0" y="201.525" font-size="11.5" font-weight="400" text-anchor="middle" fill="#1c2430"></text>
+<text x="1276.0" y="218.525" font-size="11.5" font-weight="400" text-anchor="middle" fill="#1c2430">Each sentence is scored on its own; all of a</text>
+<text x="1276.0" y="235.525" font-size="11.5" font-weight="400" text-anchor="middle" fill="#1c2430">question's sentences go through in one batch.</text>
+<text x="1276.0" y="252.525" font-size="11.5" font-weight="400" text-anchor="middle" fill="#1c2430"></text>
+<text x="1276.0" y="269.525" font-size="11.5" font-weight="400" text-anchor="middle" fill="#1c2430">What differs is only what z is trained to match:</text>
+<text x="1276.0" y="286.525" font-size="11.5" font-weight="400" text-anchor="middle" fill="#1c2430">the answer key and the loss (panel B).</text>
+<rect x="20" y="364" width="1460" height="352" rx="14" fill="none" stroke="#7c3aed" stroke-width="2"/>
+<rect x="36" y="352" width="576.8" height="24" rx="12" fill="#7c3aed"/>
+<text x="47" y="368" font-size="13" font-weight="700" text-anchor="start" fill="#fff">B · How each scorer is trained: the guess is graded against an answer key</text>
+<text x="750" y="392" font-size="11.5" font-weight="400" text-anchor="middle" fill="#5d6b7c">Training nudges the encoder weights so that the next z is closer to the key.  Bars show the first nudge on each z for the toy guess above.</text>
+<rect x="40" y="406" width="700" height="296" rx="12" fill="#ffffff" stroke="#2f6fed" stroke-width="1.8"/>
+<rect x="40" y="406" width="700" height="34" rx="12" fill="#e8f0ff" stroke="#2f6fed" stroke-width="1.8"/>
+<text x="56" y="428" font-size="14" font-weight="700" text-anchor="start" fill="#2f6fed">SUP: supporting-fact key</text>
+<text x="724" y="428" font-size="11.5" font-weight="600" text-anchor="end" fill="#2f6fed">free</text>
+<text x="56" y="464" font-size="11.5" font-weight="700" text-anchor="start" fill="#1c2430">Key comes from:</text>
+<text x="170" y="464" font-size="11.5" font-weight="400" text-anchor="start" fill="#1c2430">HotpotQA's human-marked evidence sentences.</text>
+<text x="170" y="481" font-size="11" font-weight="400" text-anchor="start" fill="#5d6b7c">No Qwen runs needed; the same for any generator.</text>
+<text x="56" y="510" font-size="11" font-weight="700" text-anchor="start" fill="#5d6b7c">sentence</text>
+<text x="250" y="510" font-size="11" font-weight="700" text-anchor="middle" fill="#5d6b7c">key</text>
+<text x="330" y="510" font-size="11" font-weight="700" text-anchor="middle" fill="#5d6b7c">z now</text>
+<text x="440" y="510" font-size="10.5" font-weight="600" text-anchor="middle" fill="#c2410c">◄ lower z</text>
+<text x="600" y="510" font-size="10.5" font-weight="600" text-anchor="middle" fill="#0f9d77">raise z ►</text>
+<line x1="520" y1="518" x2="520" y2="606" stroke="#94a3b8" stroke-width="1.2"/>
+<text x="56" y="542" font-size="12" font-weight="700" text-anchor="start" fill="#1c2430">s0</text>
+<text x="80" y="542" font-size="11.5" font-weight="400" text-anchor="start" fill="#1c2430">Ada wrote Moon Garden.</text>
+<rect x="220" y="528" width="60" height="20" rx="4" fill="#dff5ea" stroke="#0f9d77"/>
+<text x="250" y="543" font-size="11.5" font-weight="700" text-anchor="middle" fill="#0f9d77">1</text>
+<text x="330" y="542" font-size="12" font-weight="400" text-anchor="middle" fill="#1c2430">+1.0</text>
+<rect x="520" y="529" width="35.1" height="18" fill="#0f9d77" opacity="0.8"/>
+<text x="563.1" y="542" font-size="11.5" font-weight="600" text-anchor="start" fill="#1c2430">0.27</text>
+<text x="56" y="572" font-size="12" font-weight="700" text-anchor="start" fill="#1c2430">s1</text>
+<text x="80" y="572" font-size="11.5" font-weight="400" text-anchor="start" fill="#1c2430">Ada studied at Hale.</text>
+<rect x="220" y="558" width="60" height="20" rx="4" fill="#dff5ea" stroke="#0f9d77"/>
+<text x="250" y="573" font-size="11.5" font-weight="700" text-anchor="middle" fill="#0f9d77">1</text>
+<text x="330" y="572" font-size="12" font-weight="400" text-anchor="middle" fill="#1c2430">-0.5</text>
+<rect x="520" y="559" width="80.6" height="18" fill="#0f9d77" opacity="0.8"/>
+<text x="608.6" y="572" font-size="11.5" font-weight="600" text-anchor="start" fill="#1c2430">0.62</text>
+<text x="56" y="602" font-size="12" font-weight="700" text-anchor="start" fill="#1c2430">s2</text>
+<text x="80" y="602" font-size="11.5" font-weight="400" text-anchor="start" fill="#1c2430">Rivers flow north.</text>
+<rect x="220" y="588" width="60" height="20" rx="4" fill="#f1f3f6" stroke="#94a3b8"/>
+<text x="250" y="603" font-size="11.5" font-weight="700" text-anchor="middle" fill="#94a3b8">0</text>
+<text x="330" y="602" font-size="12" font-weight="400" text-anchor="middle" fill="#1c2430">+0.0</text>
+<rect x="455.0" y="589" width="65.0" height="18" fill="#c2410c" opacity="0.8"/>
+<text x="447.0" y="602" font-size="11.5" font-weight="600" text-anchor="end" fill="#1c2430">0.50</text>
+<text x="56" y="638" font-size="11.5" font-weight="700" text-anchor="start" fill="#2f6fed">Loss: yes / no cross-entropy, one sentence at a time.</text>
+<text x="56" y="656" font-size="11" font-weight="400" text-anchor="start" fill="#1c2430">Gold sentences are rare, so they are weighted up.</text>
+<text x="56" y="682" font-size="11.5" font-weight="700" text-anchor="start" fill="#1c2430">Judges each sentence alone: gold goes up, non-gold goes down.</text>
+<rect x="760" y="406" width="700" height="296" rx="12" fill="#ffffff" stroke="#c2410c" stroke-width="1.8"/>
+<rect x="760" y="406" width="700" height="34" rx="12" fill="#fff0e6" stroke="#c2410c" stroke-width="1.8"/>
+<text x="776" y="428" font-size="14" font-weight="700" text-anchor="start" fill="#c2410c">LOO: leave-one-out key</text>
+<text x="1444" y="428" font-size="11.5" font-weight="600" text-anchor="end" fill="#c2410c">costly: about 40 Qwen runs per question</text>
+<text x="776" y="464" font-size="11.5" font-weight="700" text-anchor="start" fill="#1c2430">Key comes from:</text>
+<text x="890" y="464" font-size="11.5" font-weight="400" text-anchor="start" fill="#1c2430">Qwen run with and without each sentence.</text>
+<text x="890" y="481" font-size="11" font-weight="400" text-anchor="start" fill="#5d6b7c">Δ = NLL(answer without s) − NLL(answer with s); bigger = needed more.</text>
+<text x="776" y="510" font-size="11" font-weight="700" text-anchor="start" fill="#5d6b7c">sentence</text>
+<text x="970" y="510" font-size="11" font-weight="700" text-anchor="middle" fill="#5d6b7c">key  Δ</text>
+<text x="1050" y="510" font-size="11" font-weight="700" text-anchor="middle" fill="#5d6b7c">z now</text>
+<text x="1160" y="510" font-size="10.5" font-weight="600" text-anchor="middle" fill="#c2410c">◄ lower z</text>
+<text x="1320" y="510" font-size="10.5" font-weight="600" text-anchor="middle" fill="#0f9d77">raise z ►</text>
+<line x1="1240" y1="518" x2="1240" y2="606" stroke="#94a3b8" stroke-width="1.2"/>
+<text x="776" y="542" font-size="12" font-weight="700" text-anchor="start" fill="#1c2430">s0</text>
+<text x="800" y="542" font-size="11.5" font-weight="400" text-anchor="start" fill="#1c2430">Ada wrote Moon Garden.</text>
+<rect x="940" y="528" width="60" height="20" rx="4" fill="#dff5ea" stroke="#0f9d77"/>
+<text x="970" y="543" font-size="11.5" font-weight="700" text-anchor="middle" fill="#0f9d77">2.3</text>
+<text x="1050" y="542" font-size="12" font-weight="400" text-anchor="middle" fill="#1c2430">+1.0</text>
+<rect x="1168.5" y="529" width="71.5" height="18" fill="#c2410c" opacity="0.8"/>
+<text x="1160.5" y="542" font-size="11.5" font-weight="600" text-anchor="end" fill="#1c2430">0.55</text>
+<text x="776" y="572" font-size="12" font-weight="700" text-anchor="start" fill="#1c2430">s1</text>
+<text x="800" y="572" font-size="11.5" font-weight="400" text-anchor="start" fill="#1c2430">Ada studied at Hale.</text>
+<rect x="940" y="558" width="60" height="20" rx="4" fill="#dff5ea" stroke="#0f9d77"/>
+<text x="970" y="573" font-size="11.5" font-weight="700" text-anchor="middle" fill="#0f9d77">4.8</text>
+<text x="1050" y="572" font-size="12" font-weight="400" text-anchor="middle" fill="#1c2430">-0.5</text>
+<rect x="1240" y="559" width="101.4" height="18" fill="#0f9d77" opacity="0.8"/>
+<text x="1349.4" y="572" font-size="11.5" font-weight="600" text-anchor="start" fill="#1c2430">0.78</text>
+<text x="776" y="602" font-size="12" font-weight="700" text-anchor="start" fill="#1c2430">s2</text>
+<text x="800" y="602" font-size="11.5" font-weight="400" text-anchor="start" fill="#1c2430">Rivers flow north.</text>
+<rect x="940" y="588" width="60" height="20" rx="4" fill="#f1f3f6" stroke="#94a3b8"/>
+<text x="970" y="603" font-size="11.5" font-weight="700" text-anchor="middle" fill="#94a3b8">0.0</text>
+<text x="1050" y="602" font-size="12" font-weight="400" text-anchor="middle" fill="#1c2430">+0.0</text>
+<rect x="1211.4" y="589" width="28.6" height="18" fill="#c2410c" opacity="0.8"/>
+<text x="1203.4" y="602" font-size="11.5" font-weight="600" text-anchor="end" fill="#1c2430">0.22</text>
+<text x="776" y="638" font-size="11.5" font-weight="700" text-anchor="start" fill="#c2410c">Loss: ranking loss (ListNet) over the whole question.</text>
+<text x="776" y="656" font-size="11" font-weight="400" text-anchor="start" fill="#1c2430">Match softmax(z) to softmax(Δ) across the question's sentences.</text>
+<text x="776" y="682" font-size="11.5" font-weight="700" text-anchor="start" fill="#1c2430">Judges the ranking: s1 must outrank s0, though both are gold.</text>
+<rect x="20" y="748" width="1460" height="128" rx="14" fill="none" stroke="#0f9d77" stroke-width="2"/>
+<rect x="36" y="736" width="576.8" height="24" rx="12" fill="#0f9d77"/>
+<text x="47" y="752" font-size="13" font-weight="700" text-anchor="start" fill="#fff">C · After training: test time (no key, no loss, no Qwen runs for scoring)</text>
+<rect x="40" y="776" width="262" height="72" rx="8" fill="#e6f7f1" stroke="#0f9d77" stroke-width="1.5"/>
+<text x="171.0" y="808.2" font-size="12" font-weight="700" text-anchor="middle" fill="#1c2430">New question</text>
+<text x="171.0" y="824.2" font-size="12" font-weight="400" text-anchor="middle" fill="#1c2430">and its sentences</text>
+<line x1="302" y1="812" x2="330" y2="812" stroke="#475569" stroke-width="1.7" marker-end="url(#ah)"/>
+<rect x="330" y="776" width="262" height="72" rx="8" fill="#e6f7f1" stroke="#0f9d77" stroke-width="1.5"/>
+<text x="461.0" y="808.2" font-size="12" font-weight="700" text-anchor="middle" fill="#1c2430">Trained scorer</text>
+<text x="461.0" y="824.2" font-size="12" font-weight="400" text-anchor="middle" fill="#1c2430">one pass: z per sentence</text>
+<line x1="592" y1="812" x2="620" y2="812" stroke="#475569" stroke-width="1.7" marker-end="url(#ah)"/>
+<rect x="620" y="776" width="262" height="72" rx="8" fill="#e8f0ff" stroke="#2f6fed" stroke-width="1.5"/>
+<text x="751.0" y="808.2" font-size="12" font-weight="700" text-anchor="middle" fill="#1c2430">Rank by z</text>
+<text x="751.0" y="824.2" font-size="12" font-weight="400" text-anchor="middle" fill="#1c2430">s1  &gt;  s0  &gt;  s2</text>
+<line x1="882" y1="812" x2="910" y2="812" stroke="#475569" stroke-width="1.7" marker-end="url(#ah)"/>
+<rect x="910" y="776" width="262" height="72" rx="8" fill="#e6f7f1" stroke="#0f9d77" stroke-width="1.5"/>
+<text x="1041.0" y="808.2" font-size="12" font-weight="700" text-anchor="middle" fill="#1c2430">Keep from the top</text>
+<text x="1041.0" y="824.2" font-size="12" font-weight="400" text-anchor="middle" fill="#1c2430">until the budget is full</text>
+<line x1="1172" y1="812" x2="1200" y2="812" stroke="#475569" stroke-width="1.7" marker-end="url(#ah)"/>
+<rect x="1200" y="776" width="262" height="72" rx="8" fill="#e6f7f1" stroke="#0f9d77" stroke-width="1.5"/>
+<text x="1331.0" y="808.2" font-size="12" font-weight="700" text-anchor="middle" fill="#1c2430">Prune the cache</text>
+<text x="1331.0" y="824.2" font-size="12" font-weight="400" text-anchor="middle" fill="#1c2430">evict what was not kept</text>
+<text x="750" y="866" font-size="11" font-weight="400" text-anchor="middle" fill="#5d6b7c">Toy: budget fits two sentences, so s1 and s0 are kept and s2 is evicted. LOO's costly measurement is not repeated here; the scorer predicts it.</text>
+</svg>
