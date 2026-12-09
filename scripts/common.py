@@ -8,6 +8,7 @@ import bisect
 import collections
 import inspect
 import json
+import os
 import random
 import re
 import string
@@ -52,7 +53,7 @@ def load_generator(name=GENERATOR, device=None):
     from transformers import AutoModelForCausalLM
 
     device = device or get_device()
-    dtype = torch.float16 if device in ("mps", "cuda") else torch.float32
+    dtype = getattr(torch, os.environ.get("LINGUPINGU_DTYPE", "float32"))   # float16 is faster but noisier
     tok = AutoTokenizer.from_pretrained(name)
     model = AutoModelForCausalLM.from_pretrained(name, dtype=dtype, attn_implementation="eager")
     return model.to(device).eval(), tok, device
