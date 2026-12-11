@@ -1,0 +1,1205 @@
+Windows PowerShell 5.1
+Copyright (C) Microsoft Corporation. All rights reserved.
+
+PS C:\Users\hemen> ssh hande@dsmlp-login.ucsd.edu
+Duo is required to log into this system, please check for a Duo push after authentication. You are required to use Duo once every 8 hours.
+hande@dsmlp-login.ucsd.edu's password:
+Permission denied, please try again.
+hande@dsmlp-login.ucsd.edu's password:
+Linux dsmlp-login 6.1.0-54-amd64 #1 SMP PREEMPT_DYNAMIC Debian 6.1.190-1 (2026-10-16) x86_64
+
+Notice on User Information Visibility
+
+The DSMLP platform operates on a multi-user Linux environment, where standard
+system tools, such as the who command, may allow limited visibility into active user
+sessions, including usernames and login sources. This functionality has been part of
+Unix-based systems since their inception and is commonly used for resource coordination.
+UC San Diego takes user privacy seriously and is actively evaluating options to
+mitigate concerns while maintaining system integrity. If you have any questions, please
+contact ITS Security at security@ucsd.edu.
+
+
+The programs included with the Debian GNU/Linux system are free software;
+the exact distribution terms for each program are described in the
+individual files in /usr/share/doc/*/copyright.
+
+Debian GNU/Linux comes with ABSOLUTELY NO WARRANTY, to the extent
+permitted by applicable law.
+Last login: Wed Dec  9 20:03:01 2026 from 128.54.152.252
+Hello hande, you are currently logged into dsmlp-login
+
+You are using 0% CPU on this system
+
+
+
+
+
+
+
+hande@dsmlp-login:~$ REQUESTS_CA_BUNDLE=/etc/ssl/certs/ca-certificates.crt launch-sp26-cuda128.sh -W LIGN167_FA26_001 -c 4 -m 24 -g 1 -l gpu-class=medium -s
+Wed Dec 9 10:13:27 PM PST 2026 Submitting job hande-2861533
+Warning: spec.containers[0].env[12]: hides previous definition of "HOME", which may be dropped when using apply
+Warning: spec.containers[0].env[15]: hides previous definition of "LOGNAME", which may be dropped when using apply
+pod/hande-2861533 created
+Wed Dec  9 10:13:32 PM PST 2026 INFO starting up - pod status: Pending ; Started container init-support
+Wed Dec  9 10:13:36 PM PST 2026 INFO pod assigned to node: its-dsmlp-n30.ucsd.edu
+Wed Dec  9 10:13:36 PM PST 2026 INFO ghcr.io/ucsd-ets/sp26-cuda128:main is now active.
+hande@hande-2861533:~$ cd ~/private
+git clone https://github.com/draande/LinguPingu-Final-Project.git
+cd LinguPingu-Final-Project
+python -m venv --system-site-packages .venv-cu128
+source .venv-cu128/bin/activate
+pip install --quiet scikit-learn scipy matplotlib
+fatal: destination path 'LinguPingu-Final-Project' already exists and is not an empty directory.
+
+[notice] A new release of pip is available: 26.0.1 -> 26.3
+[notice] To update, run: pip install --upgrade pip
+(.venv-cu128) hande@hande-2861533:~/private/LinguPingu-Final-Project$ pip install --upgrade pip
+Requirement already satisfied: pip in ./.venv-cu128/lib/python3.13/site-packages (26.0.1)
+Collecting pip
+  Downloading pip-26.3-py3-none-any.whl.metadata (4.6 kB)
+Downloading pip-26.3-py3-none-any.whl (2.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.0/2.0 MB 172.8 MB/s  0:00:00
+Installing collected packages: pip
+  Attempting uninstall: pip
+    Found existing installation: pip 26.0.1
+    Uninstalling pip-26.0.1:
+      Successfully uninstalled pip-26.0.1
+Successfully installed pip-26.3
+(.venv-cu128) hande@hande-2861533:~/private/LinguPingu-Final-Project$ cd ~/private/LinguPingu-Final-Project
+source .venv-cu128/bin/activate
+export USE_TF=0
+export LINGUPINGU_DTYPE=float32
+set -euo pipefail
+
+mkdir -p data/processed data/loo_labels checkpoints results logs
+
+python -u scripts/01_prepare_data.py --n-train 500 --n-dev 60 --n-test 300 --seed 0 2>&1 | tee logs/01_prepare_data_500.log
+python -u scripts/02_full_cache_run.py --split dev --n 20 --max-new 32 2>&1 | tee logs/02_full_cache_500.log
+python -u scripts/03_loo_labels.py --n-train 500 --n-dev 60 --chunk 4 2>&1 | tee logs/03_loo_labels_500.log
+python -u scripts/04_train_sup.py --epochs 3 --bs 32 --seed 0 2>&1 | tee logs/04_train_sup_500.log
+python -u scripts/05_train_loo.py --epochs 8 --ex-per-step 4 --temp 2.0 --seed 0 2>&1 | tee logs/05_train_loo_500.log
+python -u scripts/06_check_scorers.py --split test 2>&1 | tee logs/06_check_scorers_500.log
+python -u scripts/07_main_sweep.py --n-test 300 --max-new 32 --seed 0 2>&1 | tee logs/07_main_sweep_500.log
+python -u scripts/08_profile_cost.py --n 16 --warmup 2 --max-new 32 2>&1 | tee logs/08_profile_cost_500.log
+python -u scripts/09_analyze.py 2>&1 | tee logs/09_analyze_500.log
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+{
+  "sizes": {
+    "train": 500,
+    "dev": 60,
+    "test": 300
+  },
+  "sentences_per_example": {
+    "mean": 43.15,
+    "min": 26,
+    "max": 60
+  },
+  "prompt_tokens": {
+    "mean": 1749.45,
+    "min": 1121,
+    "max": 2304
+  },
+  "gold_per_example": 2.4107142857142856,
+  "types": {
+    "bridge": 447,
+    "comparison": 113
+  }
+}
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:  53%|█████▎    | 155/290 [00:00<00:00, 1535Loading weights: 100%|██████████| 290/290 [00:00<00:00, 1049.85it/s]
+Q: Jimmy Yuill, is a member of the Royal Shakespeare Company and later joined the Renaissance Theatre Company, he has appeared in many of Kenneth Branagh's films, most recently as Corin in which 2006 film written and directed by Kenneth Branagh, and based on the Shakespearean play of the same name?
+   gold='As You Like It'  full="Jimmy Yuill is a member of the Royal Shakespeare Company and later joined the Renaissance Theatre Company. He has appeared in many of Kenneth Branagh's films, most"  none='Kenneth Branagh'
+Q: What music magazine ran from 1942 to 2008 and had a compilation album "The Wild Bunch" in 1984?
+   gold='Hit Parader'  full='Hit Parader'  none='The music magazine that ran from 1942 to 2008 and had a compilation album "The Wild Bunch" in 19'
+Q: Which stadium in Orlando opened in 1936 and is found west of the home venue for the Orlando City SC?
+   gold='Camping World Stadium'  full='Orlando Citrus Bowl'  none='Orlando Magic Stadium'
+Q:  Charles Runnington was born in a country in southern what?
+   gold='England'  full='Charles Runnington was born in Hertfordshire, England'  none='southern'
+Q: One of John Candy's most renouwned onscreen performances was as Dell Griffith in an American comedy film from what year?
+   gold='1987'  full='1993'  none='1997'
+{
+  "full": {
+    "n": 20,
+    "EM": 0.25,
+    "F1": 0.3812091503267974,
+    "prefill_s": 0.1704097693320364,
+    "decode_s": 0.18126948699355125,
+    "prompt_tokens": 1565.35
+  },
+  "none": {
+    "n": 20,
+    "EM": 0.15,
+    "F1": 0.20454545454545453,
+    "prefill_s": 0.016545892274007202,
+    "decode_s": 0.10556399244815111,
+    "prompt_tokens": 101.5
+  }
+}
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:  55%|█████▍    | 159/290 [00:00<00:00, 1574Loading weights: 100%|██████████| 290/290 [00:00<00:00, 1007.80it/s]
+[train 54/500] base_nll=9.16 max_delta=4.20
+[train 55/500] base_nll=2.69 max_delta=7.79
+[train 56/500] base_nll=0.72 max_delta=2.18
+[train 57/500] base_nll=6.35 max_delta=12.40
+[train 58/500] base_nll=3.84 max_delta=6.81
+[train 59/500] base_nll=8.94 max_delta=2.38
+[train 60/500] base_nll=3.59 max_delta=0.07
+[train 61/500] base_nll=0.93 max_delta=16.03
+[train 62/500] base_nll=13.33 max_delta=81.96
+[train 64/500] base_nll=3.90 max_delta=51.71
+[train 65/500] base_nll=8.71 max_delta=11.81
+[train 66/500] base_nll=3.54 max_delta=1.57
+[train 67/500] base_nll=11.52 max_delta=1.15
+[train 68/500] base_nll=6.05 max_delta=0.09
+[train 69/500] base_nll=13.29 max_delta=32.87
+[train 70/500] base_nll=10.28 max_delta=3.36
+[train 71/500] base_nll=0.31 max_delta=0.31
+[train 72/500] base_nll=8.70 max_delta=1.40
+[train 73/500] base_nll=4.07 max_delta=0.71
+[train 74/500] base_nll=13.79 max_delta=4.92
+[train 75/500] base_nll=4.00 max_delta=2.50
+[train 76/500] base_nll=5.23 max_delta=68.92
+[train 77/500] base_nll=0.99 max_delta=1.34
+[train 78/500] base_nll=1.40 max_delta=1.01
+[train 79/500] base_nll=8.16 max_delta=13.11
+[train 80/500] base_nll=0.03 max_delta=0.02
+[train 81/500] base_nll=13.10 max_delta=36.60
+[train 82/500] base_nll=13.81 max_delta=7.69
+[train 83/500] base_nll=0.34 max_delta=7.59
+[train 84/500] base_nll=8.26 max_delta=5.21
+[train 85/500] base_nll=4.69 max_delta=-0.04
+[train 86/500] base_nll=0.09 max_delta=0.19
+[train 87/500] base_nll=3.48 max_delta=7.26
+[train 88/500] base_nll=2.89 max_delta=-0.29
+[train 89/500] base_nll=10.85 max_delta=0.81
+error: Internal error occurred: Internal error occurred: error executing command in container: signal: killed
+pod "hande-2861533" deleted from hande namespace
+hande@dsmlp-login:~$ client_loop: send disconnect: Connection reset
+PS C:\Users\hemen> REQUESTS_CA_BUNDLE=/etc/ssl/certs/ca-certificates.crt launch-sp26-cuda128.sh -W LIGN167_FA26_001 -c 4 -m 32 -g 1 -l gpu-class=medium -s
+REQUESTS_CA_BUNDLE=/etc/ssl/certs/ca-certificates.crt : The term
+'REQUESTS_CA_BUNDLE=/etc/ssl/certs/ca-certificates.crt' is not recognized as the name of a cmdlet, function, script
+file, or operable program. Check the spelling of the name, or if a path was included, verify that the path is correct
+and try again.
+At line:1 char:1
++ REQUESTS_CA_BUNDLE=/etc/ssl/certs/ca-certificates.crt launch-sp26-cud ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (REQUESTS_CA_BUN...ertificates.crt:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+
+PS C:\Users\hemen> ssh hande@dsmlp-login.ucsd.edu
+Duo is required to log into this system, please check for a Duo push after authentication. You are required to use Duo once every 8 hours.
+hande@dsmlp-login.ucsd.edu's password:
+Linux dsmlp-login 6.1.0-54-amd64 #1 SMP PREEMPT_DYNAMIC Debian 6.1.190-1 (2026-10-16) x86_64
+
+Notice on User Information Visibility
+
+The DSMLP platform operates on a multi-user Linux environment, where standard
+system tools, such as the who command, may allow limited visibility into active user
+sessions, including usernames and login sources. This functionality has been part of
+Unix-based systems since their inception and is commonly used for resource coordination.
+UC San Diego takes user privacy seriously and is actively evaluating options to
+mitigate concerns while maintaining system integrity. If you have any questions, please
+contact ITS Security at security@ucsd.edu.
+
+
+The programs included with the Debian GNU/Linux system are free software;
+the exact distribution terms for each program are described in the
+individual files in /usr/share/doc/*/copyright.
+
+Debian GNU/Linux comes with ABSOLUTELY NO WARRANTY, to the extent
+permitted by applicable law.
+Last login: Wed Dec  9 22:13:07 2026 from 128.54.152.252
+Hello hande, you are currently logged into dsmlp-login
+
+You are using 0% CPU on this system
+
+
+
+
+
+
+
+hande@dsmlp-login:~$ REQUESTS_CA_BUNDLE=/etc/ssl/certs/ca-certificates.crt launch-sp26-cuda128.sh -W LIGN167_FA26_001 -c 4 -m 32 -g 1 -l gpu-class=medium -s
+Wed Dec 9 10:46:09 PM PST 2026 Submitting job hande-2884081
+Warning: spec.containers[0].env[12]: hides previous definition of "HOME", which may be dropped when using apply
+Warning: spec.containers[0].env[15]: hides previous definition of "LOGNAME", which may be dropped when using apply
+pod/hande-2884081 created
+Wed Dec  9 10:46:13 PM PST 2026 INFO starting up - pod status: Pending ; Started container init-support
+Wed Dec  9 10:46:17 PM PST 2026 INFO pod assigned to node: its-dsmlp-n30.ucsd.edu
+Wed Dec  9 10:46:18 PM PST 2026 INFO ghcr.io/ucsd-ets/sp26-cuda128:main is now active.
+hande@hande-2884081:~$ cd ~/private/LinguPingu-Final-Project
+source .venv-cu128/bin/activate
+export USE_TF=0
+export LINGUPINGU_DTYPE=bfloat16
+set -euo pipefail
+
+# Confirm GPU is active (should print CUDA: True + GPU model)
+python -c "import torch; print('CUDA:', torch.cuda.is_available(), '| GPU:', torch.cuda.get_device_name(0) if torch.cuda.is_available() else 'NONE')"
+
+# Confirm saved progress so far
+wc -l data/loo_labels/train.jsonl
+
+# Resume Stage 3 with --chunk 2 (very low memory) + finish Stages 4-9
+python -u scripts/03_loo_labels.py --n-train 500 --n-dev 60 --chunk 2 2>&1 | tee -a logs/03_loo_labels_500.log
+python -u scripts/04_train_sup.py --epochs 3 --bs 32 --seed 0 2>&1 | tee logs/04_train_sup_500.log
+python -u scripts/05_train_loo.py --epochs 8 --ex-per-step 4 --temp 2.0 --seed 0 2>&1 | tee logs/05_train_loo_500.log
+python -u scripts/06_check_scorers.py --split test 2>&1 | tee logs/06_check_scorers_500.log
+python -u scripts/07_main_sweep.py --n-test 300 --max-new 32 --seed 0 2>&1 | tee logs/07_main_sweep_500.log
+python -u scripts/08_profile_cost.py --n 16 --warmup 2 --max-new 32 2>&1 | tee logs/08_profile_cost_500.log
+python -u scripts/09_analyze.py 2>&1 | tee logs/09_analyze_500.log
+CUDA: True | GPU: NVIDIA RTX A5000
+83 data/loo_labels/train.jsonl
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights: 100%|██████████| 290/290 [00:00<00:00, 6854.79it/s]
+[train 90/500] base_nll=12.48 max_delta=15.14
+[train 91/500] base_nll=3.28 max_delta=17.29
+[train 92/500] base_nll=2.35 max_delta=-0.09
+[train 93/500] base_nll=12.54 max_delta=8.77
+[train 94/500] base_nll=6.30 max_delta=0.70
+[train 95/500] base_nll=0.50 max_delta=0.23
+[train 96/500] base_nll=12.89 max_delta=92.05
+[train 97/500] base_nll=4.72 max_delta=13.11
+[train 98/500] base_nll=7.49 max_delta=0.87
+[train 99/500] base_nll=6.15 max_delta=2.09
+[train 100/500] base_nll=7.66 max_delta=0.36
+[train 102/500] base_nll=12.22 max_delta=11.66
+[train 103/500] base_nll=9.67 max_delta=4.62
+[train 104/500] base_nll=0.94 max_delta=0.36
+[train 105/500] base_nll=3.10 max_delta=0.42
+[train 106/500] base_nll=5.72 max_delta=0.18
+[train 107/500] base_nll=2.14 max_delta=16.83
+[train 108/500] base_nll=7.02 max_delta=14.78
+[train 109/500] base_nll=5.91 max_delta=4.03
+[train 111/500] base_nll=1.68 max_delta=22.12
+[train 113/500] base_nll=1.77 max_delta=7.44
+[train 114/500] base_nll=8.89 max_delta=18.31
+[train 115/500] base_nll=2.26 max_delta=3.49
+[train 116/500] base_nll=4.71 max_delta=0.09
+[train 117/500] base_nll=6.21 max_delta=5.19
+[train 118/500] base_nll=13.70 max_delta=0.89
+[train 119/500] base_nll=0.11 max_delta=5.14
+[train 120/500] base_nll=4.65 max_delta=17.10
+[train 121/500] base_nll=0.72 max_delta=0.53
+[train 122/500] base_nll=3.22 max_delta=-0.01
+[train 123/500] base_nll=3.46 max_delta=0.25
+[train 124/500] base_nll=13.77 max_delta=2.73
+[train 125/500] base_nll=3.31 max_delta=1.52
+[train 126/500] base_nll=2.39 max_delta=0.00
+[train 127/500] base_nll=0.86 max_delta=4.51
+[train 128/500] base_nll=0.90 max_delta=14.29
+[train 129/500] base_nll=0.56 max_delta=0.46
+[train 130/500] base_nll=0.21 max_delta=2.62
+[train 131/500] base_nll=8.55 max_delta=0.76
+[train 132/500] base_nll=5.03 max_delta=13.22
+[train 133/500] base_nll=0.66 max_delta=0.10
+[train 134/500] base_nll=4.09 max_delta=0.94
+[train 135/500] base_nll=6.94 max_delta=16.65
+[train 136/500] base_nll=4.15 max_delta=0.32
+[train 137/500] base_nll=3.97 max_delta=-0.71
+pod "hande-2884081" deleted from hande namespace
+hande@dsmlp-login:~$ REQUESTS_CA_BUNDLE=/etc/ssl/certs/ca-cehande@dsmlp-login:~$ REQUESTS_CA_BUNDLE=/etc/ssl/certs/ca-certificates.c
+hande@dsmlp-login:~$ ssh hande@dsmlp-login.ucsd.edu
+The authenticity of host 'dsmlp-login.ucsd.edu (127.0.1.1)' can't be established.
+ED25519 key fingerprint is SHA256:5vdPXYr8pBBP+5tJHSL8rU6DXx19o2M/NqhRc7Lc6ho.
+This key is not known by any other names.
+Are you sure you want to continue connecting (yes/no/[fingerprint])? yes
+Warning: Permanently added 'dsmlp-login.ucsd.edu' (ED25519) to the list of known hosts.
+Duo is required to log into this system, please check for a Duo push after authentication. You are required to use Duo once every 8 hours.
+hande@dsmlp-login.ucsd.edu's password:
+Linux dsmlp-login 6.1.0-54-amd64 #1 SMP PREEMPT_DYNAMIC Debian 6.1.190-1 (2026-10-16) x86_64
+
+Notice on User Information Visibility
+
+The DSMLP platform operates on a multi-user Linux environment, where standard
+system tools, such as the who command, may allow limited visibility into active user
+sessions, including usernames and login sources. This functionality has been part of
+Unix-based systems since their inception and is commonly used for resource coordination.
+UC San Diego takes user privacy seriously and is actively evaluating options to
+mitigate concerns while maintaining system integrity. If you have any questions, please
+contact ITS Security at security@ucsd.edu.
+
+
+The programs included with the Debian GNU/Linux system are free software;
+the exact distribution terms for each program are described in the
+individual files in /usr/share/doc/*/copyright.
+
+Debian GNU/Linux comes with ABSOLUTELY NO WARRANTY, to the extent
+permitted by applicable law.
+Last login: Wed Dec  9 22:45:52 2026 from 128.54.152.252
+Hello hande, you are currently logged into dsmlp-login
+
+You are using 0% CPU on this system
+
+
+
+
+
+
+
+hande@dsmlp-login:~$ REQUESTS_CA_BUNDLE=/etc/ssl/certs/ca-certificates.crt launch-sp26-cuda128.sh -W LIGN167_FA26_001 -c 4 -m 32 -g 1 -l gpu-class=medium -s
+Wed Dec 9 10:57:09 PM PST 2026 Submitting job hande-2893331
+Warning: spec.containers[0].env[12]: hides previous definition of "HOME", which may be dropped when using apply
+Warning: spec.containers[0].env[15]: hides previous definition of "LOGNAME", which may be dropped when using apply
+pod/hande-2893331 created
+Wed Dec  9 10:57:15 PM PST 2026 INFO starting up - pod status: Pending ; Container image "ghcr.io/ucsd-ets/sp26-cuda128:main" already present on machine
+Wed Dec  9 10:57:19 PM PST 2026 INFO pod assigned to node: its-dsmlp-n30.ucsd.edu
+Wed Dec  9 10:57:19 PM PST 2026 INFO ghcr.io/ucsd-ets/sp26-cuda128:main is now active.
+hande@hande-2893331:~$ REQUESTS_CA_BUNDLE=/etc/ssl/certs/ca-certificates.crt launch-sp26-cuda128.sh -W LIGN167_FA26_001 -c 4 -m 32 -g 1 -l gpu-class=medium -b
+bash: launch-sp26-cuda128.sh: command not found
+hande@hande-2893331:~$ kubesh hande-2893331
+bash: kubesh: command not found
+hande@hande-2893331:~$ cd ~/private/LinguPingu-Final-Project
+
+cat << 'EOF' > run_500.sh
+#!/usr/bin/env bash
+set -euo pipefail
+source .venv-cu128/bin/activate
+export USE_TF=0
+export LINGUPINGU_DTYPE=bfloat16
+
+python -u scripts/03_loo_labels.py --n-train 500 --n-dev 60 --chunk 2 2>&1 | tee -a logs/03_loo_labels_500.log
+python -u scripts/04_train_sup.py --epochs 3 --bs 32 --seed 0 2>&1 | tee logs/04_train_sup_500.log
+python -u scripts/05_train_loo.py --epochs 8 --ex-per-step 4 --temp 2.0 --seed 0 2>&1 | tee logs/05_train_loo_500.log
+python -u scripts/06_check_scorers.py --split test 2>&1 | tee logs/06_check_scorers_500.log
+python -u scripts/07_main_sweep.py --n-test 300 --max-new 32 --seed 0 2>&1 | tee logs/07_main_sweep_500.log
+python -u scripts/08_profile_cost.py --n 16 --warmup 2 --max-new 32 2>&1 | tee logs/08_profile_cost_500.log
+python -u scripts/09_analyze.py 2>&1 | tee logs/09_analyze_500.log
+echo "=== ALL STAGES DONE ==="
+EOF
+
+chmod +x run_500.sh
+nohup ./run_500.sh > logs/run_500_master.log 2>&1 &
+[1] 133
+hande@hande-2893331:~/private/LinguPingu-Final-Project$ tail -f logs/run_500_master.log
+nohup: ignoring input
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights: 100%|██████████| 290/290 [00:00<00:00, 5907.21it/s]
+[train 138/500] base_nll=6.88 max_delta=0.63
+[train 139/500] base_nll=1.55 max_delta=2.89
+[train 140/500] base_nll=2.20 max_delta=5.76
+[train 141/500] base_nll=8.20 max_delta=17.10
+[train 142/500] base_nll=1.56 max_delta=1.11
+[train 143/500] base_nll=10.42 max_delta=6.75
+[train 144/500] base_nll=12.13 max_delta=17.03
+[train 145/500] base_nll=3.04 max_delta=2.17
+[train 146/500] base_nll=10.24 max_delta=7.71
+[train 147/500] base_nll=4.45 max_delta=0.81
+[train 148/500] base_nll=10.50 max_delta=1.05
+[train 150/500] base_nll=5.96 max_delta=32.03
+[train 151/500] base_nll=2.84 max_delta=0.34
+[train 152/500] base_nll=8.72 max_delta=18.18
+[train 153/500] base_nll=2.17 max_delta=0.32
+[train 154/500] base_nll=3.37 max_delta=5.09
+[train 156/500] base_nll=6.00 max_delta=1.30
+[train 157/500] base_nll=11.02 max_delta=2.92
+[train 158/500] base_nll=1.11 max_delta=0.58
+[train 159/500] base_nll=4.48 max_delta=0.52
+[train 160/500] base_nll=6.53 max_delta=0.32
+[train 161/500] base_nll=8.50 max_delta=2.23
+[train 162/500] base_nll=3.08 max_delta=0.47
+[train 163/500] base_nll=2.00 max_delta=2.45
+[train 164/500] base_nll=1.28 max_delta=10.80
+[train 165/500] base_nll=8.69 max_delta=1.55
+[train 166/500] base_nll=1.09 max_delta=1.62
+[train 167/500] base_nll=1.39 max_delta=0.52
+[train 168/500] base_nll=8.15 max_delta=2.64
+[train 169/500] base_nll=3.88 max_delta=22.76
+[train 170/500] base_nll=7.58 max_delta=11.57
+[train 171/500] base_nll=3.51 max_delta=0.78
+[train 172/500] base_nll=1.25 max_delta=7.66
+[train 173/500] base_nll=5.38 max_delta=3.53
+[train 175/500] base_nll=0.92 max_delta=0.67
+[train 176/500] base_nll=7.43 max_delta=0.96
+[train 177/500] base_nll=6.92 max_delta=1.40
+[train 178/500] base_nll=0.77 max_delta=0.86
+[train 179/500] base_nll=3.32 max_delta=19.60
+[train 180/500] base_nll=10.64 max_delta=0.59
+[train 182/500] base_nll=9.11 max_delta=2.00
+[train 183/500] base_nll=6.26 max_delta=34.99
+[train 184/500] base_nll=2.35 max_delta=3.96
+[train 185/500] base_nll=7.40 max_delta=3.02
+[train 186/500] base_nll=4.04 max_delta=1.28
+[train 187/500] base_nll=7.14 max_delta=12.05
+[train 188/500] base_nll=3.57 max_delta=6.66
+[train 189/500] base_nll=2.83 max_delta=0.48
+[train 191/500] base_nll=12.29 max_delta=13.95
+[train 192/500] base_nll=6.02 max_delta=1.96
+[train 194/500] base_nll=5.65 max_delta=6.43
+[train 195/500] base_nll=14.36 max_delta=10.77
+[train 196/500] base_nll=6.18 max_delta=13.15
+[train 197/500] base_nll=3.14 max_delta=0.62
+[train 198/500] base_nll=0.52 max_delta=4.96
+[train 199/500] base_nll=0.49 max_delta=0.24
+[train 200/500] base_nll=3.68 max_delta=0.06
+[train 202/500] base_nll=2.65 max_delta=10.17
+[train 203/500] base_nll=6.44 max_delta=16.83
+[train 204/500] base_nll=11.92 max_delta=4.73
+[train 205/500] base_nll=7.49 max_delta=1.51
+[train 206/500] base_nll=3.35 max_delta=0.04
+[train 207/500] base_nll=9.53 max_delta=1.79
+[train 208/500] base_nll=0.66 max_delta=0.13
+[train 209/500] base_nll=8.23 max_delta=30.52
+[train 210/500] base_nll=0.16 max_delta=7.27
+[train 211/500] base_nll=5.36 max_delta=-0.17
+[train 212/500] base_nll=4.01 max_delta=0.84
+pod "hande-2893331" deleted from hande namespace
+hande@dsmlp-login:~$ kubectl get events --sort-by='.lastTimestamp' | tail -n 15
+46m         Normal   Killing     pod/hande-2861533   Stopping container c1
+21m         Normal   Pulled      pod/hande-2884081   Container image "ghcr.io/ucsd-ets/sp26-cuda128:main" already present on machine
+21m         Normal   Started     pod/hande-2884081   Started container init-support
+21m         Normal   Created     pod/hande-2884081   Created container: init-support
+21m         Normal   Pulled      pod/hande-2884081   Container image "ghcr.io/ucsd-ets/k8s-support:updated-passwd" already present on machine
+21m         Normal   Created     pod/hande-2884081   Created container: c1
+21m         Normal   Started     pod/hande-2884081   Started container c1
+16m         Normal   Killing     pod/hande-2884081   Stopping container c1
+10m         Normal   Pulled      pod/hande-2893331   Container image "ghcr.io/ucsd-ets/k8s-support:updated-passwd" already present on machine
+10m         Normal   Created     pod/hande-2893331   Created container: init-support
+10m         Normal   Started     pod/hande-2893331   Started container init-support
+10m         Normal   Pulled      pod/hande-2893331   Container image "ghcr.io/ucsd-ets/sp26-cuda128:main" already present on machine
+10m         Normal   Created     pod/hande-2893331   Created container: c1
+10m         Normal   Started     pod/hande-2893331   Started container c1
+99s         Normal   Killing     pod/hande-2893331   Stopping container c1
+hande@dsmlp-login:~$ REQUESTS_CA_BUNDLE=/etc/ssl/certs/ca-certificates.crt launch-sp26-cuda128.sh -W LIGN167_FA26_001 -c 4 -m 32 -g 1 -l gpu-class=medium -b -S
+Wed Dec 9 11:08:34 PM PST 2026 Submitting job hande-2902517
+Warning: spec.containers[0].env[12]: hides previous definition of "HOME", which may be dropped when using apply
+Warning: spec.containers[0].env[15]: hides previous definition of "LOGNAME", which may be dropped when using apply
+pod/hande-2902517 created
+Wed Dec  9 11:08:38 PM PST 2026 INFO starting up - pod status: Pending ; Started container init-support
+Wed Dec  9 11:08:42 PM PST 2026 INFO pod assigned to node: its-dsmlp-n30.ucsd.edu
+Wed Dec  9 11:08:42 PM PST 2026 INFO ghcr.io/ucsd-ets/sp26-cuda128:main is now active.
+Connect to your background pod via: "kubesh hande-2902517"
+Please remember to shut down via: "kubectl delete pod hande-2902517" ; "kubectl get pods" to list running pods.
+You may retrieve output from your pod via: "kubectl logs hande-2902517".
+PODNAME=hande-2902517
+hande@dsmlp-login:~$ kubectl get pods
+NAME            READY   STATUS    RESTARTS   AGE
+hande-2902517   1/1     Running   0          10s
+hande@dsmlp-login:~$ kubesh 2902517
+Error: Pod "2902517" does not appear to exist. Run 'kubectl get pods' to list running pods.
+hande@dsmlp-login:~$ kubesh hande-2902517
+hande@hande-2902517:~$ cd ~/private/LinguPingu-Final-Project && nohup ./run_500.sh > logs/run_500_master.log 2>&1 &
+[1] 128
+hande@hande-2902517:~$ tail -f logs/run_500_master.log
+tail: cannot open 'logs/run_500_master.log' for reading: No such file or directory
+tail: no files remaining
+hande@hande-2902517:~$ cd ~/private/LinguPingu-Final-Project
+tail -f logs/run_500_master.log
+nohup: ignoring input
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights: 100%|██████████| 290/290 [00:00<00:00, 8251.97it/s]
+[train 215/500] base_nll=1.42 max_delta=3.58
+[train 217/500] base_nll=1.85 max_delta=1.39
+[train 219/500] base_nll=6.13 max_delta=8.04
+[train 220/500] base_nll=1.83 max_delta=6.16
+[train 221/500] base_nll=0.04 max_delta=0.01
+[train 222/500] base_nll=3.97 max_delta=0.83
+[train 223/500] base_nll=11.96 max_delta=0.64
+[train 224/500] base_nll=7.81 max_delta=14.48
+[train 225/500] base_nll=0.70 max_delta=1.56
+[train 226/500] base_nll=1.81 max_delta=2.90
+[train 227/500] base_nll=0.59 max_delta=0.29
+[train 228/500] base_nll=3.82 max_delta=0.60
+[train 229/500] base_nll=0.44 max_delta=0.97
+[train 230/500] base_nll=13.68 max_delta=1.49
+[train 231/500] base_nll=0.24 max_delta=0.07
+[train 232/500] base_nll=7.37 max_delta=12.19
+[train 233/500] base_nll=6.33 max_delta=11.13
+[train 234/500] base_nll=1.93 max_delta=0.95
+[train 235/500] base_nll=3.72 max_delta=0.94
+[train 236/500] base_nll=6.15 max_delta=9.13
+[train 237/500] base_nll=1.16 max_delta=1.96
+[train 238/500] base_nll=0.67 max_delta=6.60
+[train 239/500] base_nll=4.96 max_delta=2.23
+[train 240/500] base_nll=3.18 max_delta=1.65
+[train 241/500] base_nll=3.41 max_delta=2.79
+[train 242/500] base_nll=9.10 max_delta=4.38
+[train 243/500] base_nll=6.28 max_delta=0.47
+[train 244/500] base_nll=6.36 max_delta=1.10
+[train 245/500] base_nll=4.47 max_delta=0.53
+[train 246/500] base_nll=12.35 max_delta=1.46
+[train 247/500] base_nll=1.45 max_delta=17.30
+[train 248/500] base_nll=14.89 max_delta=3.34
+[train 249/500] base_nll=7.91 max_delta=2.18
+[train 250/500] base_nll=10.08 max_delta=12.68
+[train 251/500] base_nll=4.70 max_delta=5.25
+[train 252/500] base_nll=11.98 max_delta=1.10
+[train 253/500] base_nll=5.79 max_delta=21.27
+[train 254/500] base_nll=11.80 max_delta=12.08
+[train 255/500] base_nll=9.08 max_delta=0.94
+[train 256/500] base_nll=11.93 max_delta=35.07
+[train 257/500] base_nll=4.48 max_delta=4.75
+[train 258/500] base_nll=9.13 max_delta=1.68
+[train 259/500] base_nll=12.46 max_delta=13.40
+[train 260/500] base_nll=5.16 max_delta=0.86
+[train 261/500] base_nll=8.14 max_delta=2.31
+[train 262/500] base_nll=5.29 max_delta=0.62
+[train 263/500] base_nll=7.58 max_delta=0.35
+[train 264/500] base_nll=6.57 max_delta=11.02
+[train 266/500] base_nll=4.47 max_delta=2.78
+[train 267/500] base_nll=2.51 max_delta=2.02
+[train 268/500] base_nll=0.04 max_delta=0.04
+[train 269/500] base_nll=0.55 max_delta=2.03
+[train 270/500] base_nll=6.32 max_delta=0.95
+[train 271/500] base_nll=7.34 max_delta=6.29
+[train 272/500] base_nll=4.82 max_delta=1.26
+[train 273/500] base_nll=2.16 max_delta=0.69
+[train 274/500] base_nll=4.43 max_delta=12.85
+[train 275/500] base_nll=0.42 max_delta=7.87
+[train 276/500] base_nll=5.74 max_delta=22.58
+[train 277/500] base_nll=11.31 max_delta=0.27
+[train 278/500] base_nll=6.89 max_delta=17.03
+[train 279/500] base_nll=4.52 max_delta=2.41
+[train 281/500] base_nll=1.38 max_delta=14.50
+[train 282/500] base_nll=4.72 max_delta=0.36
+[train 283/500] base_nll=3.89 max_delta=8.48
+[train 284/500] base_nll=0.10 max_delta=0.13
+[train 285/500] base_nll=8.67 max_delta=13.93
+[train 286/500] base_nll=4.52 max_delta=0.18
+[train 288/500] base_nll=10.18 max_delta=11.49
+[train 289/500] base_nll=6.84 max_delta=2.19
+[train 290/500] base_nll=11.36 max_delta=1.14
+[train 291/500] base_nll=9.65 max_delta=2.19
+[train 292/500] base_nll=1.63 max_delta=0.31
+[train 293/500] base_nll=4.48 max_delta=0.43
+[train 294/500] base_nll=8.37 max_delta=1.48
+[train 295/500] base_nll=14.11 max_delta=5.50
+[train 296/500] base_nll=2.93 max_delta=2.89
+[train 297/500] base_nll=13.10 max_delta=1.97
+[train 298/500] base_nll=3.83 max_delta=2.02
+[train 299/500] base_nll=8.44 max_delta=2.78
+[train 300/500] base_nll=2.53 max_delta=0.08
+[train 301/500] base_nll=0.45 max_delta=0.10
+[train 302/500] base_nll=1.00 max_delta=2.04
+[train 303/500] base_nll=1.13 max_delta=2.04
+[train 304/500] base_nll=0.84 max_delta=18.65
+[train 305/500] base_nll=2.86 max_delta=20.43
+[train 306/500] base_nll=12.34 max_delta=6.16
+[train 307/500] base_nll=5.42 max_delta=1.83
+[train 308/500] base_nll=2.34 max_delta=10.71
+[train 309/500] base_nll=5.75 max_delta=3.67
+[train 310/500] base_nll=0.57 max_delta=0.36
+[train 311/500] base_nll=7.36 max_delta=12.32
+[train 312/500] base_nll=0.14 max_delta=2.57
+[train 313/500] base_nll=9.46 max_delta=0.20
+[train 314/500] base_nll=7.17 max_delta=13.67
+[train 315/500] base_nll=4.46 max_delta=0.43
+[train 316/500] base_nll=0.26 max_delta=1.11
+[train 317/500] base_nll=1.41 max_delta=11.13
+[train 318/500] base_nll=4.43 max_delta=8.61
+[train 319/500] base_nll=11.44 max_delta=30.79
+[train 320/500] base_nll=10.69 max_delta=2.07
+[train 321/500] base_nll=6.51 max_delta=11.36
+[train 322/500] base_nll=0.31 max_delta=3.44
+[train 323/500] base_nll=1.83 max_delta=2.16
+[train 324/500] base_nll=0.41 max_delta=13.39
+[train 325/500] base_nll=5.45 max_delta=3.69
+[train 326/500] base_nll=9.38 max_delta=0.82
+[train 327/500] base_nll=8.13 max_delta=11.11
+[train 328/500] base_nll=2.78 max_delta=0.51
+[train 329/500] base_nll=1.86 max_delta=2.72
+[train 330/500] base_nll=1.61 max_delta=3.16
+[train 331/500] base_nll=4.03 max_delta=1.08
+[train 332/500] base_nll=7.49 max_delta=7.90
+[train 333/500] base_nll=3.03 max_delta=2.10
+[train 334/500] base_nll=0.46 max_delta=11.73
+[train 335/500] base_nll=6.44 max_delta=25.91
+[train 336/500] base_nll=1.28 max_delta=7.48
+[train 337/500] base_nll=3.88 max_delta=0.70
+[train 338/500] base_nll=5.09 max_delta=3.34
+[train 339/500] base_nll=3.74 max_delta=1.58
+[train 340/500] base_nll=6.42 max_delta=9.77
+[train 341/500] base_nll=0.52 max_delta=0.46
+hande@dsmlp-login:~$ ^C
+hande@dsmlp-login:~$ ^C
+hande@dsmlp-login:~$ kubectl get pods
+NAME            READY   STATUS    RESTARTS   AGE
+hande-2902517   1/1     Running   0          18m
+hande@dsmlp-login:~$ kubesh hande-2902517
+tail -f ~/private/LinguPingu-Final-Project/logs/run_500_master.log
+hande@hande-2902517:~$ tail -f ~/private/LinguPingu-Final-Project/logs/run_500_master.log
+[train 426/500] base_nll=2.54 max_delta=1.47
+[train 427/500] base_nll=12.12 max_delta=3.34
+[train 428/500] base_nll=3.29 max_delta=1.63
+[train 429/500] base_nll=10.77 max_delta=5.51
+[train 430/500] base_nll=0.77 max_delta=7.83
+[train 431/500] base_nll=1.56 max_delta=2.77
+[train 432/500] base_nll=6.05 max_delta=15.00
+[train 433/500] base_nll=0.60 max_delta=4.13
+[train 434/500] base_nll=0.28 max_delta=0.11
+[train 435/500] base_nll=3.17 max_delta=4.61
+[train 436/500] base_nll=5.20 max_delta=2.47
+[train 437/500] base_nll=4.45 max_delta=3.97
+[train 438/500] base_nll=4.46 max_delta=0.63
+[train 439/500] base_nll=7.40 max_delta=10.45
+[train 440/500] base_nll=2.72 max_delta=-0.12
+[train 441/500] base_nll=6.26 max_delta=7.25
+[train 442/500] base_nll=1.34 max_delta=1.84
+[train 443/500] base_nll=0.26 max_delta=0.77
+[train 444/500] base_nll=3.00 max_delta=10.86
+[train 445/500] base_nll=9.04 max_delta=1.35
+[train 446/500] base_nll=3.28 max_delta=22.17
+[train 447/500] base_nll=3.29 max_delta=9.58
+[train 448/500] base_nll=5.85 max_delta=24.03
+[train 449/500] base_nll=14.01 max_delta=2.78
+[train 450/500] base_nll=2.56 max_delta=1.92
+[train 451/500] base_nll=3.62 max_delta=0.41
+[train 452/500] base_nll=3.53 max_delta=2.30
+[train 453/500] base_nll=3.15 max_delta=0.23
+[train 454/500] base_nll=7.81 max_delta=1.02
+[train 455/500] base_nll=4.57 max_delta=1.68
+[train 456/500] base_nll=9.00 max_delta=4.80
+[train 458/500] base_nll=5.31 max_delta=0.27
+[train 459/500] base_nll=9.39 max_delta=1.44
+[train 460/500] base_nll=13.16 max_delta=18.54
+[train 461/500] base_nll=4.14 max_delta=1.33
+[train 462/500] base_nll=0.95 max_delta=4.51
+[train 463/500] base_nll=0.30 max_delta=4.39
+[train 464/500] base_nll=6.69 max_delta=8.77
+[train 465/500] base_nll=9.59 max_delta=14.06
+[train 466/500] base_nll=14.19 max_delta=3.46
+[train 467/500] base_nll=5.83 max_delta=0.50
+[train 468/500] base_nll=6.30 max_delta=37.69
+[train 469/500] base_nll=5.92 max_delta=2.81
+[train 470/500] base_nll=4.10 max_delta=0.89
+[train 471/500] base_nll=10.44 max_delta=15.58
+[train 472/500] base_nll=3.21 max_delta=1.23
+[train 473/500] base_nll=2.74 max_delta=0.77
+[train 474/500] base_nll=0.04 max_delta=0.14
+[train 475/500] base_nll=7.81 max_delta=2.14
+[train 476/500] base_nll=11.94 max_delta=5.50
+[train 477/500] base_nll=11.73 max_delta=0.86
+[train 478/500] base_nll=13.95 max_delta=22.90
+[train 479/500] base_nll=4.51 max_delta=0.63
+[train 480/500] base_nll=0.34 max_delta=1.21
+[train 481/500] base_nll=5.89 max_delta=1.01
+[train 482/500] base_nll=2.38 max_delta=0.22
+[train 483/500] base_nll=0.05 max_delta=0.24
+[train 486/500] base_nll=10.38 max_delta=1.69
+[train 488/500] base_nll=9.40 max_delta=6.66
+[train 489/500] base_nll=8.22 max_delta=4.36
+[train 490/500] base_nll=5.42 max_delta=0.95
+[train 491/500] base_nll=7.26 max_delta=13.01
+[train 493/500] base_nll=9.79 max_delta=0.74
+[train 494/500] base_nll=1.34 max_delta=1.76
+[train 495/500] base_nll=11.17 max_delta=3.20
+[train 496/500] base_nll=0.95 max_delta=0.16
+[train 497/500] base_nll=4.64 max_delta=3.43
+[train 498/500] base_nll=0.97 max_delta=0.22
+[train 499/500] base_nll=11.80 max_delta=6.23
+[train 500/500] base_nll=8.32 max_delta=1.85
+[dev 1/60] base_nll=8.08 max_delta=0.95
+[dev 2/60] base_nll=0.09 max_delta=1.99
+[dev 3/60] base_nll=0.93 max_delta=1.78
+[dev 4/60] base_nll=3.14 max_delta=1.08
+[dev 5/60] base_nll=6.35 max_delta=1.09
+[dev 6/60] base_nll=10.53 max_delta=10.12
+[dev 7/60] base_nll=4.27 max_delta=0.25
+[dev 8/60] base_nll=0.52 max_delta=6.92
+[dev 9/60] base_nll=8.00 max_delta=1.60
+[dev 10/60] base_nll=14.34 max_delta=14.64
+[dev 11/60] base_nll=0.07 max_delta=0.58
+[dev 13/60] base_nll=6.05 max_delta=0.11
+[dev 14/60] base_nll=6.59 max_delta=0.54
+[dev 15/60] base_nll=13.48 max_delta=4.57
+[dev 17/60] base_nll=3.55 max_delta=1.00
+[dev 18/60] base_nll=1.64 max_delta=1.08
+[dev 19/60] base_nll=3.09 max_delta=0.97
+[dev 20/60] base_nll=7.04 max_delta=14.73
+[dev 21/60] base_nll=6.10 max_delta=6.35
+[dev 23/60] base_nll=9.39 max_delta=11.56
+[dev 24/60] base_nll=5.20 max_delta=30.99
+[dev 25/60] base_nll=9.43 max_delta=0.21
+[dev 26/60] base_nll=5.74 max_delta=10.74
+[dev 27/60] base_nll=2.99 max_delta=0.12
+[dev 28/60] base_nll=5.05 max_delta=3.37
+[dev 29/60] base_nll=3.71 max_delta=2.82
+[dev 30/60] base_nll=14.76 max_delta=17.81
+[dev 31/60] base_nll=6.90 max_delta=0.09
+[dev 32/60] base_nll=8.29 max_delta=18.72
+[dev 33/60] base_nll=1.42 max_delta=2.30
+[dev 34/60] base_nll=1.51 max_delta=6.09
+[dev 35/60] base_nll=2.46 max_delta=4.10
+[dev 36/60] base_nll=1.38 max_delta=2.48
+[dev 37/60] base_nll=7.92 max_delta=1.70
+[dev 38/60] base_nll=13.71 max_delta=0.43
+[dev 39/60] base_nll=0.95 max_delta=4.68
+[dev 40/60] base_nll=1.35 max_delta=0.19
+[dev 41/60] base_nll=3.59 max_delta=7.75
+[dev 42/60] base_nll=3.42 max_delta=4.21
+[dev 43/60] base_nll=0.16 max_delta=0.19
+[dev 44/60] base_nll=0.29 max_delta=5.27
+[dev 45/60] base_nll=0.03 max_delta=0.02
+[dev 46/60] base_nll=1.85 max_delta=0.15
+[dev 47/60] base_nll=13.79 max_delta=10.95
+[dev 48/60] base_nll=0.32 max_delta=1.53
+[dev 50/60] base_nll=1.08 max_delta=0.27
+[dev 51/60] base_nll=6.11 max_delta=2.87
+[dev 52/60] base_nll=10.85 max_delta=0.57
+[dev 53/60] base_nll=2.50 max_delta=29.14
+[dev 54/60] base_nll=10.97 max_delta=22.65
+[dev 55/60] base_nll=2.20 max_delta=0.39
+[dev 56/60] base_nll=0.47 max_delta=0.15
+[dev 57/60] base_nll=5.96 max_delta=2.45
+[dev 58/60] base_nll=0.20 max_delta=9.78
+[dev 59/60] base_nll=2.06 max_delta=16.48
+[dev 60/60] base_nll=1.54 max_delta=2.02
+{
+  "train": {
+    "labelled": 471,
+    "skipped_this_run": 29,
+    "mean_delta_gold": 2.3944287565158344,
+    "mean_delta_non_gold": -0.03955889835820298,
+    "top_delta_sentence_is_gold": 0.6963906581740976
+  },
+  "dev": {
+    "labelled": 56,
+    "skipped_this_run": 4,
+    "mean_delta_gold": 2.1273207476179143,
+    "mean_delta_non_gold": -0.05435266353410601,
+    "top_delta_sentence_is_gold": 0.625
+  }
+}
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/71 [00:00<?, ?itLoading weights: 100%|██████████| 71/71 [00:00<00:00, 42996.76it/s]
+[transformers] BertModel LOAD REPORT from: google/bert_uncased_L-4_H-256_A-4
+Key                                        | Status     |  |
+-------------------------------------------+------------+--+-
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  |
+cls.seq_relationship.bias                  | UNEXPECTED |  |
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  |
+cls.seq_relationship.weight                | UNEXPECTED |  |
+cls.predictions.transform.dense.bias       | UNEXPECTED |  |
+cls.predictions.decoder.bias               | UNEXPECTED |  |
+cls.predictions.decoder.weight             | UNEXPECTED |  |
+cls.predictions.transform.dense.weight     | UNEXPECTED |  |
+cls.predictions.bias                       | UNEXPECTED |  |
+
+Notes:
+- UNEXPECTED:   can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[sup] epoch 0 loss 0.9478 | dev AUPRC 0.408  recall@gold 0.491
+error: Internal error occurred: Internal error occurred: error executing command in container: signal: killed
+tail: cannot open '/dsmlp/home-fs03/22/622/hande/private/LinguPingu-Final-Project/logs/run_500_master.log' for reading: No such file or directory
+tail: no files remaining
+hande@dsmlp-login:~$ kubectl get pods
+NAME            READY   STATUS    RESTARTS   AGE
+hande-2902517   1/1     Running   0          31m
+hande@dsmlp-login:~$ kubesh hande-2902517
+hande@hande-2902517:~$ tail -n 30 ~/private/LinguPingu-Final-Project/logs/run_500_master.log
+cls.predictions.transform.dense.bias       | UNEXPECTED |  |
+cls.predictions.transform.dense.weight     | UNEXPECTED |  |
+cls.seq_relationship.weight                | UNEXPECTED |  |
+cls.predictions.decoder.bias               | UNEXPECTED |  |
+cls.predictions.bias                       | UNEXPECTED |  |
+cls.predictions.decoder.weight             | UNEXPECTED |  |
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  |
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  |
+cls.seq_relationship.bias                  | UNEXPECTED |  |
+
+Notes:
+- UNEXPECTED:   can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+methods: ['full', 'none', 'random', 'oracle', 'tfidf', 'snapkv', 'h2o', 'sup', 'loo']
+[1/300] 5a825a9d gold='tenure' -> full@1.0="The team's his", none@0.0='Ruffin Horne M', random@0.1="The team's int", random@0.3="The team's hea" ...
+[2/300] 5a7153d0 gold='Nusretiye Mosque' -> full@1.0='The Nusretiye ', none@0.0='The Nusretiye ', random@0.1='The Nusretiye ', random@0.3='The Nusretiye ' ...
+[3/300] 5ae528ed gold='Revengers Tragedy' -> full@1.0='Repo Chick', none@0.0='The name of th', random@0.1='Repozitorium', random@0.3='Repo Chick' ...
+[4/300] 5adfc503 gold='Alice Springs, Northern Territory' -> full@1.0='The sports com', none@0.0='The sports com', random@0.1='The sports com', random@0.3='The sports com' ...
+[5/300] 5a84e61b gold="show's 500th episode" -> full@1.0='The milestone ', none@0.0='At Long Last L', random@0.1='The milestone ', random@0.3='The milestone ' ...
+[6/300] 5abdf122 gold='Bob Seger' -> full@1.0='Bob Seger', none@0.0='Robert C Seger', random@0.1='Bob Seger', random@0.3='Bob Dylan' ...
+[7/300] 5a88d745 gold='director' -> full@1.0='David Yates wa', none@0.0='Pietro Germi', random@0.1='David Yates wa', random@0.3='David Yates wa' ...
+[8/300] 5abc0a5d gold='no' -> full@1.0='Yes, both Frea', none@0.0='No', random@0.1='Yes, both Frea', random@0.3='Yes, both Frea' ...
+[9/300] 5a77a65b gold='September 8, 2017' -> full@1.0='February 17, 2', none@0.0='February 17, 2', random@0.1='February 17, 2', random@0.3='February 17, 2' ...
+[10/300] 5a77174f gold='Les Temps modernes' -> full@1.0='Simone de Beau', none@0.0='Simone de Beau', random@0.1='Simone de Beau', random@0.3='Simone de Beau' ...
+[11/300] 5ab4fd0b gold='Mexico City' -> full@1.0='Sind Valley', none@0.0='Mundo Perdido ', random@0.1='Santiago de Ch', random@0.3='Sind Valley' ...
+[12/300] 5ac519a9 gold='Sully Erna' -> full@1.0='Chris Cornell', none@0.0='Godsmack', random@0.1='Chris Cornell', random@0.3='Chris Cornell ' ...
+[13/300] 5a9064d0 gold='Tariq Khan' -> full@1.0='Shreya Ghoshal', none@0.0='The actor whos', random@0.1='Shah Rukh Khan', random@0.3='Shreya Ghoshal' ...
+[14/300] 5ac1c188 gold='American' -> full@1.0='Russell Leong', none@0.0='Johnny Verona,', random@0.1='Russell Crowe', random@0.3='Russell James' ...
+[15/300] 5a9064c7 gold='Lester' -> full@1.0='Jack', none@0.0='Jack', random@0.1='Jack', random@0.3='Jack' ...
+[16/300] 5a75f320 gold='Jim Davis' -> full@1.0='Jim Davis', none@0.0='The actor born', random@0.1='Jim Davis', random@0.3='Jim Davis' ...
+[17/300] 5ae75a5a gold='Agent Vinod' -> full@1.0='Kriti Sanon ap', none@0.0='Kriti Sanon ap', random@0.1='Kriti Sanon ap', random@0.3='Kriti Sanon ap' ...
+hande@hande-2902517:~$  hande@dsmlp-login:~$ kubesh hande-2902517
+hande@hande-2902517:~$ cat ~/private/LinguPingu-Final-Project/logs/06_check_scorers_500.log
+tail -n 15 ~/private/LinguPingu-Final-Project/logs/run_500_master.log
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights: 100%|██████████| 71/71 [00:00<00:00, 47097.20it/s]
+[transformers] BertModel LOAD REPORT from: google/bert_uncased_L-4_H-256_A-4
+Key                                        | Status     |  |
+-------------------------------------------+------------+--+-
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  |
+cls.predictions.decoder.weight             | UNEXPECTED |  |
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  |
+cls.predictions.transform.dense.weight     | UNEXPECTED |  |
+cls.seq_relationship.weight                | UNEXPECTED |  |
+cls.seq_relationship.bias                  | UNEXPECTED |  |
+cls.predictions.bias                       | UNEXPECTED |  |
+cls.predictions.decoder.bias               | UNEXPECTED |  |
+cls.predictions.transform.dense.bias       | UNEXPECTED |  |
+
+Notes:
+- UNEXPECTED:   can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+Loading weights: 100%|██████████| 71/71 [00:00<00:00, 26430.78it/s]
+[transformers] BertModel LOAD REPORT from: google/bert_uncased_L-4_H-256_A-4
+Key                                        | Status     |  |
+-------------------------------------------+------------+--+-
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  |
+cls.predictions.decoder.weight             | UNEXPECTED |  |
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  |
+cls.predictions.transform.dense.weight     | UNEXPECTED |  |
+cls.seq_relationship.weight                | UNEXPECTED |  |
+cls.seq_relationship.bias                  | UNEXPECTED |  |
+cls.predictions.bias                       | UNEXPECTED |  |
+cls.predictions.decoder.bias               | UNEXPECTED |  |
+cls.predictions.transform.dense.bias       | UNEXPECTED |  |
+
+Notes:
+- UNEXPECTED:   can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+scorer         recall@gold  gold in top5    AUPRC
+random               0.058         0.003    0.058
+tfidf                0.411         0.270    0.324
+oracle               1.000         1.000    1.000
+sup/seed0            0.478         0.433    0.377
+loo/seed0            0.332         0.213    0.185
+GATE: ['loo/seed0'] do not beat both random and TF-IDF on recall@gold (0.411).
+[189/300] 5ab7f001 gold='Sean Yseult.' -> full@1.0='Sean Yseult', none@0.0='The context do', random@0.1='Sean Winnebago', random@0.3='Sean Throne' ...
+[190/300] 5ae6233c gold="schoolmaster at J. L. Young's Adelaide Educational Institution and at Saint Peter's College." -> full@1.0='school', none@0.0='Thomas Boutflo', random@0.1='school', random@0.3='school chaplai' ...
+[191/300] 5a8ac059 gold='Gondorian soldier' -> full@1.0='Mark D. Bright', none@0.0='Philip Reeve', random@0.1='Mark D. Bright', random@0.3='Mark D. Bright' ...
+[192/300] 5add39c4 gold='yes' -> full@1.0='Yes', none@0.0='Yes', random@0.1='Yes', random@0.3='Yes' ...
+[193/300] 5a77897f gold='an organ' -> full@1.0='The flashing w', none@0.0='Jason Regler s', random@0.1='The flashing w', random@0.3='The flashing w' ...
+[194/300] 5a8ee431 gold='Treaty of Gandamak' -> full@1.0='The Treaty of ', none@0.0='The first phas', random@0.1='The official e', random@0.3='The Treaty of ' ...
+[195/300] 5ae3bb0d gold='Nikolai Morozov' -> full@1.0='Nikolai Morozo', none@0.0='Olga Pershanko', random@0.1='Nikolai Blagov', random@0.3='Nikolai Morozo' ...
+[196/300] 5ab6390f gold='Woking, England' -> full@1.0='South African ', none@0.0='Anheuser-Busch', random@0.1='South America', random@0.3='South Africa' ...
+[197/300] 5ab9d442 gold='Miller Brewing' -> full@1.0='The History of', none@0.0='American brewe', random@0.1='The History of', random@0.3='The History of' ...
+[198/300] 5ab42ef5 gold='Gareth' -> full@1.0='Carl Grimes', none@0.0='The actor who ', random@0.1='Carl Weathers', random@0.3='Carl Weathers' ...
+[199/300] 5ae4aba2 gold='grandfather' -> full@1.0='grandson', none@0.0='King of Poland', random@0.1='grandson', random@0.3='grandson' ...
+[200/300] 5a773d89 gold='1892' -> full@1.0='1997 Alabama C', none@0.0='The first year', random@0.1='1997 Alabama C', random@0.3='1997 Alabama C' ...
+[201/300] 5a8f05b1 gold='Viscount Cranborne' -> full@1.0='Lord Salisbury', none@0.0='William Pery s', random@0.1='Lord Berkeley ', random@0.3='Lord Robert Ce' ...
+[202/300] 5ae1319c gold='"An All-Colored Vaudeville Show"' -> full@1.0='Fayard Nichola', none@0.0='The tap dancin', random@0.1='Fayard', random@0.3='Fayard Antonio' ...
+[203/300] 5a7a112a gold='drummer' -> full@1.0='Mark Gaudet is', none@0.0='Mark Gaudet is', random@0.1='Mark Gaudet an', random@0.3='Mark Gaudet is' ...
+hande@hande-2902517:~$ tail -n 15 ~/private/LinguPingu-Final-Project/logs/run_500_master.log
+[191/300] 5a8ac059 gold='Gondorian soldier' -> full@1.0='Mark D. Bright', none@0.0='Philip Reeve', random@0.1='Mark D. Bright', random@0.3='Mark D. Bright' ...
+[192/300] 5add39c4 gold='yes' -> full@1.0='Yes', none@0.0='Yes', random@0.1='Yes', random@0.3='Yes' ...
+[193/300] 5a77897f gold='an organ' -> full@1.0='The flashing w', none@0.0='Jason Regler s', random@0.1='The flashing w', random@0.3='The flashing w' ...
+[194/300] 5a8ee431 gold='Treaty of Gandamak' -> full@1.0='The Treaty of ', none@0.0='The first phas', random@0.1='The official e', random@0.3='The Treaty of ' ...
+[195/300] 5ae3bb0d gold='Nikolai Morozov' -> full@1.0='Nikolai Morozo', none@0.0='Olga Pershanko', random@0.1='Nikolai Blagov', random@0.3='Nikolai Morozo' ...
+[196/300] 5ab6390f gold='Woking, England' -> full@1.0='South African ', none@0.0='Anheuser-Busch', random@0.1='South America', random@0.3='South Africa' ...
+[197/300] 5ab9d442 gold='Miller Brewing' -> full@1.0='The History of', none@0.0='American brewe', random@0.1='The History of', random@0.3='The History of' ...
+[198/300] 5ab42ef5 gold='Gareth' -> full@1.0='Carl Grimes', none@0.0='The actor who ', random@0.1='Carl Weathers', random@0.3='Carl Weathers' ...
+[199/300] 5ae4aba2 gold='grandfather' -> full@1.0='grandson', none@0.0='King of Poland', random@0.1='grandson', random@0.3='grandson' ...
+[200/300] 5a773d89 gold='1892' -> full@1.0='1997 Alabama C', none@0.0='The first year', random@0.1='1997 Alabama C', random@0.3='1997 Alabama C' ...
+[201/300] 5a8f05b1 gold='Viscount Cranborne' -> full@1.0='Lord Salisbury', none@0.0='William Pery s', random@0.1='Lord Berkeley ', random@0.3='Lord Robert Ce' ...
+[202/300] 5ae1319c gold='"An All-Colored Vaudeville Show"' -> full@1.0='Fayard Nichola', none@0.0='The tap dancin', random@0.1='Fayard', random@0.3='Fayard Antonio' ...
+[203/300] 5a7a112a gold='drummer' -> full@1.0='Mark Gaudet is', none@0.0='Mark Gaudet is', random@0.1='Mark Gaudet an', random@0.3='Mark Gaudet is' ...
+[204/300] 5add311b gold='Apatosaurus' -> full@1.0='Raymond Ochoa ', none@0.0='Raymond Ochoa ', random@0.1='Raymond Ochoa ', random@0.3='Raymond Ochoa ' ...
+[205/300] 5adde653 gold="Hail! Hail! Rock 'n' Roll" -> full@1.0='Almost Sunrise', none@0.0='Almost Sunrise', random@0.1='Almost Sunrise', random@0.3='Almost Sunrise' ...
+hande@hande-2902517:~$ tail -n 15 ~/private/LinguPingu-Final-Project/logs/run_500_master.log
+[218/300] 5a7be1ab gold='Fortean' -> full@1.0='UFO Magazine c', none@0.0='Charles Hoy Fo', random@0.1='UFO Magazine c', random@0.3='UFO Magazine c' ...
+[219/300] 5a74f8bd gold='Tim Cluess' -> full@1.0='Tim Cluess', none@0.0='Steve Prohm', random@0.1='Tim Cluess', random@0.3='Tim Cluess' ...
+[220/300] 5a7f924c gold='Eric Banadinović' -> full@1.0='Shaun Micallef', none@0.0='Ricky Gervais', random@0.1='Shaun Micallef', random@0.3='Shaun Micallef' ...
+[221/300] 5adbe1a7 gold="Lowe's" -> full@1.0="Lowe's", none@0.0='The name of th', random@0.1="Lowe's", random@0.3='Lithia Motors' ...
+[222/300] 5adbf349 gold='yes' -> full@1.0='Yes', none@0.0='No', random@0.1='Yes', random@0.3='Yes' ...
+[223/300] 5ab5a455 gold='AMC Theatres' -> full@1.0='Cineplex Odeon', none@0.0='The Cineplex O', random@0.1='Cineplex Odeon', random@0.3='Cineplex Odeon' ...
+[224/300] 5a8af05d gold='Manchester United' -> full@1.0='Manchester Uni', none@0.0='Old Trafford', random@0.1='Manchester Uni', random@0.3='Manchester Uni' ...
+[225/300] 5adecc77 gold='Jeremy Hammond' -> full@1.0='Sigurdur Thord', none@0.0='Whistleblower', random@0.1='Sigurdur Assan', random@0.3='Sigurdur Assan' ...
+[226/300] 5adf2777 gold='281' -> full@1.0='The actress wh', none@0.0='The actress wh', random@0.1='The actress wh', random@0.3='The actress wh' ...
+[227/300] 5adf5cd2 gold='Metro Manila' -> full@1.0='Cebu City', none@0.0='Philippines', random@0.1='Cebu City', random@0.3='Cebu City' ...
+[228/300] 5ae4a326 gold='Fujioka, Gunma' -> full@1.0='Canada', none@0.0='Buck-Tick hail', random@0.1='Canada', random@0.3='Canada' ...
+[229/300] 5a790d8f gold='George Harrison' -> full@1.0='Sharon Gannon', none@0.0='The English mu', random@0.1='Shawn Mendes', random@0.3='Sharon Gannon' ...
+[230/300] 5a79c9cc gold='Hot Lead and Cold Feet' -> full@1.0='The Greatest G', none@0.0='The Greatest G', random@0.1='The Greatest G', random@0.3='The Greatest G' ...
+[231/300] 5a8cb288 gold='Oregon' -> full@1.0='The mass killi', none@0.0='Oakland', random@0.1='The mass killi', random@0.3='The mass killi' ...
+[232/300] 5ae2cda5 gold='Bryan Shelton White' -> full@1.0='Bryan White', none@0.0='Diamond Rio', random@0.1='Bryan Adams', random@0.3='Bryan White' ...
+hande@hande-2902517:~$ tail -n 15 ~/private/LinguPingu-Final-Project/logs/run_500_master.log
+[243/300] 5abc5951 gold='Graduados' -> full@1.0='Patricia Longo', none@0.0='Isabel Macedo', random@0.1='Patricia Longa', random@0.3='Patricia Longo' ...
+[244/300] 5ac29cf8 gold='Rowan Blanchard' -> full@1.0='Matthew Tishle', none@0.0='Sabrina Carpen', random@0.1='Matthew McCona', random@0.3='Matthew Tishle' ...
+[245/300] 5ab4774d gold='In Crash, there is no betting, as in Brag' -> full@1.0='Crash is simil', none@0.0='No', random@0.1='Crash is simil', random@0.3='Crash is simil' ...
+[246/300] 5a89bf18 gold='yes' -> full@1.0='Yes', none@0.0='Yes', random@0.1='Yes', random@0.3='Yes' ...
+[247/300] 5ae791ef gold='February' -> full@1.0='March', none@0.0='New York', random@0.1='March', random@0.3='March' ...
+[248/300] 5a8b7e9c gold='flowering plants' -> full@1.0='Psychopsis and', none@0.0='genus of flowe', random@0.1='Psychopsis and', random@0.3='Psychopsis and' ...
+[249/300] 5ae7ff74 gold='16 March 1987' -> full@1.0='January 8, 200', none@0.0='No', random@0.1='January 8, 200', random@0.3='January 8, 200' ...
+[250/300] 5ae0d731 gold='Toshi Ichiyanagi' -> full@1.0='Toshi Ichiyana', none@0.0='John Cage', random@0.1='Toshi Ichiyana', random@0.3='Toshi Ichiyana' ...
+[251/300] 5a7e1ad1 gold='Nebula Award, the Philip K. Dick Award, and the Hugo Award' -> full@1.0='The first book', none@0.0='The first book', random@0.1='The first book', random@0.3='The first book' ...
+[252/300] 5ae13165 gold='no' -> full@1.0='No', none@0.0='No', random@0.1='No', random@0.3='No' ...
+[253/300] 5a8d7b17 gold='51,271' -> full@1.0='53,438', none@0.0='The 2010 popul', random@0.1='52', random@0.3='53,438' ...
+[254/300] 5abc8d00 gold='848' -> full@1.0='13 km', none@0.0='Sydney', random@0.1='1', random@0.3='1' ...
+[255/300] 5ac05638 gold='"The Ring" magazine' -> full@1.0='World Boxing O', none@0.0='Ambrose Mendy ', random@0.1='World Boxing O', random@0.3='World Boxing F' ...
+[256/300] 5ae2ee5e gold='Royal Governor Lord Dunmore' -> full@1.0='The 1st Virgin', none@0.0='The 1st Virgin', random@0.1='The 1st Virgin', random@0.3='The 1st Virgin' ...
+[257/300] 5ae4d3c9 gold='Istanbul, Turkey' -> full@1.0='Beyoğlu distri', none@0.0='The city where', random@0.1='Bulgaria', random@0.3='Bulgaria' ...
+hande@hande-2902517:~$ tail -n 15 ~/private/LinguPingu-Final-Project/logs/run_500_master.log
+[271/300] 5ae2c696 gold='Keeper of the Privy Seal of Scotland' -> full@1.0='The political ', none@0.0='The political ', random@0.1='The political ', random@0.3='The political ' ...
+[272/300] 5a88a147 gold='Salvia' -> full@1.0='Salvia has mor', none@0.0='Salvia', random@0.1='Salvia has mor', random@0.3='Salvia has mor' ...
+[273/300] 5a799dfb gold='Caesars Palace Grand Prix' -> full@1.0='Jeff Wood made', none@0.0='Jeff Wood made', random@0.1='Jeff Wood made', random@0.3='Jeff Wood made' ...
+[274/300] 5add3ccc gold='Klasky Csupo' -> full@1.0='The Secret of ', none@0.0='The founder of', random@0.1='The founder of', random@0.3='The Secret of ' ...
+[275/300] 5ae72fc5 gold='Jaipur' -> full@1.0='Mundawar is a ', none@0.0='Rajasthan', random@0.1='Mundawar is a ', random@0.3='Mundawar is a ' ...
+[276/300] 5ae7308d gold='Caligula' -> full@1.0='The Roman Empe', none@0.0='Mark Antony', random@0.1='The Roman Empe', random@0.3='The Roman Empe' ...
+[277/300] 5ab2a54b gold='400 MW' -> full@1.0='The size of th', none@0.0='No', random@0.1='The size of th', random@0.3='The size of th' ...
+[278/300] 5a8ece2e gold='Manchester Victoria station' -> full@1.0='The Out of Con', none@0.0='indoor arena', random@0.1='The Out of Con', random@0.3='The Out of Con' ...
+[279/300] 5ac248fd gold='approximately 14,000' -> full@1.0='The approximat', none@0.0='Gibraltar', random@0.1='The approximat', random@0.3='The approximat' ...
+[280/300] 5abfc867 gold='McLaren Vale' -> full@1.0='Mawson', none@0.0='Adelaide', random@0.1='Mawson is an e', random@0.3='Mawson is an e' ...
+[281/300] 5a74b554 gold='1966' -> full@1.0='1969', none@0.0='The writer of ', random@0.1='1970', random@0.3='1980' ...
+[282/300] 5ab9cfb4 gold='no' -> full@1.0='No', none@0.0='No', random@0.1='No', random@0.3='No' ...
+[283/300] 5ae1f596 gold='in 1896' -> full@1.0='1973', none@0.0='1999', random@0.1='1966', random@0.3='1970' ...
+[284/300] 5ae7d067 gold='Apalachee' -> full@1.0='The language s', none@0.0='Anhaica was sp', random@0.1='The language s', random@0.3='The language s' ...
+[285/300] 5ab84bf5 gold='1,462' -> full@1.0='Euromarché', none@0.0='Euromarché', random@0.1='Euromarché', random@0.3='Euromarché' ...
+hande@hande-2902517:~$ tail -n 15 ~/private/LinguPingu-Final-Project/logs/run_500_master.log
+[289/300] 5a8634fe gold='Eastern College Athletic Conference' -> full@1.0='ECAC Hockey', none@0.0='The athletic c', random@0.1='ECAC Hockey', random@0.3='ECAC Hockey' ...
+[290/300] 5ae63711 gold='Polka' -> full@1.0='The music comp', none@0.0='Operation Amst', random@0.1='The polka orig', random@0.3='The polka orig' ...
+[291/300] 5a86ebac gold='Mondelez International, Inc.' -> full@1.0='Mondelez Inter', none@0.0='Handi-Snacks i', random@0.1='Mondelez Inter', random@0.3='Mondelez Inter' ...
+[292/300] 5a7e22ed gold='Bernard Malamud' -> full@1.0='Bernard Malamu', none@0.0='Lois McMaster ', random@0.1='Bernard Malamu', random@0.3='Bernard Malamu' ...
+[293/300] 5a8d1f01 gold='Pandosia and Heraclea' -> full@1.0='The king of th', none@0.0='The king of th', random@0.1='The king of th', random@0.3='The king of th' ...
+[294/300] 5ae005b5 gold='1866' -> full@1.0='1866', none@0.0='1999', random@0.1='1999', random@0.3='1951' ...
+[295/300] 5a8ec487 gold='Ravalli County, Montana' -> full@1.0='Victor, Montan', none@0.0='Tom Hewitt was', random@0.1='Victorian', random@0.3='Victor' ...
+[296/300] 5a8d0940 gold='Lawton Chiles' -> full@1.0='John Hoeven', none@0.0='Buddy MacKay', random@0.1='John McCain', random@0.3='John Hoeven' ...
+[297/300] 5a7e3a3f gold='Kenny Greene' -> full@1.0='Kenny Greene i', none@0.0='Kenny Greene', random@0.1='Kenny Greene i', random@0.3='Kenny Greene i' ...
+[298/300] 5a7f5ab6 gold='Cosmopolitan of Las Vegas' -> full@1.0='Downtown Las V', none@0.0='Las Vegas Stri', random@0.1='Downtown Las V', random@0.3='Downtown Las V' ...
+[299/300] 5a848194 gold='yes' -> full@1.0='Yes', none@0.0='Yes', random@0.1='Yes', random@0.3='Yes' ...
+[300/300] 5a72b8de gold='Lauren Alaina' -> full@1.0='Lauren Alaina', none@0.0='Next Boyfriend', random@0.1='Lauren Seaman', random@0.3='Lauren Alaina' ...
+wrote /home/hande/private/LinguPingu-Final-Project/results/main_sweep.jsonl
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+hande@hande-2902517:~$ tail -n 15 ~/private/LinguPingu-Final-Project/logs/run_500_master.log
+[transformers] BertModel LOAD REPORT from: google/bert_uncased_L-4_H-256_A-4
+Key                                        | Status     |  |
+-------------------------------------------+------------+--+-
+cls.predictions.decoder.weight             | UNEXPECTED |  |
+cls.predictions.transform.dense.bias       | UNEXPECTED |  |
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  |
+cls.predictions.decoder.bias               | UNEXPECTED |  |
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  |
+cls.predictions.transform.dense.weight     | UNEXPECTED |  |
+cls.seq_relationship.weight                | UNEXPECTED |  |
+cls.predictions.bias                       | UNEXPECTED |  |
+cls.seq_relationship.bias                  | UNEXPECTED |  |
+
+Notes:
+- UNEXPECTED:   can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+hande@hande-2902517:~$ tail -n 15 ~/private/LinguPingu-Final-Project/logs/run_500_master.log
+[transformers] BertModel LOAD REPORT from: google/bert_uncased_L-4_H-256_A-4
+Key                                        | Status     |  |
+-------------------------------------------+------------+--+-
+cls.predictions.decoder.weight             | UNEXPECTED |  |
+cls.predictions.transform.dense.bias       | UNEXPECTED |  |
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  |
+cls.predictions.decoder.bias               | UNEXPECTED |  |
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  |
+cls.predictions.transform.dense.weight     | UNEXPECTED |  |
+cls.seq_relationship.weight                | UNEXPECTED |  |
+cls.predictions.bias                       | UNEXPECTED |  |
+cls.seq_relationship.bias                  | UNEXPECTED |  |
+
+Notes:
+- UNEXPECTED:   can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+hande@hande-2902517:~$ tail -n 15 ~/private/LinguPingu-Final-Project/logs/run_500_master.log
+| h2o | 0.1 | 0 | 0 | 32 | 268 |
+| h2o | 0.3 | 0 | 4 | 38 | 258 |
+| h2o | 0.5 | 1 | 16 | 41 | 242 |
+| sup | 0.1 | 21 | 71 | 18 | 190 |
+| sup | 0.3 | 37 | 177 | 8 | 78 |
+| sup | 0.5 | 44 | 214 | 3 | 39 |
+| loo | 0.1 | 7 | 29 | 33 | 231 |
+| loo | 0.3 | 24 | 96 | 23 | 157 |
+| loo | 0.5 | 32 | 148 | 16 | 104 |
+| oracle | 0.1 | 41 | 217 | 9 | 33 |
+| oracle | 0.3 | 47 | 253 | 0 | 0 |
+| oracle | 0.5 | 48 | 252 | 0 | 0 |
+
+![accuracy vs budget](figures/accuracy_vs_budget.png)
+=== ALL STAGES DONE ===
+hande@dsmlp-login:~$ kubectl delete pod hande-2902517
+cat ~/private/LinguPingu-Final-Project/logs/06_check_scorers_500.log
+cat ~/private/LinguPingu-Final-Project/logs/08_profile_cost_500.log
+cat ~/private/LinguPingu-Final-Project/results/summary.md
+pod "hande-2902517" deleted from hande namespace
+cat: /dsmlp/home-fs03/22/622/hande/private/LinguPingu-Final-Project/logs/06_check_scorers_500.log: No such file or directory
+cat: /dsmlp/home-fs03/22/622/hande/private/LinguPingu-Final-Project/logs/08_profile_cost_500.log: No such file or directory
+cat: /dsmlp/home-fs03/22/622/hande/private/LinguPingu-Final-Project/results/summary.md: No such file or directory
+hande@dsmlp-login:~$ REQUESTS_CA_BUNDLE=/etc/ssl/certs/ca-certificates.crt launch-sp26-cuda128.sh -W LIGN167_FA26_001 -c 2 -m 4 -g 0 -s
+Thu Dec 10 12:08:05 AM PST 2026 Submitting job hande-2937223
+Warning: spec.containers[0].env[12]: hides previous definition of "HOME", which may be dropped when using apply
+Warning: spec.containers[0].env[15]: hides previous definition of "LOGNAME", which may be dropped when using apply
+pod/hande-2937223 created
+Thu Dec 10 12:08:09 AM PST 2026 INFO starting up - pod status: Pending ; Container image "ghcr.io/ucsd-ets/k8s-support:updated-passwd" already present on machine
+Thu Dec 10 12:08:13 AM PST 2026 INFO pod assigned to node: its-dsmlp-n25.ucsd.edu
+Thu Dec 10 12:08:13 AM PST 2026 INFO ghcr.io/ucsd-ets/sp26-cuda128:main is now active.
+hande@hande-2937223:~$ cd ~/private/LinguPingu-Final-Project
+cat logs/06_check_scorers_500.log
+cat logs/08_profile_cost_500.log
+cat results/summary.md
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/71 [00:00<?, ?iLoading weights: 100%|██████████| 71/71 [00:00<00:00, 47097.20it/s]
+[transformers] BertModel LOAD REPORT from: google/bert_uncased_L-4_H-256_A-4
+Key                                        | Status     |  |
+-------------------------------------------+------------+--+-
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  |
+cls.predictions.decoder.weight             | UNEXPECTED |  |
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  |
+cls.predictions.transform.dense.weight     | UNEXPECTED |  |
+cls.seq_relationship.weight                | UNEXPECTED |  |
+cls.seq_relationship.bias                  | UNEXPECTED |  |
+cls.predictions.bias                       | UNEXPECTED |  |
+cls.predictions.decoder.bias               | UNEXPECTED |  |
+cls.predictions.transform.dense.bias       | UNEXPECTED |  |
+
+Notes:
+- UNEXPECTED:   can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+Loading weights:   0%|          | 0/71 [00:00<?, ?iLoading weights: 100%|██████████| 71/71 [00:00<00:00, 26430.78it/s]
+[transformers] BertModel LOAD REPORT from: google/bert_uncased_L-4_H-256_A-4
+Key                                        | Status     |  |
+-------------------------------------------+------------+--+-
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  |
+cls.predictions.decoder.weight             | UNEXPECTED |  |
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  |
+cls.predictions.transform.dense.weight     | UNEXPECTED |  |
+cls.seq_relationship.weight                | UNEXPECTED |  |
+cls.seq_relationship.bias                  | UNEXPECTED |  |
+cls.predictions.bias                       | UNEXPECTED |  |
+cls.predictions.decoder.bias               | UNEXPECTED |  |
+cls.predictions.transform.dense.bias       | UNEXPECTED |  |
+
+Notes:
+- UNEXPECTED:   can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+scorer         recall@gold  gold in top5    AUPRC
+random               0.058         0.003    0.058
+tfidf                0.411         0.270    0.324
+oracle               1.000         1.000    1.000
+sup/seed0            0.478         0.433    0.377
+loo/seed0            0.332         0.213    0.185
+GATE: ['loo/seed0'] do not beat both random and TF-IDF on recall@gold (0.411).
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/290 [00:00<?, ?Loading weights: 100%|██████████| 290/290 [00:00<00:00, 8486.58it/s]
+Loading weights:   0%|          | 0/71 [00:00<?, ?iLoading weights: 100%|██████████| 71/71 [00:00<00:00, 26129.30it/s]
+[transformers] BertModel LOAD REPORT from: google/bert_uncased_L-4_H-256_A-4
+Key                                        | Status     |  |
+-------------------------------------------+------------+--+-
+cls.predictions.decoder.weight             | UNEXPECTED |  |
+cls.predictions.transform.dense.bias       | UNEXPECTED |  |
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  |
+cls.predictions.decoder.bias               | UNEXPECTED |  |
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  |
+cls.predictions.transform.dense.weight     | UNEXPECTED |  |
+cls.seq_relationship.weight                | UNEXPECTED |  |
+cls.predictions.bias                       | UNEXPECTED |  |
+cls.seq_relationship.bias                  | UNEXPECTED |  |
+
+Notes:
+- UNEXPECTED:   can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+Loading weights:   0%|          | 0/71 [00:00<?, ?iLoading weights: 100%|██████████| 71/71 [00:00<00:00, 21979.16it/s]
+[transformers] BertModel LOAD REPORT from: google/bert_uncased_L-4_H-256_A-4
+Key                                        | Status     |  |
+-------------------------------------------+------------+--+-
+cls.predictions.decoder.weight             | UNEXPECTED |  |
+cls.predictions.transform.dense.bias       | UNEXPECTED |  |
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  |
+cls.predictions.decoder.bias               | UNEXPECTED |  |
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  |
+cls.predictions.transform.dense.weight     | UNEXPECTED |  |
+cls.seq_relationship.weight                | UNEXPECTED |  |
+cls.predictions.bias                       | UNEXPECTED |  |
+cls.seq_relationship.bias                  | UNEXPECTED |  |
+
+Notes:
+- UNEXPECTED:   can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+median over 16 examples, budget 0.3
+method   prefill s  score s  evict s  decode s   KV MB
+full         0.086   0.0000   0.0016     0.132   21.28
+tfidf        0.086   0.0027   0.0016     0.134    7.20
+snapkv       0.085   0.0150   0.0015     0.133    7.24
+sup          0.085   0.0122   0.0015     0.132    7.19
+loo          0.085   0.0119   0.0015     0.132    7.17
+# Sweep summary (trial-scale numbers; see caveats)
+
+| method | budget | n | EM [95% CI] | F1 [95% CI] | gold sentences kept | all gold kept | context kept | KV MB |
+|---|---|---|---|---|---|---|---|---|
+| none | 0.0 | 300 | 0.07 [0.04,0.09] | 0.12 [0.09,0.15] | 0.00 | 0.00 | 0.00 | 1.2 |
+| random | 0.1 | 300 | 0.10 [0.07,0.14] | 0.19 [0.15,0.23] | 0.09 | 0.00 | 0.10 | 3.1 |
+| random | 0.3 | 300 | 0.12 [0.09,0.16] | 0.22 [0.18,0.26] | 0.30 | 0.07 | 0.30 | 7.1 |
+| random | 0.5 | 300 | 0.14 [0.10,0.18] | 0.22 [0.19,0.27] | 0.52 | 0.23 | 0.50 | 11.0 |
+| tfidf | 0.1 | 300 | 0.13 [0.09,0.17] | 0.24 [0.20,0.28] | 0.51 | 0.20 | 0.10 | 3.1 |
+| tfidf | 0.3 | 300 | 0.15 [0.11,0.19] | 0.25 [0.21,0.30] | 0.77 | 0.53 | 0.30 | 7.1 |
+| tfidf | 0.5 | 300 | 0.15 [0.11,0.19] | 0.25 [0.21,0.30] | 0.86 | 0.70 | 0.50 | 11.0 |
+| snapkv | 0.1 | 300 | 0.12 [0.09,0.16] | 0.22 [0.18,0.26] | 0.03 | 0.00 | 0.10 | 3.2 |
+| snapkv | 0.3 | 300 | 0.15 [0.11,0.20] | 0.26 [0.22,0.30] | 0.16 | 0.03 | 0.30 | 7.1 |
+| snapkv | 0.5 | 300 | 0.16 [0.12,0.20] | 0.26 [0.22,0.30] | 0.31 | 0.08 | 0.50 | 11.1 |
+| h2o | 0.1 | 300 | 0.11 [0.07,0.14] | 0.18 [0.15,0.22] | 0.04 | 0.00 | 0.10 | 3.2 |
+| h2o | 0.3 | 300 | 0.13 [0.09,0.17] | 0.22 [0.18,0.26] | 0.17 | 0.01 | 0.30 | 7.1 |
+| h2o | 0.5 | 300 | 0.14 [0.10,0.18] | 0.24 [0.20,0.28] | 0.25 | 0.06 | 0.50 | 11.1 |
+| sup | 0.1 | 300 | 0.13 [0.09,0.17] | 0.23 [0.19,0.27] | 0.58 | 0.31 | 0.10 | 3.1 |
+| sup | 0.3 | 300 | 0.15 [0.11,0.19] | 0.26 [0.22,0.30] | 0.87 | 0.71 | 0.30 | 7.1 |
+| sup | 0.5 | 300 | 0.16 [0.12,0.20] | 0.27 [0.22,0.31] | 0.94 | 0.86 | 0.50 | 11.0 |
+| loo | 0.1 | 300 | 0.13 [0.10,0.17] | 0.23 [0.19,0.27] | 0.41 | 0.12 | 0.10 | 3.1 |
+| loo | 0.3 | 300 | 0.16 [0.12,0.20] | 0.26 [0.22,0.30] | 0.67 | 0.40 | 0.30 | 7.1 |
+| loo | 0.5 | 300 | 0.16 [0.12,0.20] | 0.26 [0.22,0.31] | 0.80 | 0.60 | 0.50 | 11.0 |
+| oracle | 0.1 | 300 | 0.17 [0.13,0.21] | 0.29 [0.25,0.34] | 0.94 | 0.86 | 0.10 | 3.1 |
+| oracle | 0.3 | 300 | 0.16 [0.12,0.20] | 0.28 [0.24,0.33] | 1.00 | 1.00 | 0.30 | 7.0 |
+| oracle | 0.5 | 300 | 0.16 [0.12,0.20] | 0.26 [0.22,0.31] | 1.00 | 1.00 | 0.50 | 11.0 |
+| full | 1.0 | 300 | 0.15 [0.11,0.20] | 0.26 [0.22,0.30] | 1.00 | 1.00 | 1.00 | 21.0 |
+
+## Paired differences in F1 (A minus B, same questions; interval covering 0 = not a clear difference)
+
+| A vs B | budget | mean diff | 95% CI | n |
+|---|---|---|---|---|
+| sup vs loo | 0.1 | -0.003 | [-0.025, +0.020] | 300 |
+| sup vs loo | 0.3 | -0.002 | [-0.018, +0.013] | 300 |
+| sup vs loo | 0.5 | +0.001 | [-0.013, +0.016] | 300 |
+| sup vs snapkv | 0.1 | +0.006 | [-0.016, +0.027] | 300 |
+| sup vs snapkv | 0.3 | -0.001 | [-0.017, +0.016] | 300 |
+| sup vs snapkv | 0.5 | +0.005 | [-0.010, +0.020] | 300 |
+| loo vs snapkv | 0.1 | +0.009 | [-0.013, +0.030] | 300 |
+| loo vs snapkv | 0.3 | +0.001 | [-0.016, +0.020] | 300 |
+| loo vs snapkv | 0.5 | +0.003 | [-0.011, +0.018] | 300 |
+| sup vs h2o | 0.1 | +0.047 | [+0.025, +0.071] | 300 |
+| sup vs h2o | 0.3 | +0.039 | [+0.017, +0.060] | 300 |
+| sup vs h2o | 0.5 | +0.028 | [+0.011, +0.047] | 300 |
+| loo vs h2o | 0.1 | +0.051 | [+0.026, +0.076] | 300 |
+| loo vs h2o | 0.3 | +0.041 | [+0.022, +0.063] | 300 |
+| loo vs h2o | 0.5 | +0.027 | [+0.012, +0.043] | 300 |
+| sup vs tfidf | 0.1 | -0.007 | [-0.024, +0.009] | 300 |
+| sup vs tfidf | 0.3 | +0.002 | [-0.014, +0.019] | 300 |
+| sup vs tfidf | 0.5 | +0.014 | [+0.003, +0.028] | 300 |
+| loo vs tfidf | 0.1 | -0.004 | [-0.025, +0.018] | 300 |
+| loo vs tfidf | 0.3 | +0.004 | [-0.018, +0.027] | 300 |
+| loo vs tfidf | 0.5 | +0.013 | [-0.001, +0.027] | 300 |
+| sup vs random | 0.1 | +0.040 | [+0.017, +0.064] | 300 |
+| sup vs random | 0.3 | +0.041 | [+0.020, +0.064] | 300 |
+| sup vs random | 0.5 | +0.041 | [+0.020, +0.063] | 300 |
+| loo vs random | 0.1 | +0.043 | [+0.020, +0.067] | 300 |
+| loo vs random | 0.3 | +0.043 | [+0.023, +0.065] | 300 |
+| loo vs random | 0.5 | +0.040 | [+0.020, +0.061] | 300 |
+
+## Error 2x2: all gold kept? x correct (EM)
+
+| method | budget | kept & correct | kept & wrong (Qwen failed to combine) | dropped & correct (guess/memory) | dropped & wrong (selection failure) |
+|---|---|---|---|---|---|
+| random | 0.1 | 0 | 1 | 31 | 268 |
+| random | 0.3 | 2 | 18 | 35 | 245 |
+| random | 0.5 | 8 | 62 | 33 | 197 |
+| tfidf | 0.1 | 9 | 51 | 31 | 209 |
+| tfidf | 0.3 | 30 | 130 | 14 | 126 |
+| tfidf | 0.5 | 38 | 173 | 7 | 82 |
+| snapkv | 0.1 | 0 | 1 | 37 | 262 |
+| snapkv | 0.3 | 3 | 7 | 43 | 247 |
+| snapkv | 0.5 | 4 | 21 | 43 | 232 |
+| h2o | 0.1 | 0 | 0 | 32 | 268 |
+| h2o | 0.3 | 0 | 4 | 38 | 258 |
+| h2o | 0.5 | 1 | 16 | 41 | 242 |
+| sup | 0.1 | 21 | 71 | 18 | 190 |
+| sup | 0.3 | 37 | 177 | 8 | 78 |
+| sup | 0.5 | 44 | 214 | 3 | 39 |
+| loo | 0.1 | 7 | 29 | 33 | 231 |
+| loo | 0.3 | 24 | 96 | 23 | 157 |
+| loo | 0.5 | 32 | 148 | 16 | 104 |
+| oracle | 0.1 | 41 | 217 | 9 | 33 |
+| oracle | 0.3 | 47 | 253 | 0 | 0 |
+| oracle | 0.5 | 48 | 252 | 0 | 0 |
+
+![accuracy vs budget](figures/accuracy_vs_budget.png)hande@hande-2937223:~/private/LinguPingu-Final-Project$ exit
+exit
+
+^C
+hande@dsmlp-login:~$ exit
+logout
+Connection to dsmlp-login.ucsd.edu closed.
+hande@dsmlp-login:~$
