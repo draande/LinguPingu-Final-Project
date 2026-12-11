@@ -1,0 +1,2173 @@
+Add "-l gpu-class=medium" to your launch command line for access to 20-24Gb GPUs.
+CUDA version errors? Use 'launch-sp26-cu128.sh' in place of 'launch-scipy-ml.sh'.
+(We'll update launch-scipy-ml after Spring quarter concludes.)
+
+
+-------------------------------------------------------
+
+Hello hande, you are currently logged into dsmlp-login
+
+You are using 0% CPU on this system
+
+
+
+
+
+
+
+hande@dsmlp-login:~$ launch.sh -h
+Usage: /opt/launch-sh/bin/launch.sh [<args>] [command to execute within container]
+
+Launches a Kubernetes pod (container) within the DSMLP environment with optional interactive shell
+and Jupyter notebook, configurable CPU/RAM/GPU limits.
+
+Use "-i <image spec>" to specify a custom image name, "-s" to inhibit Jupyter startup if needed.
+
+Online documentation:
+    How to Launch Containers From the Command Line:
+    https://support.ucsd.edu/services?id=kb_article_view&sysparm_article=KB0032269
+
+    How to Select and Configure Your Container:
+    https://support.ucsd.edu/services?id=kb_article_view&sysparm_article=KB0032273
+
+    Building Your Own Custom Image:
+    https://github.com/ucsd-ets/datahub-example-notebook
+
+Command line options:
+         -W <course id>             Which course to launch the container as
+         -G <team id>               Designate primary Unix GroupID within container, use "-G list" to list your groups
+         -s                         Launch only CLI shell; do not launch Jupyter notebook server
+         -S                         Do not launch container CLI shell
+         -b                         Background (batch) job; disable Jupyter and interactive shell
+         -B                         Background (as with -b); queue only, do not wait for execution
+         -q                         Quiet mode - suppress informational messages during container launch (-Q: show)
+         -f                         Execute command, dump job output to stdout; implies -S (no shell), -J (no Jupyter)
+         -H                         Launch sshd within container for use with ProxyCommand (see documentation)
+         -h                         Display usage instructions
+         -r                         Legacy option (ignored) - to execute commands within container, simply append to command line.
+         -c ##                      Specify number of CPU cores assigned to container
+         -g ##                      Specify number of GPU assigned to container
+         -m ##                      Specify RAM (GB) assigned to container
+         -p ##                      Specify priority (low|normal) assigned to container
+         -P ##                      Specify image pull policy (ifnotpresent|always|never) assigned to container
+         -v <model>                 Specify GPU model (1080|1080ti|2080ti|a30|a5000|a100|h100|rtxtitan|l40s) for container
+         -Y                         Inhibit legacy (socat) proxy
+         -i <img>                   Specify alternate Docker image name
+         -M <mntspec>               subpath mount existing filesytem(s) elsewhere pod; mntspec=/mntpoint:volume:subpath/[,/mnt2:vol2:path2/[,...]]
+         -F <mntspec>               NFS mount additional filesytem(s) into pod; mntspec=/mntpoint:server_fqdn:/path[,/mnt2:server2:/path2[,...]]
+         -l <label=value>           Apply label (with value) to pod. May be repeated."
+         -A <key=value>             Apply annotation (with value) to pod. May be repeated."
+         -N <name>                  Specify alternate Pod name
+         -n <node>                  Launch job on specific Node; can be numeric (e.g. "23") or a hostname ("its-dsmlp-n01")
+         -j                         launch Jupyter notebook server within container (default)
+         -J                         inhibit launch of Jupyter notebook server
+         -T                         Mount /teams filesystem into pod
+         -t <toleration[=val]>      Apply <<NoSchedule>> toleration (with optional value) to pod. May be repeated.
+         -E                         Add image pull secrets so that you can use a private image. Should be used in combination with -i
+         -V                         Enable legacy (non-SSH-based) CodeServer
+         -x                         patch writeable dir onto /opt/conda/pkgs/cache (only use if directed)
+         -d                         Dump Kubernetes Pod spec (JSON) - do not execute
+         --                         End processing of command line; remaining arguments are passed to container
+hande@dsmlp-login:~$ workspace --list
+2026-12-09 10:40:57,542 - workspace - INFO - Retrieving course info...
+Traceback (most recent call last):
+  File "/opt/launch-sh/.venv/lib/python3.6/site-packages/urllib3/connectionpool.py", line 722, in urlopen
+    chunked=chunked,
+  File "/opt/launch-sh/.venv/lib/python3.6/site-packages/urllib3/connectionpool.py", line 404, in _make_request
+    self._validate_conn(conn)
+  File "/opt/launch-sh/.venv/lib/python3.6/site-packages/urllib3/connectionpool.py", line 1060, in _validate_conn
+    conn.connect()
+  File "/opt/launch-sh/.venv/lib/python3.6/site-packages/urllib3/connection.py", line 429, in connect
+    tls_in_tls=tls_in_tls,
+  File "/opt/launch-sh/.venv/lib/python3.6/site-packages/urllib3/util/ssl_.py", line 450, in ssl_wrap_socket
+    sock, context, tls_in_tls, server_hostname=server_hostname
+  File "/opt/launch-sh/.venv/lib/python3.6/site-packages/urllib3/util/ssl_.py", line 493, in _ssl_wrap_socket_impl
+    return ssl_context.wrap_socket(sock, server_hostname=server_hostname)
+  File "/opt/launch-sh/.venv/lib/python3.6/ssl.py", line 407, in wrap_socket
+    _context=self, _session=session)
+  File "/opt/launch-sh/.venv/lib/python3.6/ssl.py", line 817, in __init__
+    self.do_handshake()
+  File "/opt/launch-sh/.venv/lib/python3.6/ssl.py", line 1077, in do_handshake
+    self._sslobj.do_handshake()
+  File "/opt/launch-sh/.venv/lib/python3.6/ssl.py", line 689, in do_handshake
+    self._sslobj.do_handshake()
+ssl.SSLError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed (_ssl.c:852)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/opt/launch-sh/.venv/lib/python3.6/site-packages/requests/adapters.py", line 450, in send
+    timeout=timeout
+  File "/opt/launch-sh/.venv/lib/python3.6/site-packages/urllib3/connectionpool.py", line 802, in urlopen
+    method, url, error=e, _pool=self, _stacktrace=sys.exc_info()[2]
+  File "/opt/launch-sh/.venv/lib/python3.6/site-packages/urllib3/util/retry.py", line 594, in increment
+    raise MaxRetryError(_pool, url, error or ResponseError(cause))
+urllib3.exceptions.MaxRetryError: HTTPSConnectionPool(host='awsed.ucsd.edu', port=443): Max retries exceeded with url: /api/enrollments?username=hande (Caused by SSLError(SSLError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed (_ssl.c:852)'),))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/opt/launch-sh/bin/workspace", line 359, in <module>
+    course_ids = api.get_enrolled_courses(username)
+  File "/opt/launch-sh/bin/workspace", line 97, in wraps
+    return f(*args, **kwargs)
+  File "/opt/launch-sh/bin/workspace", line 120, in get_enrolled_courses
+    username=username
+  File "/opt/launch-sh/.venv/lib/python3.6/site-packages/awsed/client.py", line 40, in list_enrollments
+    EnrollmentJson, "/enrollments", params=params
+  File "/opt/launch-sh/.venv/lib/python3.6/site-packages/awsed/client.py", line 216, in list_of_dataclass_request
+    result = self.get_request(url, params)
+  File "/opt/launch-sh/.venv/lib/python3.6/site-packages/awsed/client.py", line 248, in get_request
+    timeout=self.global_timeout,
+  File "/opt/launch-sh/.venv/lib/python3.6/site-packages/requests/api.py", line 75, in get
+    return request('get', url, params=params, **kwargs)
+  File "/opt/launch-sh/.venv/lib/python3.6/site-packages/requests/api.py", line 61, in request
+    return session.request(method=method, url=url, **kwargs)
+  File "/opt/launch-sh/.venv/lib/python3.6/site-packages/requests/sessions.py", line 529, in request
+    resp = self.send(prep, **send_kwargs)
+  File "/opt/launch-sh/.venv/lib/python3.6/site-packages/requests/sessions.py", line 645, in send
+    r = adapter.send(request, **kwargs)
+  File "/opt/launch-sh/.venv/lib/python3.6/site-packages/requests/adapters.py", line 517, in send
+    raise SSLError(e, request=request)
+requests.exceptions.SSLError: HTTPSConnectionPool(host='awsed.ucsd.edu', port=443): Max retries exceeded with url: /api/enrollments?username=hande (Caused by SSLError(SSLError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed (_ssl.c:852)'),))
+hande@dsmlp-login:~$ REQUESTS_CA_BUNDLE=/etc/ssl/certs/ca-certificates.crt workspace --list
+2026-12-09 10:41:28,146 - workspace - INFO - Retrieving course info...
+2026-12-09 10:41:28,384 - workspace - INFO - 1/2: Retrieving course info for CSE158_FA26_ALL...
+2026-12-09 10:41:31,941 - workspace - INFO - 2/2: Retrieving course info for LIGN167_FA26_001...
+
+
+Course_ID, Path to Course Workspace Home Directory
+--------------------------------------------------
+CSE158_FA26_ALL /dsmlp/workspaces-fs05/CSE158_FA26_ALL/home/hande
+LIGN167_FA26_001 /dsmlp/workspaces-fs05/LIGN167_FA26_001/home/hande
+total = 2
+Note: above list may include courses that have ended
+hande@dsmlp-login:~$ REQUESTS_CA_BUNDLE=/etc/ssl/certs/ca-certificates.crt launch-scipy-ml.sh -W LIGN167_FA26_001 -c 4 -m 16 -g 1 -l gpu-class=medium -s
+
+Wed Dec 9 10:42:08 AM PST 2026 Submitting job hande-2412584
+Warning: spec.containers[0].env[12]: hides previous definition of "HOME", which may be dropped when using apply
+Warning: spec.containers[0].env[15]: hides previous definition of "LOGNAME", which may be dropped when using apply
+Error from server: error when creating "STDIN": admission webhook "dsmlp-validator.ucsd.edu" denied the request: GPU quota exceeded. Wanted 1 but with 1 already in use, the quota of 1 would be exceeded.
+Wed Dec  9 10:42:11 AM PST 2026 ERROR Error launching pod; please check configuration, or contact ITS/ETS for assistance.
+Error from server (NotFound): pods "hande-2412584" not found
+hande@dsmlp-login:~$
+hande@dsmlp-login:~$ kubectl get pods -o wide
+NAME                  READY   STATUS    RESTARTS   AGE    IP             NODE                     NOMINATED NODE   READINESS GATES
+dsmlp-jupyter-hande   1/1     Running   0          9m1s   10.46.96.128   its-dsmlp-n06.ucsd.edu   <none>           <none>
+hande@dsmlp-login:~$ kubesh dsmlp-jupyter-hande
+Defaulted container "notebook" out of: notebook, init-support (init)
+hande@dsmlp-jupyter-hande:~$ pwd
+/home/hande
+hande@dsmlp-jupyter-hande:~$ free -h
+               total        used        free      shared  buff/cache   available
+Mem:           251Gi       5.6Gi       207Gi        13Mi        38Gi       244Gi
+Swap:             0B          0B          0B
+hande@dsmlp-jupyter-hande:~$ nvidia-smi
+Wed Dec  9 18:44:13 2026
++---------------------------------------------------------------------------------------+
+| NVIDIA-SMI 535.161.08             Driver Version: 535.161.08   CUDA Version: 12.2     |
+|-----------------------------------------+----------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id        Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |         Memory-Usage | GPU-Util  Compute M. |
+|                                         |                      |               MIG M. |
+|=========================================+======================+======================|
+|   0  NVIDIA GeForce GTX 1080 Ti     Off | 00000000:86:00.0 Off |                  N/A |
+| 23%   24C    P8               8W / 250W |      0MiB / 11264MiB |      0%      Default |
+|                                         |                      |                  N/A |
++-----------------------------------------+----------------------+----------------------+
+
++---------------------------------------------------------------------------------------+
+| Processes:                                                                            |
+|  GPU   GI   CI        PID   Type   Process name                            GPU Memory |
+|        ID   ID                                                             Usage      |
+|=======================================================================================|
+|  No running processes found                                                           |
++---------------------------------------------------------------------------------------+
+hande@dsmlp-jupyter-hande:~$ python -c "import torch; print('PyTorch:', torch.__version__); print('CUDA available:', torch.cuda.is_available())"
+PyTorch: 2.2.1+cu121
+CUDA available: True
+hande@dsmlp-jupyter-hande:~$ python --version
+Python 3.11.9
+hande@dsmlp-jupyter-hande:~$ python -m pip show transformers datasets numpy
+Name: transformers
+Version: 4.46.3
+Summary: State-of-the-art Machine Learning for JAX, PyTorch and TensorFlow
+Home-page: https://github.com/huggingface/transformers
+Author: The Hugging Face team (past and future) with the help of all our contributors (https://github.com/huggingface/transformers/graphs/contributors)
+Author-email: transformers@huggingface.co
+License: Apache 2.0 License
+Location: /opt/conda/lib/python3.11/site-packages
+Requires: filelock, huggingface-hub, numpy, packaging, pyyaml, regex, requests, safetensors, tokenizers, tqdm
+Required-by:
+---
+Name: datasets
+Version: 3.1.0
+Summary: HuggingFace community-driven open-source library of datasets
+Home-page: https://github.com/huggingface/datasets
+Author: HuggingFace Inc.
+Author-email: thomas@huggingface.co
+License: Apache 2.0
+Location: /opt/conda/lib/python3.11/site-packages
+Requires: aiohttp, dill, filelock, fsspec, huggingface-hub, multiprocess, numpy, packaging, pandas, pyarrow, pyyaml, requests, tqdm, xxhash
+Required-by:
+---
+Name: numpy
+Version: 1.26.4
+Summary: Fundamental package for array computing in Python
+Home-page: https://numpy.org
+Author: Travis E. Oliphant et al.
+Author-email:
+License: Copyright (c) 2005-2023, NumPy Developers.
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are
+met:
+
+    * Redistributions of source code must retain the above copyright
+       notice, this list of conditions and the following disclaimer.
+
+    * Redistributions in binary form must reproduce the above
+       copyright notice, this list of conditions and the following
+       disclaimer in the documentation and/or other materials provided
+       with the distribution.
+
+    * Neither the name of the NumPy Developers nor the names of any
+       contributors may be used to endorse or promote products derived
+       from this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+"AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
+OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+Location: /opt/conda/lib/python3.11/site-packages
+Requires:
+Required-by: accelerate, altair, bokeh, Bottleneck, contourpy, datascience, datasets, folium, h5py, imagecodecs, imageio, ipympl, matplotlib, ml-dtypes, numba, numexpr, opencv-contrib-python-headless, opencv-python, pandas, patsy, pyarrow, pycocotools, PyWavelets, scikit-image, scikit-learn, scipy, seaborn, statsmodels, tables, tensorboard, tensorflow, tensorflow-datasets, tifffile, torchvision, transformers, umap-learn
+hande@dsmlp-jupyter-hande:~$ printenv JUPYTERHUB_SERVICE_PREFIX
+/user/hande/
+hande@dsmlp-jupyter-hande:~$ cat /sys/fs/cgroup/memory.max 2>/dev/null || cat /sys/fs/cgroup/memory/memory.limit_in_bytes
+17179869184
+hande@dsmlp-jupyter-hande:~$ ls -la
+total 27
+drwx-----T 10 hande   root   10 Dec  9 18:44 .
+drwxr-xr-x  1 root    root 4096 Dec  9 18:33 ..
+drwxr-xr-x  3 hande   root    3 Dec  9 06:39 .conda
+drwxr-xr-x  2 hande   root    2 Dec  9 06:39 .ipython
+drwxr-xr-x  4 hande   root    5 Dec  9 06:39 .jupyter
+drwxr-xr-x  3 hande   root    3 Dec  9 06:39 .local
+drwxr-xr-x  3 hande   root    3 Dec  9 06:39 .npm
+drwx------  3 hande   root    3 Dec  9 18:44 .nv
+drwx-----T  7 hande   root   11 Dec  9 18:42 private
+drwxr-xr-x  2 1478618 root    2 Sep 29 21:02 public
+hande@dsmlp-jupyter-hande:~$ cd ~/private
+hande@dsmlp-jupyter-hande:~/private$ git clone https://github.com/draande/LinguPingu-Final-Project.git
+Cloning into 'LinguPingu-Final-Project'...
+remote: Enumerating objects: 40, done.
+remote: Counting objects: 100% (40/40), done.
+remote: Compressing objects: 100% (35/35), done.
+remote: Total 40 (delta 3), reused 37 (delta 3), pack-reused 0 (from 0)
+Receiving objects: 100% (40/40), 65.23 KiB | 1.67 MiB/s, done.
+Resolving deltas: 100% (3/3), done.
+hande@dsmlp-jupyter-hande:~/private$ cd LinguPingu-Final-Project
+hande@dsmlp-jupyter-hande:~/private/LinguPingu-Final-Project$ python -m venv --system-site-packages .venv
+hande@dsmlp-jupyter-hande:~/private/LinguPingu-Final-Project$ source .venv/bin/activate
+(.venv) hande@dsmlp-jupyter-hande:~/private/LinguPingu-Final-Project$ python -c "import torch, transformers, datasets, numpy, pandas, scipy, sklearn, matplotlib; print('Core imports OK'); print('CUDA:', torch.cuda.is_available())"
+Core imports OK
+CUDA: True
+(.venv) hande@dsmlp-jupyter-hande:~/private/LinguPingu-Final-Project$ python scripts/01_prepare_data.py --help
+usage: 01_prepare_data.py [-h] [--n-train N_TRAIN] [--n-dev N_DEV] [--n-test N_TEST]
+                          [--seed SEED] [--generator GENERATOR]
+
+options:
+  -h, --help            show this help message and exit
+  --n-train N_TRAIN
+  --n-dev N_DEV
+  --n-test N_TEST
+  --seed SEED
+  --generator GENERATOR
+(.venv) hande@dsmlp-jupyter-hande:~/private/LinguPingu-Final-Project$ python - <<'PY'
+> import sys
+> sys.path.insert(0, "scripts)
+> from common import load_generator
+> import torch
+> model, tokenizer device = load_generator()
+> print("Device:", device)
+> print("Model dtype:", next(model.parameters()).dtype)
+> inputs = tokenizer("Hello", return_tensors="pt").to(device)
+> with torch.inference_mode():
+>     output = model.generate(**inputs, max_new_tokens=8, do_sample=False)
+> print("Generated:", tokenizer.decode(output[0], skip_special_tokens=True))
+> print("Peak GPU memory (GiB):", round(torch.cuda.max_memory_allocated() / 1024**3, 2))
+> PY
+  File "<stdin>", line 3
+    sys.path.insert(0, "scripts)
+                       ^
+SyntaxError: unterminated string literal (detected at line 3)
+(.venv) hande@dsmlp-jupyter-hande:~/private/LinguPingu-Final-Project$ python - <<'PY'
+import sys
+import torch
+sys.path.insert(0, "scripts")
+from common import load_generator
+
+model, tokenizer, device = load_generator()
+print("Device:", device)
+print("Model dtype:", next(model.parameters()).dtype)
+
+inputs = tokenizer("Hello", return_tensors="pt").to(device)
+with torch.inference_mode():
+    output = model.generate(**inputs, max_new_tokens=8, do_sample=False)
+
+print("Generated:", tokenizer.decode(output[0], skip_special_tokens=True))
+print("Peak GPU memory (GiB):", round(torch.cuda.max_memory_allocated() / 1024**3, 2))
+PY
+tokenizer_config.json: 7.30kB [00:00, 20.1MB/s]
+vocab.json: 2.78MB [00:00, 52.4MB/s]
+merges.txt: 1.67MB [00:00, 55.4MB/s]
+tokenizer.json: 7.03MB [00:00, 88.2MB/s]
+config.json: 100%|█████████████████████████████████████| 659/659 [00:00<00:00, 3.62MB/s]
+2026-12-09 18:53:49.453729: E external/local_xla/xla/stream_executor/cuda/cuda_dnn.cc:9261] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+2026-12-09 18:53:49.453781: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:607] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+2026-12-09 18:53:49.455500: E external/local_xla/xla/stream_executor/cuda/cuda_blas.cc:1515] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+2026-12-09 18:53:49.463591: I tensorflow/core/platform/cpu_feature_guard.cc:182] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+model.safetensors: 100%|█████████████████████████████| 988M/988M [00:17<00:00, 55.6MB/s]
+Traceback (most recent call last):
+  File "<stdin>", line 6, in <module>
+  File "/home/hande/private/LinguPingu-Final-Project/scripts/common.py", line 58, in load_generator
+    model = AutoModelForCausalLM.from_pretrained(name, dtype=dtype, attn_implementation="eager")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/transformers/models/auto/auto_factory.py", line 564, in from_pretrained
+    return model_class.from_pretrained(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/transformers/modeling_utils.py", line 4097, in from_pretrained
+    model = cls(config, *model_args, **model_kwargs)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: Qwen2ForCausalLM.__init__() got an unexpected keyword argument 'dtype'
+(.venv) hande@dsmlp-jupyter-hande:~/private/LinguPingu-Final-Project$ python - <<'PY'
+from pathlib import Path
+
+path = Path("scripts/common.py")
+text = path.read_text()
+old = 'from_pretrained(name, dtype=dtype,'
+new = 'from_pretrained(name, torch_dtype=dtype,'
+assert old in text, "Expected code not found; no changes made."
+path.write_text(text.replace(old, new, 1))
+print("Updated model-loading argument.")
+PY
+Updated model-loading argument.
+(.venv) hande@dsmlp-jupyter-hande:~/private/LinguPingu-Final-Project$ USE_TF=0 python - <<'PY'
+import sys
+import torch
+sys.path.insert(0, "scripts")
+from common import load_generator
+
+model, tokenizer, device = load_generator()
+print("Device:", device)
+print("Model dtype:", next(model.parameters()).dtype)
+
+inputs = tokenizer("Hello", return_tensors="pt").to(device)
+with torch.inference_mode():
+    output = model.generate(**inputs, max_new_tokens=8, do_sample=False)
+
+print("Generated:", tokenizer.decode(output[0], skip_special_tokens=True))
+print("Peak GPU memory (GiB):", round(torch.cuda.max_memory_allocated() / 1024**3, 2))
+PY
+generation_config.json: 100%|███████████████████████████| 242/242 [00:00<00:00, 657kB/s]
+Device: cuda
+Model dtype: torch.float32
+/opt/conda/lib/python3.11/site-packages/transformers/generation/configuration_utils.py:590: UserWarning: `do_sample` is set to `False`. However, `temperature` is set to `0.7` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `temperature`.
+  warnings.warn(
+/opt/conda/lib/python3.11/site-packages/transformers/generation/configuration_utils.py:595: UserWarning: `do_sample` is set to `False`. However, `top_p` is set to `0.8` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `top_p`.
+  warnings.warn(
+/opt/conda/lib/python3.11/site-packages/transformers/generation/configuration_utils.py:612: UserWarning: `do_sample` is set to `False`. However, `top_k` is set to `20` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `top_k`.
+  warnings.warn(
+Generated: Hello
+
+I am trying to create a program
+Peak GPU memory (GiB): 1.85
+(.venv) hande@dsmlp-jupyter-hande:~/private/LinguPingu-Final-Project$ ^C
+(.venv) hande@dsmlp-jupyter-hande:~/private/LinguPingu-Final-Project$ USE_TF=0 python - <<'PY'
+import sys
+import inspect
+sys.path.insert(0, "scripts")
+import common
+
+print("Loaded from:", common.__file__)
+print(inspect.getsource(common.load_generator))
+PY
+Loaded from: /home/hande/private/LinguPingu-Final-Project/scripts/common.py
+def load_generator(name=GENERATOR, device=None):
+    from transformers import AutoModelForCausalLM
+
+    device = device or get_device()
+    dtype = getattr(torch, os.environ.get("LINGUPINGU_DTYPE", "float32"))   # float16 is faster but noisier
+    tok = AutoTokenizer.from_pretrained(name)
+    model = AutoModelForCausalLM.from_pretrained(name, torch_dtype=dtype, attn_implementation="eager")
+    return model.to(device).eval(), tok, device
+
+(.venv) hande@dsmlp-jupyter-hande:~/private/LinguPingu-Final-Project$ export USE_TF=0
+export LINGUPINGU_DTYPE=float32
+
+python scripts/01_prepare_data.py --n-train 12 --n-dev 4 --n-test 4 --seed 0
+README.md: 9.52kB [00:00, 32.8MB/s]
+{
+  "sizes": {
+    "train": 12,
+    "dev": 4,
+    "test": 4
+  },
+  "sentences_per_example": {
+    "mean": 41.0,
+    "min": 30,
+    "max": 56
+  },
+  "prompt_tokens": {
+    "mean": 1711.75,
+    "min": 1347,
+    "max": 2083
+  },
+  "gold_per_example": 2.375,
+  "types": {
+    "bridge": 12,
+    "comparison": 4
+  }
+}
+(.venv) hande@dsmlp-jupyter-hande:~/private/LinguPingu-Final-Project$ python scripts/02_full_cache_run.py --help
+usage: 02_full_cache_run.py [-h] [--split SPLIT] [--n N] [--max-new MAX_NEW]
+                            [--generator GENERATOR]
+
+options:
+  -h, --help            show this help message and exit
+  --split SPLIT
+  --n N
+  --max-new MAX_NEW
+  --generator GENERATOR
+(.venv) hande@dsmlp-jupyter-hande:~/private/LinguPingu-Final-Project$ mkdir -p logs
+set -o pipefail
+python -u scripts/02_full_cache_run.py --split dev --n 4 --max-new 32 2>&1 | tee logs/02_full_cache_dev.log
+Traceback (most recent call last):
+  File "/home/hande/private/LinguPingu-Final-Project/scripts/02_full_cache_run.py", line 46, in <module>
+    pred, tp, td, n = answer(ex, ctx)
+                      ^^^^^^^^^^^^^^^
+  File "/home/hande/private/LinguPingu-Final-Project/scripts/02_full_cache_run.py", line 37, in answer
+    cache = prune_cache(out.past_key_values, torch.arange(prompt["n"], device=device))   # keep everything
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hande/private/LinguPingu-Final-Project/scripts/common.py", line 198, in prune_cache
+    for i, layer in enumerate(cache.layers):
+                              ^^^^^^^^^^^^
+AttributeError: 'tuple' object has no attribute 'layers'
+(.venv) hande@dsmlp-jupyter-hande:~/private/LinguPingu-Final-Project$ python - <<'PY'
+from pathlib import Path
+
+lines = Path("scripts/common.py").read_text().splitlines()
+for i, line in enumerate(lines, 1):
+    if 170 <= i <= 290:
+        print(f"{i:4}: {line}")
+PY
+ 170:     return ""
+ 171:
+ 172:
+ 173: def bootstrap_ci(x, n=2000, seed=0):
+ 174:     x = np.asarray(x, dtype=float)
+ 175:     if len(x) == 0:
+ 176:         return (float("nan"), float("nan"))
+ 177:     rng = np.random.default_rng(seed)
+ 178:     means = rng.choice(x, size=(n, len(x)), replace=True).mean(axis=1)
+ 179:     return (float(np.percentile(means, 2.5)), float(np.percentile(means, 97.5)))
+ 180:
+ 181:
+ 182: # ----------------------------------------------------------------------------- KV cache
+ 183:
+ 184:
+ 185: def _cache_kwarg(model):
+ 186:     return "cache" if "cache" in inspect.signature(model.forward).parameters else "past_key_values"
+ 187:
+ 188:
+ 189: @torch.inference_mode()
+ 190: def prefill(model, ids, attentions=False):
+ 191:     kw = {"output_attentions": True} if attentions else {}
+ 192:     return model(input_ids=ids, use_cache=True, logits_to_keep=1, **kw)
+ 193:
+ 194:
+ 195: def prune_cache(cache, keep):
+ 196:     """New cache holding only token positions `keep` (long tensor) in every layer and head."""
+ 197:     new = DynamicCache()
+ 198:     for i, layer in enumerate(cache.layers):
+ 199:         new.update(layer.keys.index_select(2, keep), layer.values.index_select(2, keep), i)
+ 200:     return new
+ 201:
+ 202:
+ 203: def cache_bytes(cache):
+ 204:     return sum((l.keys.numel() + l.values.numel()) * l.keys.element_size() for l in cache.layers)
+ 205:
+ 206:
+ 207: @torch.inference_mode()
+ 208: def decode(model, eos_ids, first_logits, cache, start_pos, max_new, device):
+ 209:     """Greedy decode. New tokens keep ORIGINAL position ids (start_pos = original prompt length)."""
+ 210:     kw = _cache_kwarg(model)
+ 211:     toks, t, pos = [], int(first_logits.argmax()), start_pos
+ 212:     for _ in range(max_new):
+ 213:         if t in eos_ids:
+ 214:             break
+ 215:         toks.append(t)
+ 216:         out = model(input_ids=torch.tensor([[t]], device=device),
+ 217:                     position_ids=torch.tensor([[pos]], device=device), use_cache=True, **{kw: cache})
+ 218:         cache, t, pos = out.past_key_values, int(out.logits[0, -1].argmax()), pos + 1
+ 219:     return toks
+ 220:
+ 221:
+ 222: def context_tokens(prompt):
+ 223:     return sorted(t for v in prompt["spans"].values() for t in v)
+ 224:
+ 225:
+ 226: def select_sentences(scores, prompt, budget):
+ 227:     """Fill a token budget with the highest-scoring whole sentences; pinned tokens always kept."""
+ 228:     cap = int(round(budget * len(context_tokens(prompt))))
+ 229:     keep, used = set(prompt["pinned"]), 0
+ 230:     for k in sorted(prompt["spans"], key=lambda k: -scores[k]):
+ 231:         n = len(prompt["spans"][k])
+ 232:         if used + n <= cap:
+ 233:             keep.update(prompt["spans"][k])
+ 234:             used += n
+ 235:     return sorted(keep)
+ 236:
+ 237:
+ 238: def retention_stats(ex, prompt, keep):
+ 239:     kept, spans = set(keep), prompt["spans"]
+ 240:     gold = [s["k"] for s in ex["sentences"] if s["is_gold"] and s["k"] in spans]
+ 241:     frac = [sum(t in kept for t in spans[k]) / max(1, len(spans[k])) for k in gold]
+ 242:     ctx = context_tokens(prompt)
+ 243:     return {
+ 244:         "ctx_total": len(ctx),
+ 245:         "ctx_kept": sum(t in kept for t in ctx),
+ 246:         "gold_tok_recall": float(sum(frac) / max(1, len(frac))),
+ 247:         "gold_sent_recall": float(sum(f == 1.0 for f in frac) / max(1, len(frac))),
+ 248:         "all_gold_kept": float(all(f == 1.0 for f in frac)),
+ 249:     }
+ 250:
+ 251:
+ 252: # ----------------------------------------------------------------------------- baselines
+ 253:
+ 254:
+ 255: def random_scores(ex, seed=0):
+ 256:     rng = random.Random(f"{ex['id']}-{seed}")
+ 257:     return np.array([rng.random() for _ in ex["sentences"]])
+ 258:
+ 259:
+ 260: def oracle_scores(ex, seed=0):
+ 261:     gold = np.array([float(s["is_gold"]) for s in ex["sentences"]])
+ 262:     return gold + 0.01 * random_scores(ex, seed)
+ 263:
+ 264:
+ 265: def tfidf_scores(ex):
+ 266:     from sklearn.feature_extraction.text import TfidfVectorizer
+ 267:
+ 268:     docs = [s["text"] for s in ex["sentences"]]
+ 269:     try:
+ 270:         vec = TfidfVectorizer(stop_words="english").fit(docs + [ex["question"]])
+ 271:         d, q = vec.transform(docs), vec.transform([ex["question"]])
+ 272:         return np.asarray((d @ q.T).todense()).ravel()
+ 273:     except ValueError:
+ 274:         return np.zeros(len(docs))
+ 275:
+ 276:
+ 277: def _cap(prompt, budget):
+ 278:     return int(round(budget * len(context_tokens(prompt))))
+ 279:
+ 280:
+ 281: def snapkv_keep(attn, prompt, budget, window=16, pool=7):
+ 282:     """One-shot SnapKV-style: attention from the last `window` prompt tokens (the question),
+ 283:     averaged over layers and heads, max-pooled; top tokens among the context. Head-averaged, so
+ 284:     every layer/head keeps the same positions (same eviction format as the scorers)."""
+ 285:     acc = torch.zeros(prompt["n"], device=attn[0].device)
+ 286:     for a in attn:
+ 287:         acc += a[0, :, -window:, :].float().mean(dim=(0, 1))
+ 288:     acc = F.max_pool1d(acc[None, None], kernel_size=pool, stride=1, padding=pool // 2)[0, 0]
+ 289:     top = sorted(context_tokens(prompt), key=lambda t: -float(acc[t]))[: _cap(prompt, budget)]
+ 290:     return sorted(set(prompt["pinned"]) | set(top))
+(.venv) hande@dsmlp-jupyter-hande:~/private/LinguPingu-Final-Project$ grep -nE 'DynamicCache|past_key_values|cache\.|key_cache|value_cache' scripts/*.py
+scripts/02_full_cache_run.py:37:    cache = prune_cache(out.past_key_values, torch.arange(prompt["n"], device=device))   # keep everything
+scripts/07_main_sweep.py:73:    cache = prune_cache(out.past_key_values, keep_t)                     # delete every other slot
+scripts/08_profile_cost.py:60:        cache, t_evict = timed(lambda: prune_cache(out.past_key_values, torch.tensor(keep, device=device)))
+scripts/common.py:23:from transformers import AutoModel, AutoTokenizer, DynamicCache
+scripts/common.py:186:    return "cache" if "cache" in inspect.signature(model.forward).parameters else "past_key_values"
+scripts/common.py:197:    new = DynamicCache()
+scripts/common.py:198:    for i, layer in enumerate(cache.layers):
+scripts/common.py:204:    return sum((l.keys.numel() + l.values.numel()) * l.keys.element_size() for l in cache.layers)
+scripts/common.py:218:        cache, t, pos = out.past_key_values, int(out.logits[0, -1].argmax()), pos + 1
+(.venv) hande@dsmlp-jupyter-hande:~/private/LinguPingu-Final-Project$ python - <<'PY'
+from pathlib import Path
+
+path = Path("scripts/common.py")
+text = path.read_text()
+start = text.index("def prune_cache(")
+end = text.index("@torch.inference_mode()\ndef decode(", start)
+
+replacement = '''def _cache_pairs(cache):
+    if hasattr(cache, "layers"):
+        return ((layer.keys, layer.values) for layer in cache.layers)
+    if hasattr(cache, "key_cache"):
+        return zip(cache.key_cache, cache.value_cache)
+    return iter(cache)
+
+
+def prune_cache(cache, keep):
+    """Copy selected token positions into a fresh DynamicCache."""
+    new = DynamicCache()
+    for i, (keys, values) in enumerate(_cache_pairs(cache)):
+        indices = keep.to(device=keys.device, dtype=torch.long)
+PYint("Cache compatibility patch applied.")-fix")ues.device)),
+Cache compatibility patch applied.
+(.venv) hande@dsmlp-jupyter-hande:~/private/LinguPingu-Final-Project$ python -u scripts/02_full_cache_run.py --split dev --n 4 --max-new 32 2>&1 | tee logs/02_full_cache_dev_retry.log
+Q: What was the royal title of the man whose German government backed the colonization of Poland by German settlers, one ofthe factors leading to the plight of rural Poland which was the focus of the novel The Outpost?
+   gold='Prince of Bismarck, Duke of Lauenburg'  full='Otto von Bismarck'  none='Yes, the man whose German government backed the colonization of Poland by German settlers was King Frederick II of Prussia. This factor led to the plight of rural Poland'
+Q: what chain of British department stores was built in 1961?
+   gold="Lewis's"  full='Yes'  none='Yes, the chain of British department stores built in 1961 was the "Boroughs" department store chain'
+Q: Tata Movus is what type of high-roof vehicle?
+   gold='Minivan'  full='Tata Movus is a minivan (American English), people carrier (British English), or MPV (multi-purpose vehicle) or MUV (multi-'  none='Yes, Tata Movus is a high-roof vehicle'
+Q: Happily was co-written by the One Direction band member who got is debut as a singer for what band?
+   gold='White Eskimo'  full='Yes'  none='Yes, the One Direction band member who got his debut as a singer for the band The Beatles was Happily'
+{
+  "full": {
+    "n": 4,
+    "EM": 0.0,
+    "F1": 0.08333333333333333,
+    "prefill_s": 0.48486787895672023,
+    "decode_s": 0.2774073879700154,
+    "prompt_tokens": 1703.75
+  },
+  "none": {
+    "n": 4,
+    "EM": 0.0,
+    "F1": 0.03125,
+    "prefill_s": 0.035530312452465296,
+    "decode_s": 0.6174192551989108,
+    "prompt_tokens": 81.75
+  }
+}
+WARNING: full-cache EM is near zero. Check the prompt / answer extraction before continuing.
+(.venv) hande@dsmlp-jupyter-hande:~/private/LinguPingu-Final-Project$ python - <<'PY'
+import sys
+import torch
+sys.path.insert(0, "scripts")
+from common import (
+    ROOT, load_generator, read_jsonl, build_prompt,
+    prefill, prune_cache, decode,
+)
+
+model, tok, device = load_generator()
+eos = model.generation_config.eos_token_id
+eos = [eos] if isinstance(eos, int) else (eos or [])
+
+for ex in read_jsonl(ROOT / "data/processed/dev.jsonl")[:4]:
+    prompt = build_prompt(ex, tok)
+    ids = torch.tensor([prompt["ids"]], device=device)
+
+    with torch.inference_mode():
+        reference = model.generate(
+            input_ids=ids,
+            attention_mask=torch.ones_like(ids),
+PY  print()Custom:  ", tok.decode(custom, skip_special_tokens=True))e))
+/opt/conda/lib/python3.11/site-packages/transformers/generation/configuration_utils.py:590: UserWarning: `do_sample` is set to `False`. However, `temperature` is set to `0.7` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `temperature`.
+  warnings.warn(
+/opt/conda/lib/python3.11/site-packages/transformers/generation/configuration_utils.py:595: UserWarning: `do_sample` is set to `False`. However, `top_p` is set to `0.8` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `top_p`.
+  warnings.warn(
+/opt/conda/lib/python3.11/site-packages/transformers/generation/configuration_utils.py:612: UserWarning: `do_sample` is set to `False`. However, `top_k` is set to `20` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `top_k`.
+  warnings.warn(
+Question: What was the royal title of the man whose German government backed the colonization of Poland by German settlers, one ofthe factors leading to the plight of rural Poland which was the focus of the novel The Outpost?
+Tokens match: True
+Standard: Otto von Bismarck
+Custom:   Otto von Bismarck
+
+Question: what chain of British department stores was built in 1961?
+Tokens match: True
+Standard: Yes
+Custom:   Yes
+
+Question: Tata Movus is what type of high-roof vehicle?
+Tokens match: False
+Standard: Tata Movus is a minivan (also known as a multi-utility vehicle).
+Custom:   Tata Movus is a minivan (American English), people carrier (British English), or MPV (multi-purpose vehicle) or MUV (multi-
+
+Question: Happily was co-written by the One Direction band member who got is debut as a singer for what band?
+Tokens match: True
+Standard: Yes
+Custom:   Yes
+
+(.venv) hande@dsmlp-jupyter-hande:~/private/LinguPingu-Final-Project$ python - <<'PY'
+import sys
+sys.path.insert(0, "scripts")
+from common import GENERATOR
+from transformers import GenerationConfig
+
+config = GenerationConfig.from_pretrained(GENERATOR)
+print(config)
+PY
+GenerationConfig {
+  "bos_token_id": 151643,
+  "do_sample": true,
+  "eos_token_id": [
+    151645,
+    151643
+  ],
+  "pad_token_id": 151643,
+  "repetition_penalty": 1.1,
+  "temperature": 0.7,
+  "top_k": 20,
+  "top_p": 0.8
+}
+
+(.venv) hande@dsmlp-jupyter-hande:~/private/LinguPingu-Final-Project$ python - <<'PY'
+import sys
+import torch
+sys.path.insert(0, "scripts")
+from common import ROOT, load_generator, read_jsonl, build_prompt, prefill, prune_cache, decode
+
+model, tok, device = load_generator()
+eos = model.generation_config.eos_token_id
+eos = [eos] if isinstance(eos, int) else eos
+
+for ex in read_jsonl(ROOT / "data/processed/dev.jsonl")[:4]:
+    prompt = build_prompt(ex, tok)
+    ids = torch.tensor([prompt["ids"]], device=device)
+
+    with torch.inference_mode():
+        reference = model.generate(
+            input_ids=ids,
+            attention_mask=torch.ones_like(ids),
+            max_new_tokens=32,
+            do_sample=False,
+            repetition_penalty=1.0,
+            temperature=1.0,
+            top_p=1.0,
+PY  print()Custom:  ", tok.decode(custom, skip_special_tokens=True))e))
+/opt/conda/lib/python3.11/site-packages/transformers/generation/configuration_utils.py:612: UserWarning: `do_sample` is set to `False`. However, `top_k` is set to `0` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `top_k`.
+  warnings.warn(
+Question: What was the royal title of the man whose German government backed the colonization of Poland by German settlers, one ofthe factors leading to the plight of rural Poland which was the focus of the novel The Outpost?
+Tokens match: True
+Standard: Otto von Bismarck
+Custom:   Otto von Bismarck
+
+Question: what chain of British department stores was built in 1961?
+Tokens match: True
+Standard: Yes
+Custom:   Yes
+
+Question: Tata Movus is what type of high-roof vehicle?
+Tokens match: True
+Standard: Tata Movus is a minivan (American English), people carrier (British English), or MPV (multi-purpose vehicle) or MUV (multi-
+Custom:   Tata Movus is a minivan (American English), people carrier (British English), or MPV (multi-purpose vehicle) or MUV (multi-
+
+Question: Happily was co-written by the One Direction band member who got is debut as a singer for what band?
+Tokens match: True
+Standard: Yes
+Custom:   Yes
+
+(.venv) hande@dsmlp-jupyter-hande:~/private/LinguPingu-Final-Project$ python - <<'PY'
+import sys
+sys.path.insert(0, "scripts")
+from common import ROOT, GENERATOR, read_jsonl, build_prompt
+from transformers import AutoTokenizer
+
+tok = AutoTokenizer.from_pretrained(GENERATOR)
+ex = read_jsonl(ROOT / "data/processed/dev.jsonl")[1]
+prompt = build_prompt(ex, tok)
+print(tok.decode(prompt["ids"], skip_special_tokens=False))
+PY
+<|im_start|>system
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>
+<|im_start|>user
+Answer the question using the context. Reply with only the short answer (a few words, or yes/no), with no explanation.
+
+Context:
+[Alhambra, Blackpool] The Alhambra was an entertainment complex in Blackpool, Lancashire, England, from 1899–1903.
+[Alhambra, Blackpool] A financial disaster, the building was bought by the Blackpool Tower Company and reopened in 1904 as the Palace.
+[Alhambra, Blackpool] The building was demolished in 1961 to make way for Lewis's department store.
+[H &amp; J Smith's] H & J Smith Ltd, branded as H & J Smith and known colloqually as "H&J's" is a company which operates in the lower South Island of New Zealand.
+[H &amp; J Smith's] The company primarily operates Department Stores, but also some specialty stores and franchises (some within the main department stores).
+[H &amp; J Smith's] The Department Stores are located in Invercargill, Dunedin, Gore, Queenstown, Te Anau and Balclutha.
+[H &amp; J Smith's] There were also department stores in Nelson and Blenheim but these stores closed in March 2006.
+[H &amp; J Smith's] H & J Smith has been operating since 1900.
+[Lewis's] Lewis's was a chain of British department stores that operated from 1856 to 2010.
+[Lewis's] The parent companies of Lewis's have gone into administration many times over the years, including 1991.
+[Lewis's] The first store, which opened in Liverpool city centre, became the flagship of the chain of stores operating under the Lewis's name.
+[Lewis's] Several stores in the chain were bought in 1991 by the company Owen Owen and continued to operate under the Lewis's brand name for several years, but after the closure of the Manchester store in 2002, only the original Liverpool store continued to trade under the Lewis's name.
+[Lewis's] This store was sold in 2007 to the Vergo Retail Ltd and closed in 2010.
+[King's (defunct discount store)] King's Department Stores was a chain of discount stores in the Eastern United States.
+[King's (defunct discount store)] The chain started in 1956, in Brockton, Massachusetts.
+[King's (defunct discount store)] They expanded to about 190 stores when, in 1978, they purchased the bankrupt Mammoth Mart chain.
+[King's (defunct discount store)] Three stores operated in the Buffalo, New York area.
+[King's (defunct discount store)] Because of the Mammoth purchase, they filed for Chapter 11 bankruptcy in 1982, and in 1984 Ames Department Stores purchased the chain and converted most of them into Ames stores.
+[NewCore Outlet] NewCore Outlet (뉴코아아울렛) is a South Korean retail company owned by E-Land Group.
+[NewCore Outlet] The company runs NewCore Outlets (뉴코아아울렛) and NC Department Stores (엔씨백화점).
+[NewCore Outlet] The company was originally owned by NewCore Group, which owned several NewCore department stores throughout the country.
+[NewCore Outlet] After NewCore Group was dishonored in 1997, E-Land Group mergered NewCore department stores.
+[NewCore Outlet] Some of the department stores were changed into fashion outlets, after being renamed as NewCore Outlet or 2001 Outlet, which is also run by E-Land Group, while some remained department store, but they were renamed as "NC Department Store."
+[Gamble-Skogmo] Gamble-Skogmo Inc. was a conglomerate of retail chains and other businesses that was headquartered in St. Louis Park, Minnesota.
+[Gamble-Skogmo] Business operated or franchised by Gamble-Skogmo included Gambles hardware and auto supply stores, Woman's World and Mode O'Day clothing stores, J.M. McDonald department stores, Leath Furniture stores, Tempo and Buckeye Mart Discount Stores, Howard's Brandiscount Department Stores, Rasco Variety Stores, Sarco Outlet Stores, Toy World, Rasco-Tempo, Red Owl Grocery, Snyder Drug and the Aldens mail-order company.
+[Gamble-Skogmo] In Canada, retail operations consisted of Macleods Hardware, based in Winnipeg, MB, and Stedmans Department Stores, based in Toronto.
+[Gamble-Skogmo] Gamble-Skogmo carried a line of home appliances, including radios, televisions, refrigerators, and freezers, under the Coronado brand name.
+[Filene's] Filene's was an American department store, headquartered in Boston, Massachusetts; it operated throughout New England and in New York.
+[Filene's] It was owned by Federated Department Stores from 1929 until 1988, at which time it was acquired by The May Department Stores Company.
+[Filene's] In 2005, Federated Department Stores bought May Department Stores, which resulted in Federated reacquiring Filene's.
+[Filene's] In September 2006, Federated retired the Filene's brand and converted the majority of its stores to Macy's over the course of 2006-07.
+[Kaufmann's] Kaufmann's was a department store that originated in Pittsburgh, Pennsylvania.
+[Kaufmann's] It was owned in the early 20th century by Edgar J. Kaufmann, patron of 'Fallingwater'.
+[Kaufmann's] In the post-war years, the store became a regional chain in the eastern United States, and was last owned by Federated Department Stores.
+[Kaufmann's] At the height of its existence, it had some 59 stores in 5 states.
+[Kaufmann's] Formerly part of May Department Stores prior to that company's acquisition by Federated on August 30, 2005, Kaufmann's operated as part of the Filene's organization in Boston, Massachusetts.
+[Kaufmann's] On February 1, 2006, the Filene's/Kaufmann's organization was dissolved and the management of its stores was assumed by Macy's East and the new Macy's Midwest.
+[Kaufmann's] On September 9, 2006, Macy's retired the Kaufmann's name as Federated Department Stores converted the former May Company brands to its masthead.
+[Kaufmann's] In 2015, Macy's closed and sold the iconic Pittsburgh store for redevelopment as part of the company's ongoing reorganization of its owned properties.
+[Kaufmann's] Core Reality of Philadelphia, the new owners of the building, have named the proposed mixed-use property "Kaufmann's Grand on Fifth" in honor of the historic property.
+[House of Fraser] House of Fraser is a British department store group with over 60 stores across the United Kingdom and Ireland.
+[House of Fraser] It was established in Glasgow, Scotland in 1849 as Arthur and Fraser.
+[House of Fraser] By 1891, it was known as Fraser & Sons.
+[House of Fraser] The company grew steadily during the early 20th century, but after the Second World War, a large number of acquisitions transformed the company into a national chain.
+[House of Fraser] Between 1936 and 1985 over seventy companies, not including their subsidiaries, were acquired.
+[House of Fraser] In 1948, the company was first listed on the London Stock Exchange, and eventually was included in the FTSE Index before the company was acquired by a consortium of investors including Baugur and Don McCarthy in 2006.
+[House of Fraser] On 2 September 2014, Don McCarthy, retiring Executive Chairman of House of Fraser, announced the completion of the sale of 100% of the preferred ordinary shares and B ordinary shares, and approximately 89% of the A ordinary shares and preference shares of Highland Group Holdings Ltd, to Nanjing Xinjiekou Department Store Co, a leading chain of Chinese department stores, for an enterprise value of approximately £480 million.
+[Magasin du Nord] Magasin du Nord is a Danish chain of department stores.
+[Magasin du Nord] Its flagship store is located on Kongens Nytorv in Copenhagen.
+[Magasin du Nord] The company is a subsidiary of the British department store retailer Debenhams.
+
+Question: what chain of British department stores was built in 1961?<|im_end|>
+<|im_start|>assistant
+
+(.venv) hande@dsmlp-jupyter-hande:~/private/LinguPingu-Final-Project$ python - <<'PY'
+import runpy
+import sys
+sys.path.insert(0, "scripts")
+import common
+
+common.INSTRUCTION = (
+    "Answer the question using the provided context. "
+    "Return only the requested name, entity, or short phrase. "
+    "Use yes or no only when the question asks a yes-or-no question. "
+    "Do not explain or repeat the question."
+)
+common.HEAD = common.INSTRUCTION + "\n\nContext:\n"
+
+sys.argv = [
+    "scripts/02_full_cache_run.py",
+    "--split", "dev", "--n", "4", "--max-new", "32",
+]
+runpy.run_path(sys.argv[0], run_name="__main__")
+PY
+Q: What was the royal title of the man whose German government backed the colonization of Poland by German settlers, one ofthe factors leading to the plight of rural Poland which was the focus of the novel The Outpost?
+   gold='Prince of Bismarck, Duke of Lauenburg'  full='Otto von Bismarck'  none='The man whose German government backed the colonization of Poland by German settlers was King Frederick II of Prussia'
+Q: what chain of British department stores was built in 1961?
+   gold="Lewis's"  full="H & J Smith's"  none='British department stores were built in 1961 by the British department store chain, J. Crew'
+Q: Tata Movus is what type of high-roof vehicle?
+   gold='Minivan'  full='minivan'  none='Tata Movus is a high-roof vehicle'
+Q: Happily was co-written by the One Direction band member who got is debut as a singer for what band?
+   gold='White Eskimo'  full='Happily (song) was co-written by band member Harry Styles'  none='One Direction'
+{
+  "full": {
+    "n": 4,
+    "EM": 0.25,
+    "F1": 0.3055555555555556,
+    "prefill_s": 0.4919921401888132,
+    "decode_s": 0.2010859416332096,
+    "prompt_tokens": 1720.75
+  },
+  "none": {
+    "n": 4,
+    "EM": 0.0,
+    "F1": 0.04347826086956522,
+    "prefill_s": 0.037294199923053384,
+    "decode_s": 0.37846596515737474,
+    "prompt_tokens": 98.75
+  }
+}
+(.venv) hande@dsmlp-jupyter-hande:~/private/LinguPingu-Final-Project$ python - <<'PY'
+from pathlib import Path
+import ast
+
+path = Path("scripts/common.py")
+text = path.read_text()
+tree = ast.parse(text)
+matches = [
+    node for node in tree.body
+    if isinstance(node, ast.Assign)
+    and any(isinstance(t, ast.Name) and t.id == "INSTRUCTION"
+            for t in node.targets)
+]
+assert len(matches) == 1, "Expected one INSTRUCTION assignment."
+node = matches[0]
+instruction = (
+    "Answer the question using the provided context. "
+    "Return only the requested name, entity, or short phrase. "
+    "Use yes or no only when the question asks a yes-or-no question. "
+    "Do not explain or repeat the question."
+)
+lines = text.splitlines(keepends=True)
+lines[node.lineno - 1:node.end_lineno] = [
+    "INSTRUCTION = " + repr(instruction) + "\n"
+]
+updated = "".join(lines)
+compile(updated, str(path), "exec")
+backup = path.with_suffix(".py.before-prompt-change")
+if not backup.exists():
+    backup.write_text(text)
+path.write_text(updated)
+PYint("Saved revised instruction.")
+Saved revised instruction.
+(.venv) hande@dsmlp-jupyter-hande:~/private/LinguPingu-Final-Project$ git diff -- scripts/common.py > logs/dsmlp_setup.patch
+python -m pip freeze > logs/dsmlp_environment.txt
+python scripts/03_loo_labels.py --help
+usage: 03_loo_labels.py [-h] [--n-train N_TRAIN] [--n-dev N_DEV] [--chunk CHUNK]
+                        [--nll-max NLL_MAX] [--generator GENERATOR]
+
+options:
+  -h, --help            show this help message and exit
+  --n-train N_TRAIN
+  --n-dev N_DEV
+  --chunk CHUNK
+  --nll-max NLL_MAX     skip if Qwen cannot produce the answer at all
+  --generator GENERATOR
+(.venv) hande@dsmlp-jupyter-hande:~/private/LinguPingu-Final-Project$ set -o pipefail
+(.venv) hande@dsmlp-jupyter-hande:~/private/LinguPingu-Final-Project$ python -u scripts/03_loo_labels.py --n-train 2 --n-dev 1 --chunk 1 2>&1 | tee logs/03_loo_smoke.log
+{
+  "train": {
+    "labelled": 0,
+    "skipped_this_run": 2,
+    "mean_delta_gold": null,
+    "mean_delta_non_gold": null,
+    "top_delta_sentence_is_gold": null
+  },
+  "dev": {
+    "labelled": 0,
+    "skipped_this_run": 1,
+    "mean_delta_gold": null,
+    "mean_delta_non_gold": null,
+    "top_delta_sentence_is_gold": null
+  }
+}
+(.venv) hande@dsmlp-jupyter-hande:~/private/LinguPingu-Final-Project$ cat scripts/03_loo_labels.py
+"""Figure step 3. Leave-one-out answer key from frozen Qwen.
+
+delta[k] = NLL(gold answer | context without sentence k) - NLL(gold answer | full context)
+Large positive delta = removing that sentence made the gold answer much less likely.
+
+Reads : data/processed/{train,dev}.jsonl, the same prompt builder the sweep uses
+Writes: data/loo_labels/{train,dev}.jsonl  ({id, base_nll, delta:[...]}), results/loo_label_stats.json
+Slow step: about (N+1) Qwen passes per example. Resumable: examples already written are skipped.
+"""
+import argparse
+import json
+
+import numpy as np
+import torch
+import torch.nn.functional as F
+
+from common import (GENERATOR, ROOT, append_jsonl, build_prompt, load_generator, read_jsonl)
+
+ap = argparse.ArgumentParser()
+ap.add_argument("--n-train", type=int, default=40)
+ap.add_argument("--n-dev", type=int, default=15)
+ap.add_argument("--chunk", type=int, default=8)
+ap.add_argument("--nll-max", type=float, default=15.0, help="skip if Qwen cannot produce the answer at all")
+ap.add_argument("--generator", default=GENERATOR)
+args = ap.parse_args()
+
+model, tok, device = load_generator(args.generator)
+
+
+@torch.inference_mode()
+def answer_nll(prompts, answer_ids):
+    """Teacher-forced NLL (summed over answer tokens) of the gold answer for each prompt.
+    Left-padded so the answer tokens are the last positions of every row."""
+    A, out = len(answer_ids), []
+    pad = tok.pad_token_id if tok.pad_token_id is not None else 0
+    ans = torch.tensor(answer_ids, device=device)
+    for i in range(0, len(prompts), args.chunk):
+        seqs = [p + answer_ids for p in prompts[i:i + args.chunk]]
+        L = max(len(s) for s in seqs)
+        ids = torch.full((len(seqs), L), pad, dtype=torch.long)
+        mask = torch.zeros((len(seqs), L), dtype=torch.long)
+        for r, s in enumerate(seqs):
+            ids[r, L - len(s):] = torch.tensor(s)
+            mask[r, L - len(s):] = 1
+        pos = (mask.cumsum(-1) - 1).clamp(min=0)
+        logits = model(input_ids=ids.to(device), attention_mask=mask.to(device), position_ids=pos.to(device),
+                       logits_to_keep=A + 1).logits[:, :A].float()
+        lp = F.log_softmax(logits, -1).gather(-1, ans.expand(len(seqs), A).unsqueeze(-1)).squeeze(-1)
+        out += (-lp.sum(-1)).tolist()
+    return out
+
+
+stats = {}
+for split, n in (("train", args.n_train), ("dev", args.n_dev)):
+    path = ROOT / "data" / "loo_labels" / f"{split}.jsonl"
+    done = {r["id"] for r in read_jsonl(path)}
+    examples = read_jsonl(ROOT / "data" / "processed" / f"{split}.jsonl")[:n]
+    skipped = 0
+    for i, ex in enumerate(examples):
+        if ex["id"] in done:
+            continue
+        answer_ids = tok(ex["answer"], add_special_tokens=False).input_ids
+        prompts = [build_prompt(ex, tok)["ids"]] + [build_prompt(ex, tok, drop={s["k"]})["ids"] for s in ex["sentences"]]
+        nll = answer_nll(prompts, answer_ids)
+        base, delta = nll[0], [x - nll[0] for x in nll[1:]]
+        if base > args.nll_max or np.std(delta) < 1e-3:
+            skipped += 1
+            continue
+        append_jsonl(path, [{"id": ex["id"], "base_nll": base, "delta": delta}])
+        print(f"[{split} {i+1}/{len(examples)}] base_nll={base:.2f} max_delta={max(delta):.2f}", flush=True)
+    rows = read_jsonl(path)
+    by_id = {ex["id"]: ex for ex in read_jsonl(ROOT / "data" / "processed" / f"{split}.jsonl")}
+    gold_d, other_d, top_is_gold = [], [], []
+    for r in rows:
+        sents = by_id[r["id"]]["sentences"]
+        for s, d in zip(sents, r["delta"]):
+            (gold_d if s["is_gold"] else other_d).append(d)
+        top_is_gold.append(sents[int(np.argmax(r["delta"]))]["is_gold"])
+    stats[split] = {"labelled": len(rows), "skipped_this_run": skipped,
+                    "mean_delta_gold": float(np.mean(gold_d)) if gold_d else None,
+                    "mean_delta_non_gold": float(np.mean(other_d)) if other_d else None,
+                    "top_delta_sentence_is_gold": float(np.mean(top_is_gold)) if top_is_gold else None}
+(ROOT / "results").mkdir(exist_ok=True)
+(ROOT / "results" / "loo_label_stats.json").write_text(json.dumps(stats, indent=2))
+print(json.dumps(stats, indent=2))
+(.venv) hande@dsmlp-jupyter-hande:~/private/LinguPingu-Final-Project$ python - <<'PY'
+from pathlib import Path
+import re
+
+for name in ("scripts/common.py", "scripts/03_loo_labels.py"):
+    path = Path(name)
+    text = path.read_text()
+    updated, count = re.subn(
+        r"\blogits_to_keep\s*=", "num_logits_to_keep=", text
+    )
+    if count:
+        compile(updated, name, "exec")
+        backup = path.with_suffix(".py.before-logits-fix")
+        if not backup.exists():
+            backup.write_text(text)
+        path.write_text(updated)
+    print(f"{name}: updated {count} argument(s)")
+PY
+scripts/common.py: updated 1 argument(s)
+scripts/03_loo_labels.py: updated 1 argument(s)
+(.venv) hande@dsmlp-jupyter-hande:~/private/LinguPingu-Final-Project$ python -u scripts/03_loo_labels.py --n-train 2 --n-dev 1 --chunk 1 2>&1 | tee logs/03_loo_smoke_fixed.log
+[train 1/2] base_nll=10.38 max_delta=16.19
+[train 2/2] base_nll=2.08 max_delta=0.90
+{
+  "train": {
+    "labelled": 2,
+    "skipped_this_run": 0,
+    "mean_delta_gold": 4.154858082532883,
+    "mean_delta_non_gold": -0.3285023913435314,
+    "top_delta_sentence_is_gold": 1.0
+  },
+  "dev": {
+    "labelled": 0,
+    "skipped_this_run": 1,
+    "mean_delta_gold": null,
+    "mean_delta_non_gold": null,
+    "top_delta_sentence_is_gold": null
+  }
+}
+(.venv) hande@dsmlp-jupyter-hande:~/private/LinguPingu-Final-Project$ python scripts/03_loo_labels.py --help^C
+(.venv) hande@dsmlp-jupyter-hande:~/private/LinguPingu-Final-Project$ python - <<'PY'
+from pathlib import Path
+from datetime import datetime
+import shutil
+
+archive = Path("smoke_backups") / datetime.now().strftime("%Y%m%d-%H%M%S")
+archive.mkdir(parents=True, exist_ok=False)
+for name in ("data/processed", "data/loo_labels", "results"):
+    source = Path(name)
+    if source.exists():
+        destination = archive / name
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        shutil.move(str(source), str(destination))
+print("Archived smoke run to:", archive)
+PY
+Archived smoke run to: smoke_backups/20261209-192458
+(.venv) hande@dsmlp-jupyter-hande:~/private/LinguPingu-Final-Project$ set -o pipefail
+
+python -u scripts/01_prepare_data.py --n-train 60 --n-dev 12 --n-test 12 --seed 0 2>&1 | tee logs/01_prepare_60.log
+{
+  "sizes": {
+    "train": 60,
+    "dev": 12,
+    "test": 12
+  },
+  "sentences_per_example": {
+    "mean": 40.916666666666664,
+    "min": 26,
+    "max": 56
+  },
+  "prompt_tokens": {
+    "mean": 1697.3333333333333,
+    "min": 1121,
+    "max": 2249
+  },
+  "gold_per_example": 2.513888888888889,
+  "types": {
+    "bridge": 54,
+    "comparison": 18
+  }
+}
+(.venv) hande@dsmlp-jupyter-hande:~/private/LinguPingu-Final-Project$ git diff -- scripts/common.py scripts/03_loo_labels.py > logs/dsmlp_setup.patch
+
+python -u scripts/03_loo_labels.py --n-train 60 --n-dev 12 --chunk 1 2>&1 | tee logs/03_loo_60.log
+[train 1/60] base_nll=10.38 max_delta=16.19
+[train 2/60] base_nll=2.08 max_delta=0.90
+[train 3/60] base_nll=7.28 max_delta=0.50
+[train 4/60] base_nll=9.42 max_delta=1.50
+[train 5/60] base_nll=0.11 max_delta=0.41
+[train 7/60] base_nll=8.41 max_delta=1.78
+[train 8/60] base_nll=8.76 max_delta=1.08
+[train 9/60] base_nll=2.88 max_delta=0.57
+[train 10/60] base_nll=2.42 max_delta=1.39
+[train 11/60] base_nll=2.89 max_delta=4.95
+[train 12/60] base_nll=11.99 max_delta=4.05
+[train 14/60] base_nll=1.28 max_delta=3.33
+[train 15/60] base_nll=2.25 max_delta=4.18
+[train 16/60] base_nll=13.41 max_delta=14.81
+[train 17/60] base_nll=5.74 max_delta=6.51
+[train 18/60] base_nll=3.57 max_delta=2.88
+[train 19/60] base_nll=5.06 max_delta=0.36
+[train 20/60] base_nll=8.10 max_delta=3.65
+[train 21/60] base_nll=0.33 max_delta=4.34
+[train 23/60] base_nll=2.95 max_delta=0.39
+[train 24/60] base_nll=4.60 max_delta=0.22
+[train 25/60] base_nll=2.86 max_delta=3.84
+[train 26/60] base_nll=4.86 max_delta=0.55
+[train 27/60] base_nll=1.37 max_delta=6.10
+[train 28/60] base_nll=3.41 max_delta=0.15
+[train 29/60] base_nll=0.01 max_delta=1.04
+[train 30/60] base_nll=9.82 max_delta=3.77
+[train 31/60] base_nll=3.38 max_delta=0.36
+[train 32/60] base_nll=5.20 max_delta=6.52
+[train 33/60] base_nll=14.10 max_delta=1.64
+[train 34/60] base_nll=3.05 max_delta=0.27
+[train 35/60] base_nll=2.50 max_delta=8.50
+[train 36/60] base_nll=13.60 max_delta=9.58
+[train 37/60] base_nll=3.29 max_delta=0.43
+[train 38/60] base_nll=4.11 max_delta=0.57
+[train 39/60] base_nll=12.03 max_delta=21.83
+[train 40/60] base_nll=12.01 max_delta=1.80
+[train 41/60] base_nll=3.97 max_delta=1.76
+[train 42/60] base_nll=12.37 max_delta=3.82
+[train 43/60] base_nll=11.21 max_delta=21.69
+[train 44/60] base_nll=0.47 max_delta=1.50
+[train 47/60] base_nll=0.26 max_delta=0.07
+[train 48/60] base_nll=5.64 max_delta=0.33
+[train 49/60] base_nll=6.28 max_delta=11.39
+[train 50/60] base_nll=0.67 max_delta=4.18
+[train 51/60] base_nll=9.29 max_delta=4.40
+[train 52/60] base_nll=6.71 max_delta=0.76
+[train 53/60] base_nll=1.15 max_delta=0.40
+[train 54/60] base_nll=9.16 max_delta=4.20
+[train 55/60] base_nll=2.69 max_delta=7.79
+[train 56/60] base_nll=0.72 max_delta=2.18
+[train 57/60] base_nll=6.35 max_delta=12.40
+[train 58/60] base_nll=3.84 max_delta=6.81
+[train 59/60] base_nll=8.94 max_delta=2.38
+[train 60/60] base_nll=3.59 max_delta=0.07
+[dev 1/12] base_nll=0.93 max_delta=16.03
+[dev 2/12] base_nll=13.33 max_delta=81.96
+[dev 4/12] base_nll=3.90 max_delta=51.71
+[dev 5/12] base_nll=8.71 max_delta=11.81
+[dev 6/12] base_nll=3.54 max_delta=1.57
+[dev 7/12] base_nll=11.52 max_delta=1.15
+[dev 8/12] base_nll=6.05 max_delta=0.09
+[dev 9/12] base_nll=13.29 max_delta=32.87
+[dev 10/12] base_nll=10.28 max_delta=3.36
+[dev 11/12] base_nll=0.31 max_delta=0.31
+[dev 12/12] base_nll=8.70 max_delta=1.40
+{
+  "train": {
+    "labelled": 55,
+    "skipped_this_run": 5,
+    "mean_delta_gold": 1.4459490851401837,
+    "mean_delta_non_gold": -0.03625123129224001,
+    "top_delta_sentence_is_gold": 0.6909090909090909
+  },
+  "dev": {
+    "labelled": 11,
+    "skipped_this_run": 1,
+    "mean_delta_gold": 7.150604348097529,
+    "mean_delta_non_gold": 0.10065419042958375,
+    "top_delta_sentence_is_gold": 0.6363636363636364
+  }
+}
+(.venv) hande@dsmlp-jupyter-hande:~/private/LinguPingu-Final-Project$ ^C
+(.venv) hande@dsmlp-jupyter-hande:~/private/LinguPingu-Final-Project$ ^C
+(.venv) hande@dsmlp-jupyter-hande:~/private/LinguPingu-Final-Project$ ^C
+(.venv) hande@dsmlp-jupyter-hande:~/private/LinguPingu-Final-Project$ python scripts/04_train_sup.py --help
+python scripts/05_train_loo.py --help
+usage: 04_train_sup.py [-h] [--base BASE] [--epochs EPOCHS] [--bs BS] [--lr LR] [--seed SEED]
+                       [--limit LIMIT] [--patience PATIENCE]
+
+options:
+  -h, --help           show this help message and exit
+  --base BASE
+  --epochs EPOCHS
+  --bs BS
+  --lr LR
+  --seed SEED
+  --limit LIMIT        use only the first N train examples (0 = all)
+  --patience PATIENCE
+usage: 05_train_loo.py [-h] [--base BASE] [--epochs EPOCHS] [--ex-per-step EX_PER_STEP] [--lr LR]
+                       [--seed SEED] [--loss {listnet,mse}] [--temp TEMP] [--patience PATIENCE]
+
+options:
+  -h, --help            show this help message and exit
+  --base BASE
+  --epochs EPOCHS
+  --ex-per-step EX_PER_STEP
+                        examples whose gradients are summed per update
+  --lr LR
+  --seed SEED
+  --loss {listnet,mse}
+  --temp TEMP
+  --patience PATIENCE
+(.venv) hande@dsmlp-jupyter-hande:~/private/LinguPingu-Final-Project$ python -u scripts/04_train_sup.py --limit 0 --bs 8 --seed 0 2>&1 | tee logs/04_train_sup_seed0.log
+[sup] epoch 0 loss 1.2287 | dev AUPRC 0.308  recall@gold 0.306
+[sup] epoch 1 loss 0.9627 | dev AUPRC 0.280  recall@gold 0.347
+[sup] epoch 2 loss 0.6385 | dev AUPRC 0.287  recall@gold 0.333
+saved /home/hande/private/LinguPingu-Final-Project/checkpoints/sup/seed0.pt
+(.venv) hande@dsmlp-jupyter-hande:~/private/LinguPingu-Final-Project$ python -u scripts/05_train_loo.py --ex-per-step 1 --loss listnet --seed 0 2>&1 | tee logs/05_train_loo_seed0.log
+[loo] 55 labelled train examples, 11 labelled dev examples
+[loo/listnet] epoch 0 loss 3.5920 | dev Spearman -0.026  recall@gold 0.462
+[loo/listnet] epoch 1 loss 3.3739 | dev Spearman 0.020  recall@gold 0.402
+[loo/listnet] epoch 2 loss 3.0491 | dev Spearman 0.030  recall@gold 0.303
+[loo/listnet] epoch 3 loss 2.9784 | dev Spearman 0.021  recall@gold 0.318
+[loo/listnet] epoch 4 loss 2.7229 | dev Spearman -0.006  recall@gold 0.356
+[loo/listnet] epoch 5 loss 2.6153 | dev Spearman -0.023  recall@gold 0.280
+saved /home/hande/private/LinguPingu-Final-Project/checkpoints/loo/seed0.pt
+(.venv) hande@dsmlp-jupyter-hande:~/private/LinguPingu-Final-Project$ command terminated with exit code 137
+hande@dsmlp-login:~$ kubectl get pods
+No resources found in hande namespace.
+hande@dsmlp-login:~$ REQUESTS_CA_BUNDLE=/etc/ssl/certs/ca-certificates.crt launch-scipy-ml.sh -W LIGN167_FA26_001 -c 4 -m 16 -g 1 -l gpu-class=medium -s
+Wed Dec 9 12:10:32 PM PST 2026 Submitting job hande-2458979
+Warning: spec.containers[0].env[12]: hides previous definition of "HOME", which may be dropped when using apply
+Warning: spec.containers[0].env[15]: hides previous definition of "LOGNAME", which may be dropped when using apply
+pod/hande-2458979 created
+Wed Dec  9 12:10:37 PM PST 2026 INFO starting up - pod status: Pending ; Container image "ghcr.io/ucsd-ets/scipy-ml-notebook:stable" already present on machine
+Wed Dec  9 12:10:40 PM PST 2026 INFO starting up - pod status: Pending ; Container image "ghcr.io/ucsd-ets/scipy-ml-notebook:stable" already present on machine
+Wed Dec  9 12:10:45 PM PST 2026 INFO pod assigned to node: its-dsmlp-n03.ucsd.edu
+Wed Dec  9 12:10:45 PM PST 2026 INFO ghcr.io/ucsd-ets/scipy-ml-notebook:stable is now active.
+hande@hande-2458979:~$ nvidia-smi --query-gpu=name,memory.total --format=csv,noheader
+NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition, [Insufficient Permissions]
+hande@hande-2458979:~$ cd ~/private/LinguPingu-Final-Project
+hande@hande-2458979:~/private/LinguPingu-Final-Project$ source .venv/bin/activate
+(.venv) hande@hande-2458979:~/private/LinguPingu-Final-Project$ export USE_TF=0
+(.venv) hande@hande-2458979:~/private/LinguPingu-Final-Project$ export LINGUPINGU_DTYPE=float32
+(.venv) hande@hande-2458979:~/private/LinguPingu-Final-Project$ set -o pipefail
+(.venv) hande@hande-2458979:~/private/LinguPingu-Final-Project$ python -u scripts/06_check_scorers.py 2>&1 | tee logs/06_check_scorers.log
+/opt/conda/lib/python3.11/site-packages/torch/cuda/__init__.py:218: UserWarning:
+NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition MIG 1g.24gb with CUDA capability sm_120 is not compatible with the current PyTorch installation.
+The current PyTorch install supports CUDA capabilities sm_50 sm_60 sm_70 sm_75 sm_80 sm_86 sm_90.
+If you want to use the NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition MIG 1g.24gb GPU with PyTorch, please check the instructions at https://pytorch.org/get-started/locally/
+
+  warnings.warn(
+error: Internal error occurred: Internal error occurred: error executing command in container: signal: killed
+pod "hande-2458979" deleted from hande namespace
+hande@dsmlp-login:~$ REQUESTS_CA_BUNDLE=/etc/ssl/certs/ca-certificates.crt launch-scipy-ml.sh -W LIGN167_FA26_001 -c 4 -m 16 -g 1 -l gpu-class=small -s
+Wed Dec 9 12:17:38 PM PST 2026 Submitting job hande-2463287
+Warning: spec.containers[0].env[12]: hides previous definition of "HOME", which may be dropped when using apply
+Warning: spec.containers[0].env[15]: hides previous definition of "LOGNAME", which may be dropped when using apply
+pod/hande-2463287 created
+Wed Dec  9 12:17:43 PM PST 2026 INFO starting up - pod status: Pending ; Started container init-support
+Wed Dec  9 12:17:47 PM PST 2026 INFO pod assigned to node: its-dsmlp-n06.ucsd.edu
+Wed Dec  9 12:17:47 PM PST 2026 INFO ghcr.io/ucsd-ets/scipy-ml-notebook:stable is now active.
+hande@hande-2463287:~$ nvidia-smi --query-gpu=name --format=csv,noheader
+NVIDIA GeForce GTX 1080 Ti
+hande@hande-2463287:~$ cd ~/private/LinguPingu-Final-Project
+hande@hande-2463287:~/private/LinguPingu-Final-Project$ source .venv/bin/activate
+(.venv) hande@hande-2463287:~/private/LinguPingu-Final-Project$ export USE_TF=0
+(.venv) hande@hande-2463287:~/private/LinguPingu-Final-Project$ export LINGUPINGU_DTYPE=float32
+(.venv) hande@hande-2463287:~/private/LinguPingu-Final-Project$ set -o pipefail
+(.venv) hande@hande-2463287:~/private/LinguPingu-Final-Project$ python -u scripts/06_check_scorers.py 2>&1 | tee logs/06_check_scorers.log
+/opt/conda/lib/python3.11/site-packages/transformers/tokenization_utils_base.py:1601: FutureWarning: `clean_up_tokenization_spaces` was not set. It will be set to `True` by default. This behavior will be depracted in transformers v4.45, and will be then set to `False` by default. For more details check this issue: https://github.com/huggingface/transformers/issues/31884
+  warnings.warn(
+/opt/conda/lib/python3.11/site-packages/transformers/tokenization_utils_base.py:1601: FutureWarning: `clean_up_tokenization_spaces` was not set. It will be set to `True` by default. This behavior will be depracted in transformers v4.45, and will be then set to `False` by default. For more details check this issue: https://github.com/huggingface/transformers/issues/31884
+  warnings.warn(
+scorer         recall@gold  gold in top5    AUPRC
+random               0.069         0.083    0.065
+tfidf                0.478         0.250    0.390
+oracle               1.000         1.000    1.000
+sup/seed0            0.354         0.083    0.294
+loo/seed0            0.454         0.250    0.233
+GATE: ['sup/seed0', 'loo/seed0'] do not beat both random and TF-IDF on recall@gold (0.478).
+(.venv) hande@hande-2463287:~/private/LinguPingu-Final-Project$ python -u scripts/07_main_sweep.py --n-test 12 --max-new 32 2>&1 | tee logs/07_main_sweep.log
+/opt/conda/lib/python3.11/site-packages/transformers/tokenization_utils_base.py:1601: FutureWarning: `clean_up_tokenization_spaces` was not set. It will be set to `True` by default. This behavior will be depracted in transformers v4.45, and will be then set to `False` by default. For more details check this issue: https://github.com/huggingface/transformers/issues/31884
+  warnings.warn(
+methods: ['full', 'none', 'random', 'oracle', 'tfidf', 'snapkv', 'h2o', 'sup', 'loo']
+Traceback (most recent call last):
+  File "/home/hande/private/LinguPingu-Final-Project/scripts/07_main_sweep.py", line 89, in <module>
+    out = prefill(model, ids, attentions=need_attn)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/torch/utils/_contextlib.py", line 115, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hande/private/LinguPingu-Final-Project/scripts/common.py", line 189, in prefill
+    return model(input_ids=ids, use_cache=True, num_logits_to_keep=1, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1511, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1520, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: Qwen2ForCausalLM.forward() got an unexpected keyword argument 'num_logits_to_keep'
+(.venv) hande@hande-2463287:~/private/LinguPingu-Final-Project$ python - <<'PY'
+from pathlib import Path
+
+# 1. Version-proof prefill() in scripts/common.py
+p = Path("scripts/common.py")
+text = p.read_text()
+old = '''def prefill(model, ids, attentions=False):
+    kw = {"output_attentions": True} if attentions else {}
+    return model(input_ids=ids, use_cache=True, num_logits_to_keep=1, **kw)'''
+new = '''def prefill(model, ids, attentions=False):
+    kw = {"output_attentions": True} if attentions else {}
+    params = inspect.signature(model.forward).parameters
+    if "logits_to_keep" in params:
+        kw["logits_to_keep"] = 1
+    elif "num_logits_to_keep" in params:
+        kw["num_logits_to_keep"] = 1
+    return model(input_ids=ids, use_cache=True, **kw)'''
+assert old in text, "prefill() not matched"
+updated = text.replace(old, new, 1)
+compile(updated, str(p), "exec")
+p.write_text(updated)
+print("Patched scripts/common.py")
+
+# 2. Version-proof answer_nll() in scripts/03_loo_labels.py (for future runs)
+p3 = Path("scripts/03_loo_labels.py")
+t3 = p3.read_text()
+old3 = '''        logits = model(input_ids=ids.to(device), attention_mask=mask.to(device), position_ids=pos.to(device),
+                       num_logits_to_keep=A + 1).logits[:, :A].float()'''
+new3 = '''        import inspect
+        params = inspect.signature(model.forward).parameters
+        lkw = {"logits_to_keep": A + 1} if "logits_to_keep" in params else ({"num_logits_to_keep": A + 1} if "num_logits_to_keep" in params else {})
+        logits = model(input_ids=ids.to(device), attention_mask=mask.to(device), position_ids=pos.to(device),
+                       **lkw).logits[:, -(A + 1):-1].float()'''
+if old3 in t3:
+    u3 = t3.replace(old3, new3, 1)
+    compile(u3, str(p3), "exec")
+    p3.write_text(u3)
+    print("Patched scripts/03_loo_labels.py")
+python -u scripts/09_analyze.py 2>&1 | tee logs/09_analyze.logw 32 2>&1 | tee logs/08_profile_cost.log
+Patched scripts/common.py
+Patched scripts/03_loo_labels.py
+/opt/conda/lib/python3.11/site-packages/transformers/tokenization_utils_base.py:1601: FutureWarning: `clean_up_tokenization_spaces` was not set. It will be set to `True` by default. This behavior will be depracted in transformers v4.45, and will be then set to `False` by default. For more details check this issue: https://github.com/huggingface/transformers/issues/31884
+  warnings.warn(
+methods: ['full', 'none', 'random', 'oracle', 'tfidf', 'snapkv', 'h2o', 'sup', 'loo']
+We detected that you are passing `past_key_values` as a tuple and this is deprecated and will be removed in v4.43. Please use an appropriate `Cache` class (https://huggingface.co/docs/transformers/v4.41.3/en/internal/generation_utils#transformers.Cache)
+Traceback (most recent call last):
+  File "/home/hande/private/LinguPingu-Final-Project/scripts/07_main_sweep.py", line 103, in <module>
+    pred, kv, t_evict, t_decode = answer_from_cache(out, keep, T)
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hande/private/LinguPingu-Final-Project/scripts/07_main_sweep.py", line 76, in answer_from_cache
+    toks = decode(model, eos, out.logits[0, -1], cache, T, args.max_new, device)   # original positions
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/torch/utils/_contextlib.py", line 115, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hande/private/LinguPingu-Final-Project/scripts/common.py", line 235, in decode
+    out = model(input_ids=torch.tensor([[t]], device=device),
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1511, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1520, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/transformers/models/qwen2/modeling_qwen2.py", line 1104, in forward
+    outputs = self.model(
+              ^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1511, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1520, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/transformers/models/qwen2/modeling_qwen2.py", line 915, in forward
+    layer_outputs = decoder_layer(
+                    ^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1511, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1520, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/transformers/models/qwen2/modeling_qwen2.py", line 669, in forward
+    hidden_states = self.mlp(hidden_states)
+                    ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1511, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1520, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/transformers/models/qwen2/modeling_qwen2.py", line 223, in forward
+    return self.down_proj(self.act_fn(self.gate_proj(hidden_state)) * self.up_proj(hidden_state))
+                                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1511, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1520, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/torch/nn/modules/linear.py", line 116, in forward
+    return F.linear(input, self.weight, self.bias)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: CUDA error: CUBLAS_STATUS_EXECUTION_FAILED when calling `cublasSgemm( handle, opa, opb, m, n, k, &alpha, a, lda, b, ldb, &beta, c, ldc)`
+../aten/src/ATen/native/cuda/IndexKernel.cu:92: operator(): block: [0,0,0], thread: [32,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+../aten/src/ATen/native/cuda/IndexKernel.cu:92: operator(): block: [0,0,0], thread: [33,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+../aten/src/ATen/native/cuda/IndexKernel.cu:92: operator(): block: [0,0,0], thread: [34,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+../aten/src/ATen/native/cuda/IndexKernel.cu:92: operator(): block: [0,0,0], thread: [35,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+../aten/src/ATen/native/cuda/IndexKernel.cu:92: operator(): block: [0,0,0], thread: [36,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+../aten/src/ATen/native/cuda/IndexKernel.cu:92: operator(): block: [0,0,0], thread: [37,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+../aten/src/ATen/native/cuda/IndexKernel.cu:92: operator(): block: [0,0,0], thread: [38,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+../aten/src/ATen/native/cuda/IndexKernel.cu:92: operator(): block: [0,0,0], thread: [39,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+../aten/src/ATen/native/cuda/IndexKernel.cu:92: operator(): block: [0,0,0], thread: [40,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+../aten/src/ATen/native/cuda/IndexKernel.cu:92: operator(): block: [0,0,0], thread: [41,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+../aten/src/ATen/native/cuda/IndexKernel.cu:92: operator(): block: [0,0,0], thread: [42,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+../aten/src/ATen/native/cuda/IndexKernel.cu:92: operator(): block: [0,0,0], thread: [43,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+../aten/src/ATen/native/cuda/IndexKernel.cu:92: operator(): block: [0,0,0], thread: [44,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+../aten/src/ATen/native/cuda/IndexKernel.cu:92: operator(): block: [0,0,0], thread: [45,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+../aten/src/ATen/native/cuda/IndexKernel.cu:92: operator(): block: [0,0,0], thread: [46,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+../aten/src/ATen/native/cuda/IndexKernel.cu:92: operator(): block: [0,0,0], thread: [47,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+../aten/src/ATen/native/cuda/IndexKernel.cu:92: operator(): block: [0,0,0], thread: [48,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+../aten/src/ATen/native/cuda/IndexKernel.cu:92: operator(): block: [0,0,0], thread: [49,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+../aten/src/ATen/native/cuda/IndexKernel.cu:92: operator(): block: [0,0,0], thread: [50,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+../aten/src/ATen/native/cuda/IndexKernel.cu:92: operator(): block: [0,0,0], thread: [51,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+../aten/src/ATen/native/cuda/IndexKernel.cu:92: operator(): block: [0,0,0], thread: [52,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+../aten/src/ATen/native/cuda/IndexKernel.cu:92: operator(): block: [0,0,0], thread: [53,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+../aten/src/ATen/native/cuda/IndexKernel.cu:92: operator(): block: [0,0,0], thread: [54,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+../aten/src/ATen/native/cuda/IndexKernel.cu:92: operator(): block: [0,0,0], thread: [55,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+../aten/src/ATen/native/cuda/IndexKernel.cu:92: operator(): block: [0,0,0], thread: [56,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+../aten/src/ATen/native/cuda/IndexKernel.cu:92: operator(): block: [0,0,0], thread: [57,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+../aten/src/ATen/native/cuda/IndexKernel.cu:92: operator(): block: [0,0,0], thread: [58,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+../aten/src/ATen/native/cuda/IndexKernel.cu:92: operator(): block: [0,0,0], thread: [59,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+../aten/src/ATen/native/cuda/IndexKernel.cu:92: operator(): block: [0,0,0], thread: [60,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+../aten/src/ATen/native/cuda/IndexKernel.cu:92: operator(): block: [0,0,0], thread: [61,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+../aten/src/ATen/native/cuda/IndexKernel.cu:92: operator(): block: [0,0,0], thread: [62,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+../aten/src/ATen/native/cuda/IndexKernel.cu:92: operator(): block: [0,0,0], thread: [63,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+../aten/src/ATen/native/cuda/IndexKernel.cu:92: operator(): block: [0,0,0], thread: [0,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+../aten/src/ATen/native/cuda/IndexKernel.cu:92: operator(): block: [0,0,0], thread: [1,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+../aten/src/ATen/native/cuda/IndexKernel.cu:92: operator(): block: [0,0,0], thread: [2,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+../aten/src/ATen/native/cuda/IndexKernel.cu:92: operator(): block: [0,0,0], thread: [3,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+../aten/src/ATen/native/cuda/IndexKernel.cu:92: operator(): block: [0,0,0], thread: [4,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+../aten/src/ATen/native/cuda/IndexKernel.cu:92: operator(): block: [0,0,0], thread: [5,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+../aten/src/ATen/native/cuda/IndexKernel.cu:92: operator(): block: [0,0,0], thread: [6,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+../aten/src/ATen/native/cuda/IndexKernel.cu:92: operator(): block: [0,0,0], thread: [7,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+../aten/src/ATen/native/cuda/IndexKernel.cu:92: operator(): block: [0,0,0], thread: [8,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+../aten/src/ATen/native/cuda/IndexKernel.cu:92: operator(): block: [0,0,0], thread: [9,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+../aten/src/ATen/native/cuda/IndexKernel.cu:92: operator(): block: [0,0,0], thread: [10,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+../aten/src/ATen/native/cuda/IndexKernel.cu:92: operator(): block: [0,0,0], thread: [11,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+../aten/src/ATen/native/cuda/IndexKernel.cu:92: operator(): block: [0,0,0], thread: [12,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+../aten/src/ATen/native/cuda/IndexKernel.cu:92: operator(): block: [0,0,0], thread: [13,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+../aten/src/ATen/native/cuda/IndexKernel.cu:92: operator(): block: [0,0,0], thread: [14,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+../aten/src/ATen/native/cuda/IndexKernel.cu:92: operator(): block: [0,0,0], thread: [15,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+../aten/src/ATen/native/cuda/IndexKernel.cu:92: operator(): block: [0,0,0], thread: [16,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+../aten/src/ATen/native/cuda/IndexKernel.cu:92: operator(): block: [0,0,0], thread: [17,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+../aten/src/ATen/native/cuda/IndexKernel.cu:92: operator(): block: [0,0,0], thread: [18,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+../aten/src/ATen/native/cuda/IndexKernel.cu:92: operator(): block: [0,0,0], thread: [19,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+../aten/src/ATen/native/cuda/IndexKernel.cu:92: operator(): block: [0,0,0], thread: [20,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+../aten/src/ATen/native/cuda/IndexKernel.cu:92: operator(): block: [0,0,0], thread: [21,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+../aten/src/ATen/native/cuda/IndexKernel.cu:92: operator(): block: [0,0,0], thread: [22,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+../aten/src/ATen/native/cuda/IndexKernel.cu:92: operator(): block: [0,0,0], thread: [23,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+../aten/src/ATen/native/cuda/IndexKernel.cu:92: operator(): block: [0,0,0], thread: [24,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+../aten/src/ATen/native/cuda/IndexKernel.cu:92: operator(): block: [0,0,0], thread: [25,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+../aten/src/ATen/native/cuda/IndexKernel.cu:92: operator(): block: [0,0,0], thread: [26,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+../aten/src/ATen/native/cuda/IndexKernel.cu:92: operator(): block: [0,0,0], thread: [27,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+../aten/src/ATen/native/cuda/IndexKernel.cu:92: operator(): block: [0,0,0], thread: [28,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+../aten/src/ATen/native/cuda/IndexKernel.cu:92: operator(): block: [0,0,0], thread: [29,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+../aten/src/ATen/native/cuda/IndexKernel.cu:92: operator(): block: [0,0,0], thread: [30,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+../aten/src/ATen/native/cuda/IndexKernel.cu:92: operator(): block: [0,0,0], thread: [31,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/opt/conda/lib/python3.11/site-packages/transformers/tokenization_utils_base.py:1601: FutureWarning: `clean_up_tokenization_spaces` was not set. It will be set to `True` by default. This behavior will be depracted in transformers v4.45, and will be then set to `False` by default. For more details check this issue: https://github.com/huggingface/transformers/issues/31884
+  warnings.warn(
+We detected that you are passing `past_key_values` as a tuple and this is deprecated and will be removed in v4.43. Please use an appropriate `Cache` class (https://huggingface.co/docs/transformers/v4.41.3/en/internal/generation_utils#transformers.Cache)
+../aten/src/ATen/native/cuda/IndexKernel.cu:92: operator(): block: [0,0,0], thread: [0,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+../aten/src/ATen/native/cuda/IndexKernel.cu:92: operator(): block: [0,0,0], thread: [1,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+../aten/src/ATen/native/cuda/IndexKernel.cu:92: operator(): block: [0,0,0], thread: [2,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+../aten/src/ATen/native/cuda/IndexKernel.cu:92: operator(): block: [0,0,0], thread: [3,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+../aten/src/ATen/native/cuda/IndexKernel.cu:92: operator(): block: [0,0,0], thread: [4,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+../aten/src/ATen/native/cuda/IndexKernel.cu:92: operator(): block: [0,0,0], thread: [5,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+../aten/src/ATen/native/cuda/IndexKernel.cu:92: operator(): block: [0,0,0], thread: [6,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+../aten/src/ATen/native/cuda/IndexKernel.cu:92: operator(): block: [0,0,0], thread: [7,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+../aten/src/ATen/native/cuda/IndexKernel.cu:92: operator(): block: [0,0,0], thread: [8,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+../aten/src/ATen/native/cuda/IndexKernel.cu:92: operator(): block: [0,0,0], thread: [9,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+../aten/src/ATen/native/cuda/IndexKernel.cu:92: operator(): block: [0,0,0], thread: [10,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+../aten/src/ATen/native/cuda/IndexKernel.cu:92: operator(): block: [0,0,0], thread: [11,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+../aten/src/ATen/native/cuda/IndexKernel.cu:92: operator(): block: [0,0,0], thread: [12,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+../aten/src/ATen/native/cuda/IndexKernel.cu:92: operator(): block: [0,0,0], thread: [13,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+../aten/src/ATen/native/cuda/IndexKernel.cu:92: operator(): block: [0,0,0], thread: [14,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+../aten/src/ATen/native/cuda/IndexKernel.cu:92: operator(): block: [0,0,0], thread: [15,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+../aten/src/ATen/native/cuda/IndexKernel.cu:92: operator(): block: [0,0,0], thread: [16,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+../aten/src/ATen/native/cuda/IndexKernel.cu:92: operator(): block: [0,0,0], thread: [17,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+../aten/src/ATen/native/cuda/IndexKernel.cu:92: operator(): block: [0,0,0], thread: [18,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+../aten/src/ATen/native/cuda/IndexKernel.cu:92: operator(): block: [0,0,0], thread: [19,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+../aten/src/ATen/native/cuda/IndexKernel.cu:92: operator(): block: [0,0,0], thread: [20,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+../aten/src/ATen/native/cuda/IndexKernel.cu:92: operator(): block: [0,0,0], thread: [21,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+../aten/src/ATen/native/cuda/IndexKernel.cu:92: operator(): block: [0,0,0], thread: [22,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+../aten/src/ATen/native/cuda/IndexKernel.cu:92: operator(): block: [0,0,0], thread: [23,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+../aten/src/ATen/native/cuda/IndexKernel.cu:92: operator(): block: [0,0,0], thread: [24,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+../aten/src/ATen/native/cuda/IndexKernel.cu:92: operator(): block: [0,0,0], thread: [25,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+../aten/src/ATen/native/cuda/IndexKernel.cu:92: operator(): block: [0,0,0], thread: [26,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+../aten/src/ATen/native/cuda/IndexKernel.cu:92: operator(): block: [0,0,0], thread: [27,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+../aten/src/ATen/native/cuda/IndexKernel.cu:92: operator(): block: [0,0,0], thread: [28,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+../aten/src/ATen/native/cuda/IndexKernel.cu:92: operator(): block: [0,0,0], thread: [29,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+../aten/src/ATen/native/cuda/IndexKernel.cu:92: operator(): block: [0,0,0], thread: [30,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+../aten/src/ATen/native/cuda/IndexKernel.cu:92: operator(): block: [0,0,0], thread: [31,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+../aten/src/ATen/native/cuda/IndexKernel.cu:92: operator(): block: [0,0,0], thread: [32,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+../aten/src/ATen/native/cuda/IndexKernel.cu:92: operator(): block: [0,0,0], thread: [33,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+../aten/src/ATen/native/cuda/IndexKernel.cu:92: operator(): block: [0,0,0], thread: [34,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+../aten/src/ATen/native/cuda/IndexKernel.cu:92: operator(): block: [0,0,0], thread: [35,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+../aten/src/ATen/native/cuda/IndexKernel.cu:92: operator(): block: [0,0,0], thread: [36,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+../aten/src/ATen/native/cuda/IndexKernel.cu:92: operator(): block: [0,0,0], thread: [37,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+../aten/src/ATen/native/cuda/IndexKernel.cu:92: operator(): block: [0,0,0], thread: [38,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+../aten/src/ATen/native/cuda/IndexKernel.cu:92: operator(): block: [0,0,0], thread: [39,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+../aten/src/ATen/native/cuda/IndexKernel.cu:92: operator(): block: [0,0,0], thread: [40,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+../aten/src/ATen/native/cuda/IndexKernel.cu:92: operator(): block: [0,0,0], thread: [41,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+../aten/src/ATen/native/cuda/IndexKernel.cu:92: operator(): block: [0,0,0], thread: [42,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+../aten/src/ATen/native/cuda/IndexKernel.cu:92: operator(): block: [0,0,0], thread: [43,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+../aten/src/ATen/native/cuda/IndexKernel.cu:92: operator(): block: [0,0,0], thread: [44,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+../aten/src/ATen/native/cuda/IndexKernel.cu:92: operator(): block: [0,0,0], thread: [45,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+../aten/src/ATen/native/cuda/IndexKernel.cu:92: operator(): block: [0,0,0], thread: [46,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+../aten/src/ATen/native/cuda/IndexKernel.cu:92: operator(): block: [0,0,0], thread: [47,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+../aten/src/ATen/native/cuda/IndexKernel.cu:92: operator(): block: [0,0,0], thread: [48,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+../aten/src/ATen/native/cuda/IndexKernel.cu:92: operator(): block: [0,0,0], thread: [49,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+../aten/src/ATen/native/cuda/IndexKernel.cu:92: operator(): block: [0,0,0], thread: [50,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+../aten/src/ATen/native/cuda/IndexKernel.cu:92: operator(): block: [0,0,0], thread: [51,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+../aten/src/ATen/native/cuda/IndexKernel.cu:92: operator(): block: [0,0,0], thread: [52,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+../aten/src/ATen/native/cuda/IndexKernel.cu:92: operator(): block: [0,0,0], thread: [53,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+../aten/src/ATen/native/cuda/IndexKernel.cu:92: operator(): block: [0,0,0], thread: [54,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+../aten/src/ATen/native/cuda/IndexKernel.cu:92: operator(): block: [0,0,0], thread: [55,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+../aten/src/ATen/native/cuda/IndexKernel.cu:92: operator(): block: [0,0,0], thread: [56,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+../aten/src/ATen/native/cuda/IndexKernel.cu:92: operator(): block: [0,0,0], thread: [57,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+../aten/src/ATen/native/cuda/IndexKernel.cu:92: operator(): block: [0,0,0], thread: [58,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+../aten/src/ATen/native/cuda/IndexKernel.cu:92: operator(): block: [0,0,0], thread: [59,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+../aten/src/ATen/native/cuda/IndexKernel.cu:92: operator(): block: [0,0,0], thread: [60,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+../aten/src/ATen/native/cuda/IndexKernel.cu:92: operator(): block: [0,0,0], thread: [61,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+../aten/src/ATen/native/cuda/IndexKernel.cu:92: operator(): block: [0,0,0], thread: [62,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+../aten/src/ATen/native/cuda/IndexKernel.cu:92: operator(): block: [0,0,0], thread: [63,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+Traceback (most recent call last):
+  File "/home/hande/private/LinguPingu-Final-Project/scripts/08_profile_cost.py", line 62, in <module>
+    _, t_decode = timed(lambda: decode(model, eos, out.logits[0, -1], cache, T, args.max_new, device))
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hande/private/LinguPingu-Final-Project/scripts/08_profile_cost.py", line 40, in timed
+    r = fn()
+        ^^^^
+  File "/home/hande/private/LinguPingu-Final-Project/scripts/08_profile_cost.py", line 62, in <lambda>
+    _, t_decode = timed(lambda: decode(model, eos, out.logits[0, -1], cache, T, args.max_new, device))
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/torch/utils/_contextlib.py", line 115, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hande/private/LinguPingu-Final-Project/scripts/common.py", line 235, in decode
+    out = model(input_ids=torch.tensor([[t]], device=device),
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1511, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1520, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/transformers/models/qwen2/modeling_qwen2.py", line 1104, in forward
+    outputs = self.model(
+              ^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1511, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1520, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/transformers/models/qwen2/modeling_qwen2.py", line 915, in forward
+    layer_outputs = decoder_layer(
+                    ^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1511, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1520, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/transformers/models/qwen2/modeling_qwen2.py", line 652, in forward
+    hidden_states = self.input_layernorm(hidden_states)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1511, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1520, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/transformers/models/qwen2/modeling_qwen2.py", line 129, in forward
+    variance = hidden_states.pow(2).mean(-1, keepdim=True)
+               ^^^^^^^^^^^^^^^^^^^^
+RuntimeError: CUDA error: device-side assert triggered
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1.
+Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+
+Traceback (most recent call last):
+  File "/home/hande/private/LinguPingu-Final-Project/scripts/09_analyze.py", line 25, in <module>
+    assert rows, "no sweep rows: run 07_main_sweep.py first"
+           ^^^^
+AssertionError: no sweep rows: run 07_main_sweep.py first
+(.venv) hande@hande-2463287:~/private/LinguPingu-Final-Project$
+exit
+command terminated with exit code 1
+^F^H^Hpod "hande-2463287" deleted from hande namespace
+^H^H^H^H^C
+hande@dsmlp-login:~$
+logout
+Connection to dsmlp-login.ucsd.edu closed.
+PS C:\Users\hemen> ^C
+PS C:\Users\hemen> ^C
+PS C:\Users\hemen> ssh hande@dsmlp-login.ucsd.edu
+Duo is required to log into this system, please check for a Duo push after authentication. You are required to use Duo once every 8 hours.
+hande@dsmlp-login.ucsd.edu's password:
+Linux dsmlp-login 6.1.0-54-amd64 #1 SMP PREEMPT_DYNAMIC Debian 6.1.190-1 (2026-10-16) x86_64
+
+Notice on User Information Visibility
+
+The DSMLP platform operates on a multi-user Linux environment, where standard
+system tools, such as the who command, may allow limited visibility into active user
+sessions, including usernames and login sources. This functionality has been part of
+Unix-based systems since their inception and is commonly used for resource coordination.
+UC San Diego takes user privacy seriously and is actively evaluating options to
+mitigate concerns while maintaining system integrity. If you have any questions, please
+contact ITS Security at security@ucsd.edu.
+
+
+The programs included with the Debian GNU/Linux system are free software;
+the exact distribution terms for each program are described in the
+individual files in /usr/share/doc/*/copyright.
+
+Debian GNU/Linux comes with ABSOLUTELY NO WARRANTY, to the extent
+permitted by applicable law.
+Last login: Wed Dec  9 10:39:16 2026 from 128.54.152.252
+Hello hande, you are currently logged into dsmlp-login
+
+You are using 0% CPU on this system
+
+
+
+
+
+
+
+hande@dsmlp-login:~$ REQUESTS_CA_BUNDLE=/etc/ssl/certs/ca-certificates.crt launch-sp26-cu128.sh -W LIGN167_FA26_001 -c 4 -m 16 -g 1 -l gpu-class=small -s
+-bash: launch-sp26-cu128.sh: command not found
+hande@dsmlp-login:~$ REQUESTS_CA_BUNDLE=/etc/ssl/certs/ca-certificates.crt launch-sp26-cu128.sh -W LIGN167_FA26_001 -c 4 -m 16 -g 1 -l gpu-class=small -s
+-bash: launch-sp26-cu128.sh: command not found
+hande@dsmlp-login:~$ ^C
+hande@dsmlp-login:~$ ls "$(dirname "$(which launch-scipy-ml.sh)")"/launch*
+/opt/launch-sh/bin/launch-142.sh                /opt/launch-sh/bin/launch-dsc102.sh
+/opt/launch-sh/bin/launch-148-gpu.sh            /opt/launch-sh/bin/launch-group.sh
+/opt/launch-sh/bin/launch-148.sh                /opt/launch-sh/bin/launch-postgres.sh
+/opt/launch-sh/bin/launch-180.sh                /opt/launch-sh/bin/launch-rsm-msba.sh
+/opt/launch-sh/bin/launch-codeserver            /opt/launch-sh/bin/launch-scipy-ml.sh
+/opt/launch-sh/bin/launch-cse160-cuda-ssh.sh    /opt/launch-sh/bin/launch.sh
+/opt/launch-sh/bin/launch-cse160-opencl-ssh.sh  /opt/launch-sh/bin/launch-sp26-cuda128.sh
+/opt/launch-sh/bin/launch-cse234.sh             /opt/launch-sh/bin/launch-spark.sh
+/opt/launch-sh/bin/launch-datascience.sh
+hande@dsmlp-login:~$ REQUESTS_CA_BUNDLE=/etc/ssl/certs/ca-certificates.crt launch-sp26-cuda128.sh -W LIGN167_FA26_001 -c 4 -m 16 -g 1 -l gpu-class=small -s
+Wed Dec 9 12:29:35 PM PST 2026 Submitting job hande-2470246
+Warning: spec.containers[0].env[12]: hides previous definition of "HOME", which may be dropped when using apply
+Warning: spec.containers[0].env[15]: hides previous definition of "LOGNAME", which may be dropped when using apply
+pod/hande-2470246 created
+Wed Dec  9 12:29:39 PM PST 2026 INFO starting up - pod status: Pending ; Container image "ghcr.io/ucsd-ets/sp26-cuda128:main" already present on machine
+Wed Dec  9 12:29:44 PM PST 2026 INFO pod assigned to node: its-dsmlp-n06.ucsd.edu
+Wed Dec  9 12:29:44 PM PST 2026 INFO ghcr.io/ucsd-ets/sp26-cuda128:main is now active.
+hande@hande-2470246:~$ REQUESTS_CA_BUNDLE=/etc/ssl/certs/ca-certificates.crt launch-sp26-cuda128.sh -W LIGN167_FA26_001 -c 4 -m 16 -g 1 -l gpu-class=small -s
+bash: launch-sp26-cuda128.sh: command not found
+hande@hande-2470246:~$ REQUESTS_CA_BUNDLE=/etc/ssl/certs/ca-certificates.crt launch-scipy-ml.sh -W LIGN167_FA26_001 -c 4 -m 16 -g 1 -l gpu-class=medium -s
+bash: launch-scipy-ml.sh: command not found
+hande@hande-2470246:~$
+hande@hande-2470246:~$ cd ~/private/LinguPingu-Final-Project
+python -c "import torch, transformers, datasets, sklearn, scipy, matplotlib; print('PyTorch:', torch.__version__, '| Transformers:', transformers.__version__, '| CUDA:', torch.cuda.is_available())"
+export USE_TF=0
+export LINGUPINGU_DTYPE=float32
+set -o pipefail
+
+python -u scripts/07_main_sweep.py --n-test 12 --max-new 32 2>&1 | tee logs/07_main_sweep.log
+python -u scripts/08_profile_cost.py --n 8 --warmup 2 --max-new 32 2>&1 | tee logs/08_profile_cost.log
+python -u scripts/09_analyze.py 2>&1 | tee logs/09_analyze.log
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import torch, transformers, datasets, sklearn, scipy, matplotlib; print('PyTorch:', torch.__version__, '| Transformers:', transformers.__version__, '| CUDA:', torch.cuda.is_available())
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'sklearn'
+Traceback (most recent call last):
+  File "/home/hande/private/LinguPingu-Final-Project/scripts/07_main_sweep.py", line 21, in <module>
+    from common import (GENERATOR, ROOT, append_jsonl, build_prompt, cache_bytes, clean_answer, decode, exact_match,
+    ...<2 lines>...
+                        sync, tfidf_scores)
+  File "/home/hande/private/LinguPingu-Final-Project/scripts/common.py", line 21, in <module>
+    from scipy.stats import spearmanr
+ModuleNotFoundError: No module named 'scipy'
+Traceback (most recent call last):
+  File "/home/hande/private/LinguPingu-Final-Project/scripts/08_profile_cost.py", line 18, in <module>
+    from common import (GENERATOR, ROOT, build_prompt, cache_bytes, decode, load_generator, load_scorer, prefill,
+                        prune_cache, read_jsonl, score_example, select_sentences, snapkv_keep, sync, tfidf_scores)
+  File "/home/hande/private/LinguPingu-Final-Project/scripts/common.py", line 21, in <module>
+    from scipy.stats import spearmanr
+ModuleNotFoundError: No module named 'scipy'
+Traceback (most recent call last):
+  File "/home/hande/private/LinguPingu-Final-Project/scripts/09_analyze.py", line 12, in <module>
+    import matplotlib
+ModuleNotFoundError: No module named 'matplotlib'
+hande@hande-2470246:~/private/LinguPingu-Final-Project$ python -m venv --system-site-packages .venv-cu128
+source .venv-cu128/bin/activate
+pip install --quiet scikit-learn scipy matplotlib
+
+python -c "import torch, transformers, datasets, sklearn, scipy, matplotlib; print('PyTorch:', torch.__version__, '| Transformers:', transformers.__version__, '| CUDA:', torch.cuda.is_available())"
+
+python -u scripts/07_main_sweep.py --n-test 12 --max-new 32 2>&1 | tee logs/07_main_sweep.log
+python -u scripts/08_profile_cost.py --n 8 --warmup 2 --max-new 32 2>&1 | tee logs/08_profile_cost.log
+python -u scripts/09_analyze.py 2>&1 | tee logs/09_analyze.log
+
+[notice] A new release of pip is available: 26.0.1 -> 26.3
+[notice] To update, run: pip install --upgrade pip
+PyTorch: 2.11.0+cu128 | Transformers: 5.8.1 | CUDA: True
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights: 100%|██████████| 290/290 [00:00<00:00, 381.70it/s]
+/opt/conda/lib/python3.13/site-packages/torch/cuda/__init__.py:371: UserWarning: Found GPU0 NVIDIA GeForce GTX 1080 Ti which is of compute capability (CC) 6.1.
+The following list shows the CCs this version of PyTorch was built for and the hardware CCs it supports:
+- 7.5 which supports hardware CC >=7.5,<8.0
+- 8.0 which supports hardware CC >=8.0,<9.0 except {8.7}
+- 8.6 which supports hardware CC >=8.6,<9.0 except {8.7}
+- 9.0 which supports hardware CC >=9.0,<10.0
+- 10.0 which supports hardware CC >=10.0,<11.0 except {10.1}
+- 12.0 which supports hardware CC >=12.0,<13.0
+Please follow the instructions at https://pytorch.org/get-started/locally/ to install a PyTorch release that supports one of these CUDA versions: 12.6
+  _warn_unsupported_code(d, device_cc, code_ccs)
+/opt/conda/lib/python3.13/site-packages/torch/cuda/__init__.py:489: UserWarning:
+NVIDIA GeForce GTX 1080 Ti with CUDA capability sm_61 is not compatible with the current PyTorch installation.
+The current PyTorch install supports CUDA capabilities sm_75 sm_80 sm_86 sm_90 sm_100 sm_120.
+If you want to use the NVIDIA GeForce GTX 1080 Ti GPU with PyTorch, please check the instructions at https://pytorch.org/get-started/locally/
+
+  queued_call()
+Loading weights: 100%|██████████| 71/71 [00:00<00:00, 23407.92it/s]
+[transformers] BertModel LOAD REPORT from: google/bert_uncased_L-4_H-256_A-4
+Key                                        | Status     |  |
+-------------------------------------------+------------+--+-
+cls.predictions.decoder.bias               | UNEXPECTED |  |
+cls.predictions.transform.dense.weight     | UNEXPECTED |  |
+cls.predictions.bias                       | UNEXPECTED |  |
+cls.predictions.decoder.weight             | UNEXPECTED |  |
+cls.predictions.transform.dense.bias       | UNEXPECTED |  |
+cls.seq_relationship.weight                | UNEXPECTED |  |
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  |
+cls.seq_relationship.bias                  | UNEXPECTED |  |
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  |
+
+Notes:
+- UNEXPECTED:   can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+Loading weights: 100%|██████████| 71/71 [00:00<00:00, 19069.90it/s]
+[transformers] BertModel LOAD REPORT from: google/bert_uncased_L-4_H-256_A-4
+Key                                        | Status     |  |
+-------------------------------------------+------------+--+-
+cls.predictions.decoder.bias               | UNEXPECTED |  |
+cls.predictions.transform.dense.weight     | UNEXPECTED |  |
+cls.predictions.bias                       | UNEXPECTED |  |
+cls.predictions.decoder.weight             | UNEXPECTED |  |
+cls.predictions.transform.dense.bias       | UNEXPECTED |  |
+cls.seq_relationship.weight                | UNEXPECTED |  |
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  |
+cls.seq_relationship.bias                  | UNEXPECTED |  |
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  |
+
+Notes:
+- UNEXPECTED:   can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+methods: ['full', 'none', 'random', 'oracle', 'tfidf', 'snapkv', 'h2o', 'sup', 'loo']
+Traceback (most recent call last):
+  File "/home/hande/private/LinguPingu-Final-Project/scripts/07_main_sweep.py", line 89, in <module>
+    out = prefill(model, ids, attentions=need_attn)
+  File "/opt/conda/lib/python3.13/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+  File "/home/hande/private/LinguPingu-Final-Project/scripts/common.py", line 194, in prefill
+    return model(input_ids=ids, use_cache=True, **kw)
+  File "/opt/conda/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/opt/conda/lib/python3.13/site-packages/transformers/utils/generic.py", line 900, in wrapper
+    output = func(self, *args, **kwargs)
+  File "/opt/conda/lib/python3.13/site-packages/transformers/models/qwen2/modeling_qwen2.py", line 462, in forward
+    outputs: BaseModelOutputWithPast = self.model(
+                                       ~~~~~~~~~~^
+        input_ids=input_ids,
+        ^^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+        **kwargs,
+        ^^^^^^^^^
+    )
+    ^
+  File "/opt/conda/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/opt/conda/lib/python3.13/site-packages/transformers/utils/generic.py", line 976, in wrapper
+    output = func(self, *args, **kwargs)
+  File "/opt/conda/lib/python3.13/site-packages/transformers/utils/output_capturing.py", line 248, in wrapper
+    outputs = func(self, *args, **kwargs)
+  File "/opt/conda/lib/python3.13/site-packages/transformers/models/qwen2/modeling_qwen2.py", line 367, in forward
+    inputs_embeds = self.embed_tokens(input_ids)
+  File "/opt/conda/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/opt/conda/lib/python3.13/site-packages/torch/nn/modules/sparse.py", line 189, in forward
+    return F.embedding(
+           ~~~~~~~~~~~^
+        input,
+        ^^^^^^
+    ...<5 lines>...
+        self.sparse,
+        ^^^^^^^^^^^^
+    )
+    ^
+  File "/opt/conda/lib/python3.13/site-packages/torch/nn/functional.py", line 2567, in embedding
+    return torch.embedding(weight, input, padding_idx, scale_grad_by_freq, sparse)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.AcceleratorError: CUDA error: no kernel image is available for execution on the device
+Search for `cudaErrorNoKernelImageForDevice' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights: 100%|██████████| 290/290 [00:00<00:00, 423.97it/s]
+/opt/conda/lib/python3.13/site-packages/torch/cuda/__init__.py:371: UserWarning: Found GPU0 NVIDIA GeForce GTX 1080 Ti which is of compute capability (CC) 6.1.
+The following list shows the CCs this version of PyTorch was built for and the hardware CCs it supports:
+- 7.5 which supports hardware CC >=7.5,<8.0
+- 8.0 which supports hardware CC >=8.0,<9.0 except {8.7}
+- 8.6 which supports hardware CC >=8.6,<9.0 except {8.7}
+- 9.0 which supports hardware CC >=9.0,<10.0
+- 10.0 which supports hardware CC >=10.0,<11.0 except {10.1}
+- 12.0 which supports hardware CC >=12.0,<13.0
+Please follow the instructions at https://pytorch.org/get-started/locally/ to install a PyTorch release that supports one of these CUDA versions: 12.6
+  _warn_unsupported_code(d, device_cc, code_ccs)
+/opt/conda/lib/python3.13/site-packages/torch/cuda/__init__.py:489: UserWarning:
+NVIDIA GeForce GTX 1080 Ti with CUDA capability sm_61 is not compatible with the current PyTorch installation.
+The current PyTorch install supports CUDA capabilities sm_75 sm_80 sm_86 sm_90 sm_100 sm_120.
+If you want to use the NVIDIA GeForce GTX 1080 Ti GPU with PyTorch, please check the instructions at https://pytorch.org/get-started/locally/
+
+  queued_call()
+Loading weights: 100%|██████████| 71/71 [00:00<00:00, 20843.81it/s]
+[transformers] BertModel LOAD REPORT from: google/bert_uncased_L-4_H-256_A-4
+Key                                        | Status     |  |
+-------------------------------------------+------------+--+-
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  |
+cls.seq_relationship.bias                  | UNEXPECTED |  |
+cls.predictions.bias                       | UNEXPECTED |  |
+cls.predictions.transform.dense.weight     | UNEXPECTED |  |
+cls.predictions.transform.dense.bias       | UNEXPECTED |  |
+cls.predictions.decoder.bias               | UNEXPECTED |  |
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  |
+cls.seq_relationship.weight                | UNEXPECTED |  |
+cls.predictions.decoder.weight             | UNEXPECTED |  |
+
+Notes:
+- UNEXPECTED:   can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+Loading weights: 100%|██████████| 71/71 [00:00<00:00, 15800.69it/s]
+[transformers] BertModel LOAD REPORT from: google/bert_uncased_L-4_H-256_A-4
+Key                                        | Status     |  |
+-------------------------------------------+------------+--+-
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  |
+cls.seq_relationship.bias                  | UNEXPECTED |  |
+cls.predictions.bias                       | UNEXPECTED |  |
+cls.predictions.transform.dense.weight     | UNEXPECTED |  |
+cls.predictions.transform.dense.bias       | UNEXPECTED |  |
+cls.predictions.decoder.bias               | UNEXPECTED |  |
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  |
+cls.seq_relationship.weight                | UNEXPECTED |  |
+cls.predictions.decoder.weight             | UNEXPECTED |  |
+
+Notes:
+- UNEXPECTED:   can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+Traceback (most recent call last):
+  File "/home/hande/private/LinguPingu-Final-Project/scripts/08_profile_cost.py", line 50, in <module>
+    out, t_prefill = timed(lambda: prefill(model, ids, attentions=(m == "snapkv")))
+                     ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hande/private/LinguPingu-Final-Project/scripts/08_profile_cost.py", line 40, in timed
+    r = fn()
+  File "/home/hande/private/LinguPingu-Final-Project/scripts/08_profile_cost.py", line 50, in <lambda>
+    out, t_prefill = timed(lambda: prefill(model, ids, attentions=(m == "snapkv")))
+                                   ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.13/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+  File "/home/hande/private/LinguPingu-Final-Project/scripts/common.py", line 194, in prefill
+    return model(input_ids=ids, use_cache=True, **kw)
+  File "/opt/conda/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/opt/conda/lib/python3.13/site-packages/transformers/utils/generic.py", line 900, in wrapper
+    output = func(self, *args, **kwargs)
+  File "/opt/conda/lib/python3.13/site-packages/transformers/models/qwen2/modeling_qwen2.py", line 462, in forward
+    outputs: BaseModelOutputWithPast = self.model(
+                                       ~~~~~~~~~~^
+        input_ids=input_ids,
+        ^^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+        **kwargs,
+        ^^^^^^^^^
+    )
+    ^
+  File "/opt/conda/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/opt/conda/lib/python3.13/site-packages/transformers/utils/generic.py", line 976, in wrapper
+    output = func(self, *args, **kwargs)
+  File "/opt/conda/lib/python3.13/site-packages/transformers/utils/output_capturing.py", line 248, in wrapper
+    outputs = func(self, *args, **kwargs)
+  File "/opt/conda/lib/python3.13/site-packages/transformers/models/qwen2/modeling_qwen2.py", line 367, in forward
+    inputs_embeds = self.embed_tokens(input_ids)
+  File "/opt/conda/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/opt/conda/lib/python3.13/site-packages/torch/nn/modules/sparse.py", line 189, in forward
+    return F.embedding(
+           ~~~~~~~~~~~^
+        input,
+        ^^^^^^
+    ...<5 lines>...
+        self.sparse,
+        ^^^^^^^^^^^^
+    )
+    ^
+  File "/opt/conda/lib/python3.13/site-packages/torch/nn/functional.py", line 2567, in embedding
+    return torch.embedding(weight, input, padding_idx, scale_grad_by_freq, sparse)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.AcceleratorError: CUDA error: no kernel image is available for execution on the device
+Search for `cudaErrorNoKernelImageForDevice' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+
+Traceback (most recent call last):
+  File "/home/hande/private/LinguPingu-Final-Project/scripts/09_analyze.py", line 25, in <module>
+    assert rows, "no sweep rows: run 07_main_sweep.py first"
+           ^^^^
+AssertionError: no sweep rows: run 07_main_sweep.py first
+(.venv-cu128) hande@hande-2470246:~/private/LinguPingu-Final-Project$ exit
+exit
+command terminated with exit code 1
+pod "hande-2470246" deleted from hande namespace
+hande@dsmlp-login:~$ REQUESTS_CA_BUNDLE=/etc/ssl/certs/ca-certificates.crt launch-sp26-cuda128.sh -W LIGN167_FA26_001 -c 4 -m 16 -g 1 -l gpu-class=medium -s
+Wed Dec 9 12:37:24 PM PST 2026 Submitting job hande-2476307
+Warning: spec.containers[0].env[12]: hides previous definition of "HOME", which may be dropped when using apply
+Warning: spec.containers[0].env[15]: hides previous definition of "LOGNAME", which may be dropped when using apply
+pod/hande-2476307 created
+Wed Dec  9 12:37:28 PM PST 2026 INFO starting up - pod status: Pending ; Container image "ghcr.io/ucsd-ets/sp26-cuda128:main" already present on machine
+Wed Dec  9 12:37:33 PM PST 2026 INFO pod assigned to node: its-dsmlp-n30.ucsd.edu
+Wed Dec  9 12:37:33 PM PST 2026 INFO ghcr.io/ucsd-ets/sp26-cuda128:main is now active.
+hande@hande-2476307:~$ cd ~/private/LinguPingu-Final-Project
+source .venv-cu128/bin/activate
+export USE_TF=0
+export LINGUPINGU_DTYPE=float32
+set -o pipefail
+
+python -u scripts/07_main_sweep.py --n-test 12 --max-new 32 2>&1 | tee logs/07_main_sweep.log
+python -u scripts/08_profile_cost.py --n 8 --warmup 2 --max-new 32 2>&1 | tee logs/08_profile_cost.log
+python -u scripts/09_analyze.py 2>&1 | tee logs/09_analyze.log
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights: 100%|██████████| 290/290 [00:00<00:00, 1369.69it/s]
+Loading weights: 100%|██████████| 71/71 [00:00<00:00, 19762.13it/s]
+[transformers] BertModel LOAD REPORT from: google/bert_uncased_L-4_H-256_A-4
+Key                                        | Status     |  |
+-------------------------------------------+------------+--+-
+cls.predictions.bias                       | UNEXPECTED |  |
+cls.predictions.transform.dense.bias       | UNEXPECTED |  |
+cls.seq_relationship.weight                | UNEXPECTED |  |
+cls.predictions.decoder.bias               | UNEXPECTED |  |
+cls.predictions.decoder.weight             | UNEXPECTED |  |
+cls.seq_relationship.bias                  | UNEXPECTED |  |
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  |
+cls.predictions.transform.dense.weight     | UNEXPECTED |  |
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  |
+
+Notes:
+- UNEXPECTED:   can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+Loading weights: 100%|██████████| 71/71 [00:00<00:00, 28929.04it/s]
+[transformers] BertModel LOAD REPORT from: google/bert_uncased_L-4_H-256_A-4
+Key                                        | Status     |  |
+-------------------------------------------+------------+--+-
+cls.predictions.bias                       | UNEXPECTED |  |
+cls.predictions.transform.dense.bias       | UNEXPECTED |  |
+cls.seq_relationship.weight                | UNEXPECTED |  |
+cls.predictions.decoder.bias               | UNEXPECTED |  |
+cls.predictions.decoder.weight             | UNEXPECTED |  |
+cls.seq_relationship.bias                  | UNEXPECTED |  |
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  |
+cls.predictions.transform.dense.weight     | UNEXPECTED |  |
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  |
+
+Notes:
+- UNEXPECTED:   can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+methods: ['full', 'none', 'random', 'oracle', 'tfidf', 'snapkv', 'h2o', 'sup', 'loo']
+[1/12] 5a825a9d gold='tenure' -> full@1.0="The team's his", none@0.0='Ruffin Horne M', random@0.1="The team's int", random@0.3="The team's hea" ...
+[2/12] 5a7153d0 gold='Nusretiye Mosque' -> full@1.0='The Nusretiye ', none@0.0='The Nusretiye ', random@0.1='The Nusretiye ', random@0.3='The Nusretiye ' ...
+[3/12] 5ae528ed gold='Revengers Tragedy' -> full@1.0='Repo Chick', none@0.0='The name of th', random@0.1='Repozicio', random@0.3='Repo Chick' ...
+[4/12] 5adfc503 gold='Alice Springs, Northern Territory' -> full@1.0='The sports com', none@0.0='Melbourne', random@0.1='The sports com', random@0.3='The sports com' ...
+[5/12] 5a84e61b gold="show's 500th episode" -> full@1.0='The milestone ', none@0.0='At Long Last L', random@0.1='The milestone ', random@0.3='The milestone ' ...
+[6/12] 5abdf122 gold='Bob Seger' -> full@1.0='Bob Seger', none@0.0='Robert C Seger', random@0.1='Bob Seger', random@0.3='Bob Dylan' ...
+[7/12] 5a88d745 gold='director' -> full@1.0='David Yates wa', none@0.0='Pietro Germi', random@0.1='David Yates wa', random@0.3='David Yates wa' ...
+[8/12] 5abc0a5d gold='no' -> full@1.0='Yes, both Frea', none@0.0='No', random@0.1='Yes', random@0.3='Yes, both Frea' ...
+[9/12] 5a77a65b gold='September 8, 2017' -> full@1.0='February 17, 2', none@0.0='February 17, 2', random@0.1='February 17, 2', random@0.3='February 17, 2' ...
+[10/12] 5a77174f gold='Les Temps modernes' -> full@1.0='Simone de Beau', none@0.0='Simone de Beau', random@0.1='Simone de Beau', random@0.3='Simone de Beau' ...
+[11/12] 5ab4fd0b gold='Mexico City' -> full@1.0='Srinagar', none@0.0='modern day cit', random@0.1='Santiago de Ch', random@0.3='Sind Valley' ...
+[12/12] 5ac519a9 gold='Sully Erna' -> full@1.0='Chris Cornell', none@0.0='Godsmack', random@0.1='Chris Cornell', random@0.3='Chris Cornell ' ...
+wrote /home/hande/private/LinguPingu-Final-Project/results/main_sweep.jsonl
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights: 100%|██████████| 290/290 [00:00<00:00, 1003.02it/s]
+Loading weights: 100%|██████████| 71/71 [00:00<00:00, 26365.26it/s]
+[transformers] BertModel LOAD REPORT from: google/bert_uncased_L-4_H-256_A-4
+Key                                        | Status     |  |
+-------------------------------------------+------------+--+-
+cls.predictions.decoder.weight             | UNEXPECTED |  |
+cls.predictions.decoder.bias               | UNEXPECTED |  |
+cls.predictions.transform.dense.bias       | UNEXPECTED |  |
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  |
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  |
+cls.predictions.transform.dense.weight     | UNEXPECTED |  |
+cls.predictions.bias                       | UNEXPECTED |  |
+cls.seq_relationship.weight                | UNEXPECTED |  |
+cls.seq_relationship.bias                  | UNEXPECTED |  |
+
+Notes:
+- UNEXPECTED:   can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+Loading weights: 100%|██████████| 71/71 [00:00<00:00, 33539.32it/s]
+[transformers] BertModel LOAD REPORT from: google/bert_uncased_L-4_H-256_A-4
+Key                                        | Status     |  |
+-------------------------------------------+------------+--+-
+cls.predictions.decoder.weight             | UNEXPECTED |  |
+cls.predictions.decoder.bias               | UNEXPECTED |  |
+cls.predictions.transform.dense.bias       | UNEXPECTED |  |
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  |
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  |
+cls.predictions.transform.dense.weight     | UNEXPECTED |  |
+cls.predictions.bias                       | UNEXPECTED |  |
+cls.seq_relationship.weight                | UNEXPECTED |  |
+cls.seq_relationship.bias                  | UNEXPECTED |  |
+
+Notes:
+- UNEXPECTED:   can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+median over 8 examples, budget 0.3
+method   prefill s  score s  evict s  decode s   KV MB
+full         0.186   0.0000   0.0016     0.296   43.17
+tfidf        0.186   0.0028   0.0016     0.311   14.66
+snapkv       0.187   0.0162   0.0015     0.292   14.72
+sup          0.187   0.0113   0.0015     0.311   14.57
+loo          0.187   0.0125   0.0015     0.198   14.57
+# Sweep summary (trial-scale numbers; see caveats)
+
+| method | budget | n | EM [95% CI] | F1 [95% CI] | gold sentences kept | all gold kept | context kept | KV MB |
+|---|---|---|---|---|---|---|---|---|
+| none | 0.0 | 12 | 0.08 [0.00,0.25] | 0.21 [0.06,0.38] | 0.00 | 0.00 | 0.00 | 2.5 |
+| random | 0.1 | 12 | 0.08 [0.00,0.25] | 0.17 [0.04,0.35] | 0.11 | 0.08 | 0.10 | 6.3 |
+| random | 0.3 | 12 | 0.00 [0.00,0.00] | 0.12 [0.04,0.22] | 0.28 | 0.08 | 0.30 | 14.1 |
+| random | 0.5 | 12 | 0.08 [0.00,0.25] | 0.19 [0.06,0.37] | 0.45 | 0.08 | 0.50 | 22.0 |
+| tfidf | 0.1 | 12 | 0.08 [0.00,0.25] | 0.20 [0.06,0.37] | 0.51 | 0.08 | 0.10 | 6.3 |
+| tfidf | 0.3 | 12 | 0.08 [0.00,0.25] | 0.18 [0.04,0.36] | 0.78 | 0.58 | 0.30 | 14.1 |
+| tfidf | 0.5 | 12 | 0.08 [0.00,0.25] | 0.15 [0.02,0.33] | 0.93 | 0.83 | 0.50 | 22.0 |
+| snapkv | 0.1 | 12 | 0.08 [0.00,0.25] | 0.16 [0.04,0.34] | 0.00 | 0.00 | 0.10 | 6.4 |
+| snapkv | 0.3 | 12 | 0.08 [0.00,0.25] | 0.19 [0.05,0.37] | 0.12 | 0.00 | 0.30 | 14.3 |
+| snapkv | 0.5 | 12 | 0.08 [0.00,0.25] | 0.15 [0.02,0.33] | 0.24 | 0.00 | 0.50 | 22.1 |
+| h2o | 0.1 | 12 | 0.00 [0.00,0.00] | 0.13 [0.04,0.24] | 0.09 | 0.00 | 0.10 | 6.4 |
+| h2o | 0.3 | 12 | 0.00 [0.00,0.00] | 0.16 [0.04,0.31] | 0.14 | 0.00 | 0.30 | 14.3 |
+| h2o | 0.5 | 12 | 0.08 [0.00,0.25] | 0.15 [0.02,0.33] | 0.25 | 0.00 | 0.50 | 22.1 |
+| sup | 0.1 | 12 | 0.08 [0.00,0.25] | 0.15 [0.02,0.33] | 0.35 | 0.08 | 0.10 | 6.3 |
+| sup | 0.3 | 12 | 0.08 [0.00,0.25] | 0.19 [0.05,0.37] | 0.70 | 0.42 | 0.30 | 14.1 |
+| sup | 0.5 | 12 | 0.08 [0.00,0.25] | 0.18 [0.04,0.36] | 0.76 | 0.58 | 0.50 | 22.0 |
+| loo | 0.1 | 12 | 0.08 [0.00,0.25] | 0.16 [0.03,0.34] | 0.48 | 0.17 | 0.10 | 6.3 |
+| loo | 0.3 | 12 | 0.08 [0.00,0.25] | 0.21 [0.08,0.39] | 0.69 | 0.42 | 0.30 | 14.2 |
+| loo | 0.5 | 12 | 0.08 [0.00,0.25] | 0.16 [0.04,0.34] | 0.84 | 0.67 | 0.50 | 22.0 |
+| oracle | 0.1 | 12 | 0.08 [0.00,0.25] | 0.20 [0.06,0.38] | 0.90 | 0.75 | 0.10 | 6.3 |
+| oracle | 0.3 | 12 | 0.08 [0.00,0.25] | 0.18 [0.04,0.37] | 1.00 | 1.00 | 0.30 | 14.1 |
+| oracle | 0.5 | 12 | 0.08 [0.00,0.25] | 0.18 [0.04,0.36] | 1.00 | 1.00 | 0.49 | 21.9 |
+| full | 1.0 | 12 | 0.08 [0.00,0.25] | 0.18 [0.04,0.36] | 1.00 | 1.00 | 1.00 | 41.7 |
+
+## Paired differences in F1 (A minus B, same questions; interval covering 0 = not a clear difference)
+
+| A vs B | budget | mean diff | 95% CI | n |
+|---|---|---|---|---|
+| sup vs loo | 0.1 | -0.009 | [-0.026, +0.000] | 12 |
+| sup vs loo | 0.3 | -0.027 | [-0.064, +0.000] | 12 |
+| sup vs loo | 0.5 | +0.013 | [-0.050, +0.088] | 12 |
+| sup vs snapkv | 0.1 | -0.017 | [-0.050, +0.000] | 12 |
+| sup vs snapkv | 0.3 | +0.002 | [-0.024, +0.026] | 12 |
+| sup vs snapkv | 0.5 | +0.031 | [+0.000, +0.089] | 12 |
+| loo vs snapkv | 0.1 | -0.008 | [-0.050, +0.018] | 12 |
+| loo vs snapkv | 0.3 | +0.029 | [-0.016, +0.079] | 12 |
+| loo vs snapkv | 0.5 | +0.018 | [+0.000, +0.051] | 12 |
+| sup vs h2o | 0.1 | +0.013 | [-0.087, +0.126] | 12 |
+| sup vs h2o | 0.3 | +0.028 | [+0.000, +0.065] | 12 |
+| sup vs h2o | 0.5 | +0.029 | [+0.000, +0.088] | 12 |
+| loo vs h2o | 0.1 | +0.022 | [-0.079, +0.135] | 12 |
+| loo vs h2o | 0.3 | +0.055 | [+0.006, +0.108] | 12 |
+| loo vs h2o | 0.5 | +0.017 | [+0.000, +0.050] | 12 |
+| sup vs tfidf | 0.1 | -0.048 | [-0.125, +0.000] | 12 |
+| sup vs tfidf | 0.3 | +0.009 | [+0.000, +0.026] | 12 |
+| sup vs tfidf | 0.5 | +0.029 | [+0.000, +0.088] | 12 |
+| loo vs tfidf | 0.1 | -0.039 | [-0.113, +0.018] | 12 |
+| loo vs tfidf | 0.3 | +0.036 | [+0.000, +0.086] | 12 |
+| loo vs tfidf | 0.5 | +0.017 | [+0.000, +0.050] | 12 |
+| sup vs random | 0.1 | -0.024 | [-0.061, +0.000] | 12 |
+| sup vs random | 0.3 | +0.067 | [-0.028, +0.175] | 12 |
+| sup vs random | 0.5 | -0.010 | [-0.029, +0.000] | 12 |
+| loo vs random | 0.1 | -0.015 | [-0.045, +0.000] | 12 |
+| loo vs random | 0.3 | +0.093 | [-0.010, +0.205] | 12 |
+| loo vs random | 0.5 | -0.023 | [-0.088, +0.021] | 12 |
+
+## Error 2x2: all gold kept? x correct (EM)
+
+| method | budget | kept & correct | kept & wrong (Qwen failed to combine) | dropped & correct (guess/memory) | dropped & wrong (selection failure) |
+|---|---|---|---|---|---|
+| random | 0.1 | 0 | 1 | 1 | 10 |
+| random | 0.3 | 0 | 1 | 0 | 11 |
+| random | 0.5 | 0 | 1 | 1 | 10 |
+| tfidf | 0.1 | 1 | 0 | 0 | 11 |
+| tfidf | 0.3 | 1 | 6 | 0 | 5 |
+| tfidf | 0.5 | 1 | 9 | 0 | 2 |
+| snapkv | 0.1 | 0 | 0 | 1 | 11 |
+| snapkv | 0.3 | 0 | 0 | 1 | 11 |
+| snapkv | 0.5 | 0 | 0 | 1 | 11 |
+| h2o | 0.1 | 0 | 0 | 0 | 12 |
+| h2o | 0.3 | 0 | 0 | 0 | 12 |
+| h2o | 0.5 | 0 | 0 | 1 | 11 |
+| sup | 0.1 | 0 | 1 | 1 | 10 |
+| sup | 0.3 | 1 | 4 | 0 | 7 |
+| sup | 0.5 | 1 | 6 | 0 | 5 |
+| loo | 0.1 | 0 | 2 | 1 | 9 |
+| loo | 0.3 | 0 | 5 | 1 | 6 |
+| loo | 0.5 | 1 | 7 | 0 | 4 |
+| oracle | 0.1 | 1 | 8 | 0 | 3 |
+| oracle | 0.3 | 1 | 11 | 0 | 0 |
+| oracle | 0.5 | 1 | 11 | 0 | 0 |
+
+![accuracy vs budget](figures/accuracy_vs_budget.png)
+(.venv-cu128) hande@hande-2476307:~/private/LinguPingu-Final-Project$ pod "hande-2476307" deleted from hande namespace
+hande@dsmlp-login:~$

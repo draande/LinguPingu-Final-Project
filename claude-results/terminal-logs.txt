@@ -1,0 +1,361 @@
+(base) poojaparthasarathy@Mac FALL 2026 % cd LIGN-167 
+(base) poojaparthasarathy@Mac LIGN-167 % ls
+LinguPingu-Final-Project	Materials
+(base) poojaparthasarathy@Mac LIGN-167 % cd LinguPingu-Final-Project 
+(base) poojaparthasarathy@Mac LinguPingu-Final-Project % tail -f logs/pipeline.log
+[00:43:01]     [4/9] cls.predictions.transform.dense.weight     | UNEXPECTED |  |
+[00:43:01]     [4/9] cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  |
+[00:43:01]     [4/9] cls.seq_relationship.bias                  | UNEXPECTED |  |
+[00:43:01]     [4/9] cls.predictions.decoder.weight             | UNEXPECTED |  |
+[00:43:01]     [4/9] cls.predictions.bias                       | UNEXPECTED |  |
+[00:43:01]     [4/9] cls.seq_relationship.weight                | UNEXPECTED |  |
+[00:43:01]     [4/9] cls.predictions.decoder.bias               | UNEXPECTED |  |
+[00:43:01]     [4/9] cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  |
+[00:43:01]     [4/9] Notes:
+[00:43:01]     [4/9] - UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[00:44:01]     ... stage 4 still running (1m20s in), no output for 60s
+[00:45:01]     ... stage 4 still running (2m20s in), no output for 60s
+[00:46:01]     ... stage 4 still running (3m20s in), no output for 60s
+[00:47:01]     ... stage 4 still running (4m20s in), no output for 60s
+[00:47:04]     [4/9] [sup] epoch 0 loss 0.8701 | dev AUPRC 0.487  recall@gold 0.560
+[00:48:04]     ... stage 4 still running (5m23s in), no output for 60s
+[00:49:04]     ... stage 4 still running (6m23s in), no output for 60s
+[00:50:04]     ... stage 4 still running (7m23s in), no output for 60s
+[00:51:04]     ... stage 4 still running (8m23s in), no output for 60s
+[00:51:04]     [4/9] [sup] epoch 1 loss 0.5809 | dev AUPRC 0.412  recall@gold 0.492
+[00:52:04]     ... stage 4 still running (9m23s in), no output for 60s
+[00:53:04]     ... stage 4 still running (10m23s in), no output for 60s
+[00:54:04]     ... stage 4 still running (11m23s in), no output for 60s
+[00:54:58]     [4/9] [sup] epoch 2 loss 0.3780 | dev AUPRC 0.436  recall@gold 0.534
+[00:54:58]     [4/9] saved /Users/poojaparthasarathy/Documents/UCSD_Quarts/FALL 2026/LIGN-167/LinguPingu-Final-Project/checkpoints/sup/seed0.pt
+[00:54:59] --- stage 4 done in 12m18s   (1/6 stages finished, total 12m18s)
+[00:54:59] === stage 5 (2/6): 05_train_loo.py  [train LOO scorer]   total elapsed 12m18s
+[00:55:02]     [5/9] [loo] 12 labelled train examples, 5 labelled dev examples
+[00:55:04]     [5/9] Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[00:55:05]     [5/9] Loading weights:   0%|          | 0/71 [00:00<?, ?it/s]
+[00:55:05]     [5/9] Loading weights: 100%|██████████| 71/71 [00:00<00:00, 21975.91it/s]
+[00:55:05]     [5/9] [transformers] BertModel LOAD REPORT from: google/bert_uncased_L-4_H-256_A-4
+[00:55:05]     [5/9] Key                                        | Status     |  |
+[00:55:05]     [5/9] -------------------------------------------+------------+--+-
+[00:55:05]     [5/9] cls.predictions.bias                       | UNEXPECTED |  |
+[00:55:05]     [5/9] cls.predictions.transform.dense.weight     | UNEXPECTED |  |
+[00:55:05]     [5/9] cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  |
+[00:55:05]     [5/9] cls.predictions.decoder.bias               | UNEXPECTED |  |
+[00:55:05]     [5/9] cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  |
+[00:55:05]     [5/9] cls.predictions.transform.dense.bias       | UNEXPECTED |  |
+[00:55:05]     [5/9] cls.predictions.decoder.weight             | UNEXPECTED |  |
+[00:55:05]     [5/9] cls.seq_relationship.weight                | UNEXPECTED |  |
+[00:55:05]     [5/9] cls.seq_relationship.bias                  | UNEXPECTED |  |
+[00:55:05]     [5/9] Notes:
+[00:55:05]     [5/9] - UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[00:55:08]     [5/9] [loo/listnet] epoch 0 loss 3.6331 | dev Spearman 0.062  recall@gold 0.000
+[00:55:10]     [5/9] [loo/listnet] epoch 1 loss 3.3704 | dev Spearman -0.004  recall@gold 0.000
+[00:55:13]     [5/9] [loo/listnet] epoch 2 loss 3.1938 | dev Spearman 0.000  recall@gold 0.000
+[00:55:15]     [5/9] [loo/listnet] epoch 3 loss 3.0039 | dev Spearman 0.012  recall@gold 0.000
+[00:55:15]     [5/9] saved /Users/poojaparthasarathy/Documents/UCSD_Quarts/FALL 2026/LIGN-167/LinguPingu-Final-Project/checkpoints/loo/seed0.pt
+[00:55:16] --- stage 5 done in 0m17s   (2/6 stages finished, total 12m35s)
+[00:55:16] === stage 6 (3/6): 06_check_scorers.py  [check scorers]   total elapsed 12m35s
+[00:55:22]     [6/9] Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[00:55:22]     [6/9] Loading weights:   0%|          | 0/71 [00:00<?, ?it/s]
+[00:55:22]     [6/9] Loading weights: 100%|██████████| 71/71 [00:00<00:00, 13433.58it/s]
+[00:55:22]     [6/9] [transformers] BertModel LOAD REPORT from: google/bert_uncased_L-4_H-256_A-4
+[00:55:22]     [6/9] Key                                        | Status     |  |
+[00:55:22]     [6/9] -------------------------------------------+------------+--+-
+[00:55:22]     [6/9] cls.predictions.transform.dense.weight     | UNEXPECTED |  |
+[00:55:22]     [6/9] cls.predictions.transform.dense.bias       | UNEXPECTED |  |
+[00:55:22]     [6/9] cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  |
+[00:55:22]     [6/9] cls.predictions.decoder.weight             | UNEXPECTED |  |
+[00:55:22]     [6/9] cls.seq_relationship.weight                | UNEXPECTED |  |
+[00:55:22]     [6/9] cls.predictions.bias                       | UNEXPECTED |  |
+[00:55:22]     [6/9] cls.seq_relationship.bias                  | UNEXPECTED |  |
+[00:55:22]     [6/9] cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  |
+[00:55:22]     [6/9] cls.predictions.decoder.bias               | UNEXPECTED |  |
+[00:55:22]     [6/9] Notes:
+[00:55:22]     [6/9] - UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[00:55:31]     [6/9] Loading weights:   0%|          | 0/71 [00:00<?, ?it/s]
+[00:55:31]     [6/9] Loading weights: 100%|██████████| 71/71 [00:00<00:00, 31222.02it/s]
+[00:55:31]     [6/9] [transformers] BertModel LOAD REPORT from: google/bert_uncased_L-4_H-256_A-4
+[00:55:31]     [6/9] Key                                        | Status     |  |
+[00:55:31]     [6/9] -------------------------------------------+------------+--+-
+[00:55:31]     [6/9] cls.predictions.transform.dense.weight     | UNEXPECTED |  |
+[00:55:31]     [6/9] cls.predictions.transform.dense.bias       | UNEXPECTED |  |
+[00:55:31]     [6/9] cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  |
+[00:55:31]     [6/9] cls.predictions.decoder.weight             | UNEXPECTED |  |
+[00:55:31]     [6/9] cls.seq_relationship.weight                | UNEXPECTED |  |
+[00:55:31]     [6/9] cls.predictions.bias                       | UNEXPECTED |  |
+[00:55:31]     [6/9] cls.seq_relationship.bias                  | UNEXPECTED |  |
+[00:55:31]     [6/9] cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  |
+[00:55:31]     [6/9] cls.predictions.decoder.bias               | UNEXPECTED |  |
+[00:55:31]     [6/9] Notes:
+[00:55:31]     [6/9] - UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[00:55:38]     [6/9] scorer         recall@gold  gold in top5    AUPRC
+[00:55:38]     [6/9] random               0.041         0.007    0.055
+[00:55:38]     [6/9] tfidf                0.400         0.260    0.311
+[00:55:38]     [6/9] oracle               1.000         1.000    1.000
+[00:55:38]     [6/9] sup/seed0            0.548         0.487    0.468
+[00:55:38]     [6/9] loo/seed0            0.044         0.020    0.052
+[00:55:38]     [6/9] GATE: ['loo/seed0'] do not beat both random and TF-IDF on recall@gold (0.400).
+[00:55:39] --- stage 6 done in 0m22s   (3/6 stages finished, total 12m58s)
+[00:55:39] === stage 7 (4/6): 07_main_sweep.py  [main sweep, all methods]   total elapsed 12m58s
+[00:55:44]     [7/9] Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]
+[00:55:44]     [7/9] Loading weights:   0%|          | 1/290 [00:00<00:31,  9.26it/s]
+[00:55:44]     [7/9] Loading weights:  55%|█████▍    | 159/290 [00:00<00:00, 901.05it/s]
+[00:55:44]     [7/9] Loading weights:  87%|████████▋ | 252/290 [00:00<00:00, 911.10it/s]
+[00:55:44]     [7/9] Loading weights: 100%|██████████| 290/290 [00:00<00:00, 833.00it/s]
+[00:55:45]     [7/9] Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[00:55:45]     [7/9] Loading weights:   0%|          | 0/71 [00:00<?, ?it/s]
+[00:55:45]     [7/9] Loading weights: 100%|██████████| 71/71 [00:00<00:00, 35376.05it/s]
+[00:55:45]     [7/9] [transformers] BertModel LOAD REPORT from: google/bert_uncased_L-4_H-256_A-4
+[00:55:45]     [7/9] Key                                        | Status     |  |
+[00:55:45]     [7/9] -------------------------------------------+------------+--+-
+[00:55:45]     [7/9] cls.seq_relationship.weight                | UNEXPECTED |  |
+[00:55:45]     [7/9] cls.predictions.transform.dense.weight     | UNEXPECTED |  |
+[00:55:45]     [7/9] cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  |
+[00:55:45]     [7/9] cls.predictions.bias                       | UNEXPECTED |  |
+[00:55:45]     [7/9] cls.predictions.decoder.weight             | UNEXPECTED |  |
+[00:55:45]     [7/9] cls.predictions.decoder.bias               | UNEXPECTED |  |
+[00:55:45]     [7/9] cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  |
+[00:55:45]     [7/9] cls.seq_relationship.bias                  | UNEXPECTED |  |
+[00:55:45]     [7/9] cls.predictions.transform.dense.bias       | UNEXPECTED |  |
+[00:55:45]     [7/9] Notes:
+[00:55:45]     [7/9] - UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[00:55:46]     [7/9] Loading weights:   0%|          | 0/71 [00:00<?, ?it/s]
+[00:55:46]     [7/9] Loading weights: 100%|██████████| 71/71 [00:00<00:00, 20117.25it/s]
+[00:55:46]     [7/9] [transformers] BertModel LOAD REPORT from: google/bert_uncased_L-4_H-256_A-4
+[00:55:46]     [7/9] Key                                        | Status     |  |
+[00:55:46]     [7/9] -------------------------------------------+------------+--+-
+[00:55:46]     [7/9] cls.seq_relationship.weight                | UNEXPECTED |  |
+[00:55:46]     [7/9] cls.predictions.transform.dense.weight     | UNEXPECTED |  |
+[00:55:46]     [7/9] cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  |
+[00:55:46]     [7/9] cls.predictions.bias                       | UNEXPECTED |  |
+[00:55:46]     [7/9] cls.predictions.decoder.weight             | UNEXPECTED |  |
+[00:55:46]     [7/9] cls.predictions.decoder.bias               | UNEXPECTED |  |
+[00:55:46]     [7/9] cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  |
+[00:55:46]     [7/9] cls.seq_relationship.bias                  | UNEXPECTED |  |
+[00:55:46]     [7/9] cls.predictions.transform.dense.bias       | UNEXPECTED |  |
+[00:55:46]     [7/9] Notes:
+[00:55:46]     [7/9] - UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[00:55:47]     [7/9] methods: ['full', 'none', 'random', 'oracle', 'tfidf', 'snapkv', 'h2o', 'sup', 'loo']
+[00:55:51]     [7/9] [transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+[00:56:03]     [7/9] [1/60] 5abd4f2e gold='Stephanocereus' -> full@1.0='Nepenthes', none@0.0='Yes, Stephanoc', random@0.1='Nepenthes is i', random@0.3='Nepenthes' ...
+[00:56:25]     [7/9] [2/60] 5a770eb6 gold='The Ninth Gate' -> full@1.0='The Ninth Gate', none@0.0='Yes, the name ', random@0.1='The name of th', random@0.3='The name of th' ...
+[00:56:31]     [7/9] [3/60] 5a80a7f6 gold='Dallas' -> full@1.0='Atlanta', none@0.0='New York', random@0.1='Atlanta', random@0.3='Atlanta' ...
+[00:56:37]     [7/9] [4/60] 5a77a44d gold='Baldwin' -> full@1.0='Yes', none@0.0='Yes, the censu', random@0.1='Yes', random@0.3='Yes' ...
+[00:56:43]     [7/9] [5/60] 5ac50dd0 gold='2013' -> full@1.0='Yes', none@0.0='Yes', random@0.1='Yes', random@0.3='Yes' ...
+[00:56:52]     [7/9] [6/60] 5adda758 gold='Edmonton, Alberta' -> full@1.0='Edmonton, Albe', none@0.0='The telefilm s', random@0.1='Edinburgh', random@0.3='Edinburgh' ...
+[00:56:59]     [7/9] [7/60] 5ae5f1a8 gold='in Bolton' -> full@1.0='Portishead', none@0.0='Yes, the Engli', random@0.1='Portsmouth', random@0.3='Portsmouth' ...
+[00:57:25]     [7/9] [8/60] 5a7f6240 gold='Teriade' -> full@1.0='The publisher ', none@0.0='Yes, the publi', random@0.1='The publisher ', random@0.3='The Opendoor E' ...
+[00:57:31]     [7/9] [9/60] 5a81ff62 gold='director' -> full@1.0='Yes', none@0.0='Yes, Ithu Enga', random@0.1='Yes', random@0.3='Yes' ...
+[00:57:58]     [7/9] [10/60] 5a77174f gold='Les Temps modernes' -> full@1.0='Simone de Beau', none@0.0='Yes, Simone de', random@0.1='Simone de Beau', random@0.3='Simone de Beau' ...
+[00:58:05]     [7/9] [11/60] 5a849cc9 gold='Boston' -> full@1.0='Boston', none@0.0='No, the contex', random@0.1='Boston', random@0.3='Boston' ...
+[00:58:18]     [7/9] [12/60] 5a81ca83 gold='Yarrow and Stookey' -> full@1.0='Peter, Paul an', none@0.0='No one is stil', random@0.1='Peter Macrotus', random@0.3='Peter Macrotus' ...
+[00:58:45]     [7/9] [13/60] 5ab5f854 gold='Pakistani' -> full@1.0='Both Adnan Akm', none@0.0='Yes, both Adna', random@0.1='Both Adnan Akm', random@0.3='Both Adnan Akm' ...
+[00:59:18]     [7/9] [14/60] 5abd516a gold='Hindi' -> full@1.0='The composer f', none@0.0='Yes, the compo', random@0.1='The composer f', random@0.3='The composer f' ...
+[00:59:25]     [7/9] [15/60] 5abb07ec gold='interstate commerce' -> full@1.0='Yes', none@0.0='Yes', random@0.1='Yes', random@0.3='Yes' ...
+[00:59:45]     [7/9] [16/60] 5ac0641f gold='2.1 million' -> full@1.0='The Lutheran C', none@0.0='Yes, Immanuel ', random@0.1='The school is ', random@0.3='The Lutheran C' ...
+[00:59:52]     [7/9] [17/60] 5ab9aed8 gold='no' -> full@1.0='No', none@0.0='No, the bands ', random@0.1='No', random@0.3='No' ...
+[01:00:19]     [7/9] [18/60] 5a8da181 gold='1970s' -> full@1.0='The band Nasee', none@0.0='Yes, Naseer & ', random@0.1='The band Nasee', random@0.3='The band Nasee' ...
+[01:00:48]     [7/9] [19/60] 5adc6825 gold='Salta' -> full@1.0='The Governor o', none@0.0='Yes, Santiago ', random@0.1='The Governor o', random@0.3='The Governor o' ...
+[01:01:17]     [7/9] [20/60] 5a84807d gold='Philosophy professor' -> full@1.0='The father of ', none@0.0='Yes, the fathe', random@0.1='The father of ', random@0.3='The father of ' ...
+[01:01:41]     [7/9] [21/60] 5adf39ce gold='Shakespeare performances' -> full@1.0="Karan Kapoor's", none@0.0='No, I cannot a', random@0.1="Karan Kapoor's", random@0.3="Karan Kapoor's" ...
+[01:02:06]     [7/9] [22/60] 5ab46797 gold='1992' -> full@1.0='The duo formed', none@0.0='No, the contex', random@0.1='The duo formed', random@0.3='The duo formed' ...
+[01:02:15]     [7/9] [23/60] 5adf8d27 gold='Steven Selling' -> full@1.0='Jim McIntyre', none@0.0='The 1995 Ameri', random@0.1='Jim McIntyre', random@0.3='Jim McIntyre' ...
+[01:02:25]     [7/9] [24/60] 5ac294b9 gold='Macworld' -> full@1.0='Soaps In Depth', none@0.0='Yes, Macworld ', random@0.1='Soaps In Depth', random@0.3='Soaps In Depth' ...
+[01:02:48]     [7/9] [25/60] 5a78f597 gold='46 Albert Square, Walford, London E20' -> full@1.0='The public hou', none@0.0='Yes, Mick Cart', random@0.1='The public hou', random@0.3='The public hou' ...
+[01:03:15]     [7/9] [26/60] 5ae03458 gold='Las Vegas Sands company.' -> full@1.0='The company th', none@0.0='Yes, the compa', random@0.1='The company th', random@0.3='The company th' ...
+[01:03:40]     [7/9] [27/60] 5a7e1ad1 gold='Nebula Award, the Philip K. Dick Award, and the Hugo Award' -> full@1.0='The first book', none@0.0='Yes, the first', random@0.1='The first book', random@0.3='The first book' ...
+[01:04:06]     [7/9] [28/60] 5abce9ca gold='racehorse breeder and owner' -> full@1.0='After retiring', none@0.0='No, the contex', random@0.1='After retiring', random@0.3='After retiring' ...
+[01:04:19]     [7/9] [29/60] 5adccf64 gold='Oklahoma City' -> full@1.0='Ponca City, Ok', none@0.0='The singer of ', random@0.1='Perry Como', random@0.3='Pierre Gauthie' ...
+[01:04:23]     [7/9] Traceback (most recent call last):
+[01:04:23]     [7/9]   File "/Users/poojaparthasarathy/Documents/UCSD_Quarts/FALL 2026/LIGN-167/LinguPingu-Final-Project/scripts/07_main_sweep.py", line 103, in <module>
+[01:04:23]     [7/9]     pred, kv, t_evict, t_decode = answer_from_cache(out, keep, T)
+[01:04:23]     [7/9]                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[01:04:23]     [7/9]   File "/Users/poojaparthasarathy/Documents/UCSD_Quarts/FALL 2026/LIGN-167/LinguPingu-Final-Project/scripts/07_main_sweep.py", line 74, in answer_from_cache
+[01:04:23]     [7/9]     sync(device); t1 = time.perf_counter()
+[01:04:23]     [7/9]     ^^^^^^^^^^^^
+[01:04:23]     [7/9]   File "/Users/poojaparthasarathy/Documents/UCSD_Quarts/FALL 2026/LIGN-167/LinguPingu-Final-Project/scripts/common.py", line 41, in sync
+[01:04:23]     [7/9]     torch.mps.synchronize()
+[01:04:23]     [7/9]   File "/Users/poojaparthasarathy/Documents/UCSD_Quarts/FALL 2026/LIGN-167/LinguPingu-Final-Project/.venv/lib/python3.12/site-packages/torch/mps/__init__.py", line 32, in synchronize
+[01:04:23]     [7/9]     return torch._C._mps_deviceSynchronize()
+[01:04:23]     [7/9]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[01:04:23]     [7/9] torch.OutOfMemoryError: MPS command buffer execution failed: Insufficient Memory (00000008:kIOGPUCommandBufferCallbackErrorOutOfMemory). This error may have been asynchronously reported, so the stack trace below might be incorrect.
+[01:04:25] !!! stage 7 FAILED after 8m46s. Fix it, then resume with: run_pipeline.py --size fit --from 7
+^C
+(base) poojaparthasarathy@Mac LinguPingu-Final-Project % tail -f logs/pipeline.log 
+[01:08:34]     [7/9] cls.predictions.bias                       | UNEXPECTED |  |
+[01:08:34]     [7/9] cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  |
+[01:08:34]     [7/9] cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  |
+[01:08:34]     [7/9] cls.seq_relationship.bias                  | UNEXPECTED |  |
+[01:08:34]     [7/9] cls.seq_relationship.weight                | UNEXPECTED |  |
+[01:08:34]     [7/9] cls.predictions.decoder.bias               | UNEXPECTED |  |
+[01:08:34]     [7/9] Notes:
+[01:08:34]     [7/9] - UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[01:08:35]     [7/9] methods: ['full', 'none', 'random', 'oracle', 'tfidf', 'snapkv', 'h2o', 'sup', 'loo']
+[01:08:39]     [7/9] [transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+[01:09:06]     [7/9] [30/60] 5ab67bd3 gold='New York Giants' -> full@1.0='The team Curt ', none@0.0='The Fox networ', random@0.1='The team Curt ', random@0.3='The team Curt ' ...
+[01:09:12]     [7/9] [31/60] 5a79b7f6 gold='4,613' -> full@1.0='13', none@0.0='Yes, Ron Joyce', random@0.1='1', random@0.3='1' ...
+[01:09:20]     [7/9] [32/60] 5ae6368a gold='January 11, 1755 or 1757July' -> full@1.0='Yes', none@0.0='Yes, Hamilton,', random@0.1='Yes', random@0.3='Yes' ...
+[01:09:27]     [7/9] [33/60] 5ab41d85 gold='right-hand' -> full@1.0='Yes', none@0.0='Yes', random@0.1='Yes', random@0.3='Yes' ...
+[01:09:34]     [7/9] [34/60] 5a8f8127 gold='a governor' -> full@1.0='Yes', none@0.0='Yes, Robert M.', random@0.1='Yes', random@0.3='Yes' ...
+[01:09:51]     [7/9] [35/60] 5ab808b8 gold='belief in many deities and spirits' -> full@1.0='A belief in in', none@0.0='Yes, Umi-a-Lil', random@0.1='A belief in Ha', random@0.3='A just ruler' ...
+[01:10:00]     [7/9] [36/60] 5a74106b gold='Mumbai' -> full@1.0='Kochi', none@0.0='Yes, Sachin Wa', random@0.1='Kolkata', random@0.3='Kochi' ...
+[01:10:08]     [7/9] [37/60] 5a7ce50f gold='1974' -> full@1.0='1939', none@0.0='1999', random@0.1='1994', random@0.3='1939' ...
+[01:10:28]     [7/9] [38/60] 5a8a6a21 gold='Kenneth Eliot Flach' -> full@1.0='Ken Flach is f', none@0.0='Yes, Lucie Šaf', random@0.1='Ken Flach is f', random@0.3='Ken Flach is f' ...
+[01:10:57]     [7/9] [39/60] 5ae7ff74 gold='16 March 1987' -> full@1.0='The track "Tak', none@0.0='Yes, the track', random@0.1='The track from', random@0.3='The track from' ...
+[01:11:23]     [7/9] [40/60] 5a8d7b17 gold='51,271' -> full@1.0='The 2010 censu', none@0.0='No answer prov', random@0.1='The 2010 popul', random@0.3='The 2010 popul' ...
+[01:12:00]     [7/9] [41/60] 5a7252db gold='Donald Trump Jr.' -> full@1.0='The name of th', none@0.0='No, the contex', random@0.1='The name of th', random@0.3='The name of th' ...
+[01:12:06]     [7/9] [42/60] 5ae70ed7 gold='Charlie Murphy' -> full@1.0='Yes', none@0.0='Yes, Victor Va', random@0.1='Yes', random@0.3='Yes' ...
+[01:12:35]     [7/9] [43/60] 5ae16b92 gold='Queens, New York' -> full@1.0='The hometown o', none@0.0='Yes, the homet', random@0.1='The hometown o', random@0.3='The hometown o' ...
+[01:13:01]     [7/9] [44/60] 5a7faa21 gold='Princess Elizabeth' -> full@1.0='The mother of ', none@0.0='No, the contex', random@0.1='The mother of ', random@0.3='The mother of ' ...
+[01:13:28]     [7/9] [45/60] 5ae7e1fc gold='orange' -> full@1.0='The Netherland', none@0.0='Yes, people of', random@0.1='The people of ', random@0.3='The Netherland' ...
+[01:13:38]     [7/9] [46/60] 5ab4b7d1 gold='Thomas Jefferson' -> full@1.0='Thomas Jeffers', none@0.0='Yes, this Amer', random@0.1='Thomas Jeffers', random@0.3='Thomas Jeffers' ...
+[01:13:49]     [7/9] [47/60] 5ae6b606 gold='Scott Adkins' -> full@1.0='Yes', none@0.0='Yes, the actor', random@0.1='Yes', random@0.3='Yes' ...
+[01:14:00]     [7/9] [48/60] 5ac53797 gold='Ronald Wilson Reagan' -> full@1.0='Ronald Reagan', none@0.0='Yes, Walt Zebo', random@0.1='Ronald Reagan', random@0.3='Ronald Reagan' ...
+[01:14:24]     [7/9] [49/60] 5a7e6c72 gold='The Contortionist' -> full@1.0='The Contortion', none@0.0='Yes, The Conto', random@0.1='The Contortion', random@0.3='The Contortion' ...
+[01:14:49]     [7/9] [50/60] 5a88c68d gold='Irish' -> full@1.0='The answer is ', none@0.0='Yes, E! Hollyw', random@0.1='The E! Hollywo', random@0.3='The E! Hollywo' ...
+[01:15:16]     [7/9] [51/60] 5ab86494 gold='Nobel Prize' -> full@1.0='Yes, the scien', none@0.0='Yes', random@0.1='Yes, the scien', random@0.3='Yes, the scien' ...
+[01:15:21]     [7/9] [52/60] 5a81d54a gold='no' -> full@1.0='Yes', none@0.0='Yes, Jeff Mart', random@0.1='Yes', random@0.3='Yes' ...
+[01:15:30]     [7/9] [53/60] 5adccd79 gold='Beijing' -> full@1.0='Rabat', none@0.0='The ambassador', random@0.1='Rabat', random@0.3='Rabat' ...
+[01:15:55]     [7/9] [54/60] 5add6791 gold='The Crowned Prince of the Philadelphia Mob' -> full@1.0='The nickname o', none@0.0='Yes, the hitma', random@0.1='The hitman hir', random@0.3='The hitman hir' ...
+[01:16:01]     [7/9] [55/60] 5ab6f0c2 gold='no' -> full@1.0='Yes', none@0.0='Yes, both Buri', random@0.1='Yes', random@0.3='Yes' ...
+[01:16:07]     [7/9] [56/60] 5a8fb3af gold='yes' -> full@1.0='Yes', none@0.0='Yes, Out Trave', random@0.1='Yes', random@0.3='Yes' ...
+[01:16:17]     [7/9] [57/60] 5a8a0cb7 gold='110 miles' -> full@1.0='21 miles', none@0.0='The tidal estu', random@0.1='20 miles', random@0.3='20 miles' ...
+[01:16:24]     [7/9] [58/60] 5ab576dc gold='Carnatic music' -> full@1.0='trapton', none@0.0='The music styl', random@0.1='trap', random@0.3='trapton' ...
+[01:16:42]     [7/9] [59/60] 5ae0ba15 gold='Manglietia' -> full@1.0='Manglietia', none@0.0='Yes, Abronia h', random@0.1='Manglietia has', random@0.3='Manglietia' ...
+[01:16:50]     [7/9] [60/60] 5abba581 gold='four' -> full@1.0='4', none@0.0='No, the contex', random@0.1='4', random@0.3='4' ...
+[01:16:50]     [7/9] wrote /Users/poojaparthasarathy/Documents/UCSD_Quarts/FALL 2026/LIGN-167/LinguPingu-Final-Project/results/main_sweep.jsonl
+[01:16:52] --- stage 7 done in 8m26s   (1/3 stages finished, total 8m26s)
+[01:16:52] === stage 8 (2/3): 08_profile_cost.py  [time and cache size]   total elapsed 8m26s
+[01:16:59]     [8/9] Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]
+[01:16:59]     [8/9] Loading weights:   0%|          | 1/290 [00:00<00:37,  7.67it/s]
+[01:16:59]     [8/9] Loading weights:  59%|█████▉    | 171/290 [00:00<00:00, 890.06it/s]
+[01:16:59]     [8/9] Loading weights:  93%|█████████▎| 271/290 [00:00<00:00, 887.43it/s]
+[01:16:59]     [8/9] Loading weights: 100%|██████████| 290/290 [00:00<00:00, 810.42it/s]
+[01:17:00]     [8/9] Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[01:17:00]     [8/9] Loading weights:   0%|          | 0/71 [00:00<?, ?it/s]
+[01:17:00]     [8/9] Loading weights: 100%|██████████| 71/71 [00:00<00:00, 35587.43it/s]
+[01:17:00]     [8/9] [transformers] BertModel LOAD REPORT from: google/bert_uncased_L-4_H-256_A-4
+[01:17:00]     [8/9] Key                                        | Status     |  |
+[01:17:00]     [8/9] -------------------------------------------+------------+--+-
+[01:17:00]     [8/9] cls.seq_relationship.weight                | UNEXPECTED |  |
+[01:17:00]     [8/9] cls.predictions.decoder.bias               | UNEXPECTED |  |
+[01:17:00]     [8/9] cls.predictions.transform.dense.bias       | UNEXPECTED |  |
+[01:17:00]     [8/9] cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  |
+[01:17:00]     [8/9] cls.predictions.bias                       | UNEXPECTED |  |
+[01:17:00]     [8/9] cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  |
+[01:17:00]     [8/9] cls.seq_relationship.bias                  | UNEXPECTED |  |
+[01:17:00]     [8/9] cls.predictions.transform.dense.weight     | UNEXPECTED |  |
+[01:17:00]     [8/9] cls.predictions.decoder.weight             | UNEXPECTED |  |
+[01:17:00]     [8/9] Notes:
+[01:17:00]     [8/9] - UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[01:17:01]     [8/9] Loading weights:   0%|          | 0/71 [00:00<?, ?it/s]
+[01:17:01]     [8/9] Loading weights: 100%|██████████| 71/71 [00:00<00:00, 31482.78it/s]
+[01:17:01]     [8/9] [transformers] BertModel LOAD REPORT from: google/bert_uncased_L-4_H-256_A-4
+[01:17:01]     [8/9] Key                                        | Status     |  |
+[01:17:01]     [8/9] -------------------------------------------+------------+--+-
+[01:17:01]     [8/9] cls.seq_relationship.weight                | UNEXPECTED |  |
+[01:17:01]     [8/9] cls.predictions.decoder.bias               | UNEXPECTED |  |
+[01:17:01]     [8/9] cls.predictions.transform.dense.bias       | UNEXPECTED |  |
+[01:17:01]     [8/9] cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  |
+[01:17:01]     [8/9] cls.predictions.bias                       | UNEXPECTED |  |
+[01:17:01]     [8/9] cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  |
+[01:17:01]     [8/9] cls.seq_relationship.bias                  | UNEXPECTED |  |
+[01:17:01]     [8/9] cls.predictions.transform.dense.weight     | UNEXPECTED |  |
+[01:17:01]     [8/9] cls.predictions.decoder.weight             | UNEXPECTED |  |
+[01:17:01]     [8/9] Notes:
+[01:17:01]     [8/9] - UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[01:17:05]     [8/9] [transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+[01:18:05]     ... stage 8 still running (1m13s in), no output for 60s
+[01:18:44]     [8/9] median over 5 examples, budget 0.3
+[01:18:44]     [8/9] method   prefill s  score s  evict s  decode s   KV MB
+[01:18:44]     [8/9] full         2.178   0.0000   0.0097     0.056   35.27
+[01:18:44]     [8/9] tfidf        2.135   0.0031   0.0055     0.070   11.85
+[01:18:44]     [8/9] snapkv       2.317   0.3006   0.0032     0.049   11.89
+[01:18:44]     [8/9] sup          1.896   0.0627   0.0057     0.050   11.87
+[01:18:44]     [8/9] loo          2.150   0.0477   0.0042     0.049   11.60
+[01:18:45] --- stage 8 done in 1m52s   (2/3 stages finished, total 10m19s)
+[01:18:45] === stage 9 (3/3): 09_analyze.py  [tables and plots]   total elapsed 10m19s
+[01:18:50]     [9/9] # Sweep summary (trial-scale numbers; see caveats)
+[01:18:50]     [9/9] | method | budget | n | EM [95% CI] | F1 [95% CI] | gold sentences kept | all gold kept | context kept | KV MB |
+[01:18:50]     [9/9] |---|---|---|---|---|---|---|---|---|
+[01:18:50]     [9/9] | none | 0.0 | 60 | 0.00 [0.00,0.00] | 0.04 [0.02,0.06] | 0.00 | 0.00 | 0.00 | 2.0 |
+[01:18:50]     [9/9] | random | 0.1 | 60 | 0.07 [0.02,0.13] | 0.12 [0.06,0.20] | 0.10 | 0.00 | 0.10 | 5.7 |
+[01:18:50]     [9/9] | random | 0.3 | 60 | 0.08 [0.02,0.17] | 0.13 [0.06,0.21] | 0.24 | 0.03 | 0.30 | 13.6 |
+[01:18:50]     [9/9] | random | 0.5 | 60 | 0.07 [0.02,0.13] | 0.13 [0.07,0.21] | 0.44 | 0.15 | 0.50 | 21.3 |
+[01:18:50]     [9/9] | tfidf | 0.1 | 60 | 0.08 [0.02,0.17] | 0.15 [0.08,0.24] | 0.46 | 0.17 | 0.10 | 5.7 |
+[01:18:50]     [9/9] | tfidf | 0.3 | 60 | 0.10 [0.03,0.18] | 0.17 [0.10,0.27] | 0.73 | 0.47 | 0.30 | 13.6 |
+[01:18:50]     [9/9] | tfidf | 0.5 | 60 | 0.10 [0.03,0.18] | 0.19 [0.11,0.28] | 0.82 | 0.62 | 0.50 | 21.4 |
+[01:18:50]     [9/9] | snapkv | 0.1 | 60 | 0.08 [0.02,0.17] | 0.14 [0.07,0.23] | 0.04 | 0.00 | 0.10 | 5.9 |
+[01:18:50]     [9/9] | snapkv | 0.3 | 60 | 0.08 [0.02,0.17] | 0.16 [0.09,0.25] | 0.15 | 0.02 | 0.30 | 13.7 |
+[01:18:50]     [9/9] | snapkv | 0.5 | 60 | 0.10 [0.03,0.18] | 0.17 [0.10,0.26] | 0.25 | 0.02 | 0.50 | 21.5 |
+[01:18:50]     [9/9] | h2o | 0.1 | 60 | 0.07 [0.02,0.13] | 0.12 [0.05,0.19] | 0.03 | 0.00 | 0.10 | 5.9 |
+[01:18:50]     [9/9] | h2o | 0.3 | 60 | 0.08 [0.02,0.17] | 0.15 [0.08,0.23] | 0.12 | 0.02 | 0.30 | 13.7 |
+[01:18:50]     [9/9] | h2o | 0.5 | 60 | 0.10 [0.03,0.18] | 0.19 [0.11,0.28] | 0.23 | 0.02 | 0.50 | 21.5 |
+[01:18:50]     [9/9] | sup | 0.1 | 60 | 0.08 [0.02,0.17] | 0.15 [0.08,0.24] | 0.62 | 0.28 | 0.10 | 5.8 |
+[01:18:50]     [9/9] | sup | 0.3 | 60 | 0.10 [0.03,0.18] | 0.17 [0.09,0.26] | 0.90 | 0.75 | 0.30 | 13.6 |
+[01:18:50]     [9/9] | sup | 0.5 | 60 | 0.08 [0.02,0.17] | 0.16 [0.09,0.24] | 0.94 | 0.85 | 0.50 | 21.3 |
+[01:18:50]     [9/9] | loo | 0.1 | 60 | 0.08 [0.02,0.17] | 0.14 [0.07,0.22] | 0.11 | 0.00 | 0.10 | 5.8 |
+[01:18:50]     [9/9] | loo | 0.3 | 60 | 0.10 [0.03,0.18] | 0.15 [0.08,0.24] | 0.36 | 0.13 | 0.30 | 13.5 |
+[01:18:50]     [9/9] | loo | 0.5 | 60 | 0.10 [0.03,0.18] | 0.18 [0.10,0.27] | 0.52 | 0.23 | 0.49 | 21.3 |
+[01:18:50]     [9/9] | oracle | 0.1 | 60 | 0.07 [0.02,0.13] | 0.15 [0.08,0.22] | 0.93 | 0.78 | 0.10 | 5.8 |
+[01:18:50]     [9/9] | oracle | 0.3 | 60 | 0.08 [0.02,0.17] | 0.17 [0.10,0.25] | 1.00 | 1.00 | 0.30 | 13.5 |
+[01:18:50]     [9/9] | oracle | 0.5 | 60 | 0.08 [0.02,0.17] | 0.16 [0.09,0.25] | 1.00 | 1.00 | 0.50 | 21.4 |
+[01:18:50]     [9/9] | full | 1.0 | 60 | 0.12 [0.03,0.20] | 0.21 [0.12,0.30] | 1.00 | 1.00 | 1.00 | 41.1 |
+[01:18:50]     [9/9] ## Paired differences in F1 (A minus B, same questions; interval covering 0 = not a clear difference)
+[01:18:50]     [9/9] | A vs B | budget | mean diff | 95% CI | n |
+[01:18:50]     [9/9] |---|---|---|---|---|
+[01:18:50]     [9/9] | sup vs loo | 0.1 | +0.015 | [-0.008, +0.040] | 60 |
+[01:18:50]     [9/9] | sup vs loo | 0.3 | +0.014 | [+0.003, +0.028] | 60 |
+[01:18:50]     [9/9] | sup vs loo | 0.5 | -0.025 | [-0.063, +0.004] | 60 |
+[01:18:50]     [9/9] | sup vs snapkv | 0.1 | +0.007 | [-0.041, +0.051] | 60 |
+[01:18:50]     [9/9] | sup vs snapkv | 0.3 | +0.004 | [-0.025, +0.040] | 60 |
+[01:18:50]     [9/9] | sup vs snapkv | 0.5 | -0.014 | [-0.063, +0.020] | 60 |
+[01:18:50]     [9/9] | loo vs snapkv | 0.1 | -0.008 | [-0.057, +0.038] | 60 |
+[01:18:50]     [9/9] | loo vs snapkv | 0.3 | -0.010 | [-0.038, +0.025] | 60 |
+[01:18:50]     [9/9] | loo vs snapkv | 0.5 | +0.011 | [-0.037, +0.056] | 60 |
+[01:18:50]     [9/9] | sup vs h2o | 0.1 | +0.035 | [+0.005, +0.072] | 60 |
+[01:18:50]     [9/9] | sup vs h2o | 0.3 | +0.017 | [-0.045, +0.080] | 60 |
+[01:18:50]     [9/9] | sup vs h2o | 0.5 | -0.031 | [-0.090, +0.019] | 60 |
+[01:18:50]     [9/9] | loo vs h2o | 0.1 | +0.020 | [-0.003, +0.054] | 60 |
+[01:18:50]     [9/9] | loo vs h2o | 0.3 | +0.004 | [-0.058, +0.065] | 60 |
+[01:18:50]     [9/9] | loo vs h2o | 0.5 | -0.005 | [-0.071, +0.052] | 60 |
+[01:18:50]     [9/9] | sup vs tfidf | 0.1 | -0.003 | [-0.053, +0.039] | 60 |
+[01:18:50]     [9/9] | sup vs tfidf | 0.3 | -0.008 | [-0.038, +0.016] | 60 |
+[01:18:50]     [9/9] | sup vs tfidf | 0.5 | -0.034 | [-0.073, -0.004] | 60 |
+[01:18:50]     [9/9] | loo vs tfidf | 0.1 | -0.017 | [-0.070, +0.030] | 60 |
+[01:18:50]     [9/9] | loo vs tfidf | 0.3 | -0.022 | [-0.051, +0.000] | 60 |
+[01:18:50]     [9/9] | loo vs tfidf | 0.5 | -0.008 | [-0.022, -0.000] | 60 |
+[01:18:50]     [9/9] | sup vs random | 0.1 | +0.030 | [-0.002, +0.068] | 60 |
+[01:18:50]     [9/9] | sup vs random | 0.3 | +0.038 | [-0.004, +0.088] | 60 |
+[01:18:50]     [9/9] | sup vs random | 0.5 | +0.029 | [-0.002, +0.075] | 60 |
+[01:18:50]     [9/9] | loo vs random | 0.1 | +0.016 | [-0.005, +0.046] | 60 |
+[01:18:50]     [9/9] | loo vs random | 0.3 | +0.024 | [-0.015, +0.070] | 60 |
+[01:18:50]     [9/9] | loo vs random | 0.5 | +0.054 | [+0.012, +0.109] | 60 |
+[01:18:50]     [9/9] ## Error 2x2: all gold kept? x correct (EM)
+[01:18:50]     [9/9] | method | budget | kept & correct | kept & wrong (Qwen failed to combine) | dropped & correct (guess/memory) | dropped & wrong (selection failure) |
+[01:18:50]     [9/9] |---|---|---|---|---|---|
+[01:18:50]     [9/9] | random | 0.1 | 0 | 0 | 4 | 56 |
+[01:18:50]     [9/9] | random | 0.3 | 0 | 2 | 5 | 53 |
+[01:18:50]     [9/9] | random | 0.5 | 1 | 8 | 3 | 48 |
+[01:18:50]     [9/9] | tfidf | 0.1 | 0 | 10 | 5 | 45 |
+[01:18:50]     [9/9] | tfidf | 0.3 | 2 | 26 | 4 | 28 |
+[01:18:50]     [9/9] | tfidf | 0.5 | 2 | 35 | 4 | 19 |
+[01:18:50]     [9/9] | snapkv | 0.1 | 0 | 0 | 5 | 55 |
+[01:18:50]     [9/9] | snapkv | 0.3 | 0 | 1 | 5 | 54 |
+[01:18:50]     [9/9] | snapkv | 0.5 | 0 | 1 | 6 | 53 |
+[01:18:50]     [9/9] | h2o | 0.1 | 0 | 0 | 4 | 56 |
+[01:18:50]     [9/9] | h2o | 0.3 | 0 | 1 | 5 | 54 |
+[01:18:50]     [9/9] | h2o | 0.5 | 0 | 1 | 6 | 53 |
+[01:18:50]     [9/9] | sup | 0.1 | 2 | 15 | 3 | 40 |
+[01:18:50]     [9/9] | sup | 0.3 | 5 | 40 | 1 | 14 |
+[01:18:50]     [9/9] | sup | 0.5 | 5 | 46 | 0 | 9 |
+[01:18:50]     [9/9] | loo | 0.1 | 0 | 0 | 5 | 55 |
+[01:18:50]     [9/9] | loo | 0.3 | 1 | 7 | 5 | 47 |
+[01:18:50]     [9/9] | loo | 0.5 | 1 | 13 | 5 | 41 |
+[01:18:50]     [9/9] | oracle | 0.1 | 4 | 43 | 0 | 13 |
+[01:18:50]     [9/9] | oracle | 0.3 | 5 | 55 | 0 | 0 |
+[01:18:50]     [9/9] | oracle | 0.5 | 5 | 55 | 0 | 0 |
+[01:18:50]     [9/9] ![accuracy vs budget](figures/accuracy_vs_budget.png)
+[01:18:50] --- stage 9 done in 0m05s   (3/3 stages finished, total 10m24s)
+[01:18:50] ##### ALL DONE in 10m24s. Results are in results/ (start with results/summary.md)
+^[[1;2D
